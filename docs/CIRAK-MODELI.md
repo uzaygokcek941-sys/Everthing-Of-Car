@@ -102,7 +102,7 @@ Bunlar süs değil; her biri bir tasarım kuralına çevrildi.
 
 | Usta kuralı | Uygulama kuralı |
 |---|---|
-| **Ucuz hatayı yaptır, pahalı hatayı durdur** | `commonMistake` ikiye ayrılır: `ucuz` → hatayı yaptır, sonucu göster, dersi oradan ver. `pahali` → adım tamamlanmadan durdur ("dur, o kadar değil"). Bu, bugün hiçbir tetiğe bağlı olmayan `commonMistake.if` alanına ilk gerçek anlamını verir |
+| **Ucuz hatayı yaptır, pahalı hatayı durdur** | **Yapıldı.** `commonMistake.agirlik`: `ucuz` → hatayı yaptır, sonucu göster (ters yön böyledir, hiçbir şey kırılmaz). `pahali` → yaptırma, usta elini bileğine koyar (yanlış lokma, aşırı tork, aşırı açı — ustanın *görebildiği* hatalar). **İkisi de kayda geçer:** durdurulmak bedava değil, MYK performans sınavında da görevlinin seni durdurması o adımı yapamamaktır. Ayrıntı §4.1 |
 | **Önce elle, sonra anahtarla** | Takma işlerinde "elle başlatma" ayrı ve atlanamaz bir adım olur |
 | **Söktüğün sırayı boz, taktığın sırayı bozma** | Dizme/işaretleme gerçek bir adımdır, dekor değil |
 | **Ölçmediğin şeye karar verme** | Karar adımı ancak ölçüm adımından sonra açılır |
@@ -110,6 +110,24 @@ Bunlar süs değil; her biri bir tasarım kuralına çevrildi.
 | **Bilmiyorsan sor** | **"Ustayı çağırırım" her teşhis dersinde geçerli bir şıktır ve bazı derslerde DOĞRU şıktır.** Bugün uygulamada yok; en büyük eksiklerden biri — sanayide çırağı kurtaran cümle budur |
 | **Aracı sahibine anlat** | Müşteriye anlatma fazı |
 | **Geri gelen araç ustanın adıdır** | Hatalı biten iş, sonraki bir derste "bu araç geri geldi" olarak karşına çıkar |
+
+### 4.1 `commonMistake.if` bağlanınca ortaya çıkan hata
+
+`if` alanı okunmadığı için uyarılar **yanlış yerde** gösteriliyordu. 33 adımın
+18'inde `if: "ters-yon"` yazılı ama bu adımların çoğu bir alet de istiyor; çırak
+yanlış lokmayı seçtiğinde motor "Ters yöne çeviriyorsun" yazıyordu. Ayrıca alet
+istemeyen 6 adımda yazılmış ters-yön metni hiç görünmüyordu: motorun kendi
+genel cümlesi onu eziyordu.
+
+Artık `if` bir **olay adı**: uyarı yalnız o olay gerçekleştiğinde gösteriliyor,
+eşleşmiyorsa motorun genel cümlesi kullanılıyor. Yanlış olaya yazılmış bir
+uyarı, hiç uyarmamaktan kötüdür.
+
+İki ad bilerek bağlanmadı — `civata-kaybi` (düşen cıvata) ve `sirali-sikma`
+(çapraz sıkma sırası): ikisini de motor yapısal olarak göremez. Sessizce
+yutulmuyorlar; motorda adı geçen bir listede duruyorlar ve doğrulama kapısı
+bunları sayıyor. Üçüncü bir ihtimal — motorun tanımadığı bir ad — artık
+kapıyı kapatıyor, çünkü öyle bir uyarı sessizce ölür.
 
 ## 5. Dil ve ton
 
@@ -235,7 +253,8 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
 3. ~~Örnek ders~~ — **yapıldı**: `motor.performans-kaybi` iş emri biçiminde.
    Gerçek tarayıcıda baştan sona oynandı, kanıt `shots/is-emri-*.png`;
    `web/scripts/is-emri-kontrol.mjs` bunu her seferinde tekrar edebilir
-4. `commonMistake` ucuz/pahalı ayrımı — bugün ölü olan `if` alanını çalıştırır
+4. ~~`commonMistake` ucuz/pahalı ayrımı~~ — **yapıldı** (§4.1). 13 adım pahalı
+   işaretlendi; iki uyarı adı yapısal karşılığı olmadığı için bilerek bağlanmadı
 5. "Ustayı çağırırım" şıkkını bütün teşhis derslerine yay (örnek derste var)
 6. Müfredatı kademelere göre yeniden diz (28 mevcut ders taşınır, yeniden yazılmaz)
 7. `docs/MOTOR-MUFREDAT.md`'deki 34 yeni dersi bu biçimde yaz

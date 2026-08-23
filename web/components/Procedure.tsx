@@ -332,7 +332,8 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
 
   const apply = (i: Input) => {
     setInput(i);
-    if (phase === "steps" && evaluate(proc.steps[index], i, tool).mistake) setDirty(true);
+    if (phase !== "steps") return;
+    if (evaluate(proc.steps[index], i, tool).mistake) setDirty(true);
   };
 
   // Anlatım: soru sormadan önce dersi gösterir. Malzeme yeni değil — doğru şıkkın
@@ -733,7 +734,19 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
           çırak yeri değil cevabı hatırlasın. */}
       <Control step={step} input={input} setInput={apply} tohum={`${proc.id}:${step.id}:${tur}`} />
 
-      {result.mistake && result.feedback && (
+      {result.dur && result.feedback && (
+        <div className="rounded border border-amber-600/70 bg-amber-950/40 p-3 text-sm leading-relaxed text-amber-100">
+          <span className="font-medium text-amber-300">Usta durdurdu. </span>
+          {result.feedback}
+          {input.kind === "drag" && input.amount !== 0 && (
+            <button onClick={() => setInput(ZERO)} className="mt-2 block text-xs underline">
+              Geri al
+            </button>
+          )}
+        </div>
+      )}
+
+      {result.mistake && !result.dur && result.feedback && (
         <div className="rounded border border-red-800 bg-red-950/50 p-3 text-sm text-red-200">
           {result.feedback}
           <button onClick={() => setInput(ZERO)} className="mt-2 block text-xs underline">

@@ -3,6 +3,7 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { BAGLANMAYAN_UYARILAR, UYARI_ADLARI } from "../web/lib/interactions.ts";
 
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const listJson = (dir) => readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => join(dir, f));
@@ -75,6 +76,30 @@ for (const path of listJson("web/public/procedures")) {
   }
 }
 
+// Uyarı kapısı: commonMistake.if bir OLAY adıdır. Motorun tanımadığı bir ad
+// sessizce ölür — uyarı hiç görünmez ve kimse fark etmez. Bilerek bağlanmamış
+// olanlar (düşen cıvata, sıkma sırası) ayrı tutulur ve sayılır.
+const bilinenUyari = new Set([...Object.values(UYARI_ADLARI).flat(), ...BAGLANMAYAN_UYARILAR]);
+let bilinmeyenUyari = 0;
+let baglanmayan = 0;
+let pahali = 0;
+console.log("\nUyarı bağlantısı");
+for (const path of listJson("web/public/procedures")) {
+  const proc = read(path);
+  for (const step of proc.steps) {
+    const ad = step.commonMistake?.if;
+    if (!ad) continue;
+    if (!bilinenUyari.has(ad)) {
+      console.log(`  BİLİNMEYEN ${proc.id} adım ${step.id} -> "${ad}"`);
+      bilinmeyenUyari++;
+    } else if (BAGLANMAYAN_UYARILAR.includes(ad)) {
+      baglanmayan++;
+    }
+    if (step.commonMistake.agirlik === "pahali") pahali++;
+  }
+}
+console.log(`  ${baglanmayan} uyarı bilerek bağlanmamış (yapısal karşılığı yok), ${pahali} hata pahalı işaretli`);
+
 // Müfredat kapısı: "yazildi" diyen her prosedürün dosyası gerçekten olmalı.
 // Olmayan içeriği yazılmış göstermek, kilitli göstermekten kötüdür.
 const written = new Set(listJson("web/public/procedures").map((p) => read(p).id));
@@ -93,7 +118,8 @@ for (const path of listJson("web/public/curriculum")) {
   console.log(`  ${area.area}: ${area.stages.length} aşama, ${done.length}/${all.length} prosedür yazıldı`);
 }
 
-if (missing || uncited || lying || cakisan.length) {
+if (missing || uncited || lying || cakisan.length || bilinmeyenUyari) {
+  if (bilinmeyenUyari) console.log(`\n${bilinmeyenUyari} uyarı adı motorun tanımadığı bir olaya yazılmış; hiç görünmezler.`);
   if (cakisan.length) {
     console.log(`\n${cakisan.length} parça anahtarı iki manifestoda birden tanımlı:`);
     for (const c of cakisan) console.log(`  ÇAKIŞMA   ${c}`);

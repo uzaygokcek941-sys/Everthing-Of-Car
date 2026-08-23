@@ -34,6 +34,38 @@ export type Interaction =
     }
   | { type: "inspect-and-choose"; target: string; question: string; options: Choice[] };
 
+/**
+ * Adımın beklenen hatası. `if` bir OLAY adıdır: uyarı yalnız o olay
+ * gerçekleştiğinde gösterilir. Eskiden gösterilmiyordu — `if` hiç okunmuyordu
+ * ve yanlış alet seçen çırağa "ters yöne çeviriyorsun" yazıyordu.
+ *
+ * `agirlik` ustanın nasıl davranacağını söyler:
+ *   ucuz   — hatayı yaptır, sonucu göster. Ters yön böyledir: hiçbir şey
+ *            kırılmaz, çırak eliyle anlar.
+ *   pahali — yaptırma. Yanlış lokma da aşırı tork da ustanın GÖREBİLDİĞİ
+ *            hatalardır; usta elini bileğine koyar ve parça kırılmaz.
+ * İkisi de kayda geçer. Durdurulmak bedava değildir.
+ */
+export type CommonMistake = { if: string; feedback: string; agirlik?: "ucuz" | "pahali" };
+
+/** Motorun yapısal olarak yakalayabildiği olaylar ve karşıladıkları `if` adları. */
+export const UYARI_ADLARI = {
+  "yanlis-alet": ["yanlis-alet", "yanlis-lokma", "kucuk-lokma"],
+  "ters-yon": ["ters-yon"],
+  "asiri-tork": ["asiri-tork", "asiri-sikma"],
+  "asiri-aci": ["asiri-aci", "asiri-sikma"],
+  olcum: ["yanlis-olcum"],
+} as const;
+
+/**
+ * Yazılmış ama yapısal karşılığı olmayan adlar. Düşen cıvatayı da yanlış sıkma
+ * sırasını da motor göremez. Sessizce yutulmuyorlar: burada duruyorlar ki
+ * "bağlanmadı" bilgisi kaybolmasın ve yazım hatası kapıya takılsın.
+ */
+export const BAGLANMAYAN_UYARILAR = ["civata-kaybi", "sirali-sikma"];
+
+type Olay = keyof typeof UYARI_ADLARI;
+
 export type Step = {
   id: number;
   instruction: string;
@@ -41,7 +73,7 @@ export type Step = {
   camera?: string;
   hint?: string;
   teachingNote?: string;
-  commonMistake?: { if: string; feedback: string };
+  commonMistake?: CommonMistake;
 };
 
 export type Procedure = {
@@ -68,7 +100,13 @@ export type Input =
   | { kind: "value"; value: number }
   | { kind: "choice"; index: number };
 
-export type Result = { ok: boolean; mistake: boolean; feedback?: string };
+/**
+ * `dur`: hata YAPILMADI, usta durdurdu — parça kırılmadı. Ama kayda geçer:
+ * MYK performans sınavında da sınav görevlisinin seni durdurması, o kritik
+ * adımı yapamadığın anlamına gelir. Ucuz hatayla farkı sonuçta değil
+ * sonrasında: ucuz hatada elinde kırık bir parça kalır, burada kalmaz.
+ */
+export type Result = { ok: boolean; mistake: boolean; dur?: boolean; feedback?: string };
 
 // ponytail: tork = tur × sabit. Gerçek eğri diş hatvesine ve sürtünmeye bağlı;
 // model gelince adım başına eğri tanımlanır. Şimdilik tek sabit yeter.
@@ -208,16 +246,25 @@ export function motionFor(i: Interaction | undefined, amount: number): Motion | 
 
 const NOT_YET: Result = { ok: false, mistake: false };
 
+/**
+ * Beklenen hata gerçekleşti. Adımın kendi metni yalnız `if` adı olayla
+ * eşleşiyorsa kullanılır; eşleşmiyorsa motorun genel metni gösterilir.
+ * Yanlış olaya yazılmış bir uyarı, hiç uyarmamaktan kötüdür.
+ */
+function uyari(step: Step, olay: Olay, varsayilan: string): Result {
+  const beklenen = step.commonMistake;
+  const eslesti = Boolean(beklenen && (UYARI_ADLARI[olay] as readonly string[]).includes(beklenen.if));
+  const feedback = eslesti ? beklenen!.feedback : varsayilan;
+  if (eslesti && beklenen!.agirlik === "pahali") return { ok: false, mistake: true, dur: true, feedback };
+  return { ok: false, mistake: true, feedback };
+}
+
 export function evaluate(step: Step, input: Input, toolInHand?: string): Result {
   const i = step.interaction;
 
   // Yanlış alet yapısal kuraldır: adım bir alet istiyorsa elindeki o olmalı.
   if ("tool" in i && i.tool && toolInHand !== i.tool) {
-    return {
-      ok: false,
-      mistake: true,
-      feedback: step.commonMistake?.feedback ?? "Bu adım için doğru aleti seç.",
-    };
+    return uyari(step, "yanlis-alet", "Bu adım için doğru aleti seç.");
   }
 
   if (i.type === "inspect-and-choose") {
@@ -230,25 +277,18 @@ export function evaluate(step: Step, input: Input, toolInHand?: string): Result 
   if (i.type === "measure") {
     if (input.kind !== "value") return NOT_YET;
     const [lo, hi] = i.acceptRange;
-    const ok = input.value >= lo && input.value <= hi;
-    return {
-      ok,
-      mistake: !ok,
-      // Kabul aralığı YAZILMAZ. Eskiden yazıyordu ve öğrenci kaydırıcıya
-      // dokunur dokunmaz doğru cevabı okuyordu. Usta da kaç olması
-      // gerektiğini söylemez; "yanlış ölçtün, tekrar ölç" der.
-      feedback: ok
-        ? undefined
-        : step.commonMistake?.feedback ??
-          `Okuduğun ${input.value} ${i.unit} kabul edilmiyor. İki okumayı ve aradaki farkı yeniden hesapla.`,
-    };
+    if (input.value >= lo && input.value <= hi) return { ok: true, mistake: false };
+    // Kabul aralığı YAZILMAZ. Eskiden yazıyordu ve öğrenci kaydırıcıya
+    // dokunur dokunmaz doğru cevabı okuyordu. Usta da kaç olması gerektiğini
+    // söylemez; "yanlış ölçtün, tekrar ölç" der.
+    return uyari(step, "olcum", `Okuduğun ${input.value} ${i.unit} kabul edilmiyor. İki okumayı ve aradaki farkı yeniden hesapla.`);
   }
 
   if (i.type === "rotate-to-torque") {
     if (input.kind !== "drag") return NOT_YET;
     const nm = Math.max(0, input.amount) * NM_PER_TURN;
     if (nm > i.targetTorqueNm + i.toleranceNm) {
-      return { ok: false, mistake: true, feedback: step.commonMistake?.feedback };
+      return uyari(step, "asiri-tork", "Hedefin üstüne çıktın. Fazla tork cıvatayı akma sınırının ötesine götürür.");
     }
     return { ok: nm >= i.targetTorqueNm - i.toleranceNm, mistake: false };
   }
@@ -258,15 +298,11 @@ export function evaluate(step: Step, input: Input, toolInHand?: string): Result 
     const deg = input.amount * 360;
     const wanted = i.direction === "cw" ? 1 : -1;
     if (deg !== 0 && Math.sign(deg) !== wanted) {
-      return { ok: false, mistake: true, feedback: "Ters yöne çeviriyorsun. Açı torku sıkma yönünde uygulanır." };
+      return uyari(step, "ters-yon", "Ters yöne çeviriyorsun. Açı torku sıkma yönünde uygulanır.");
     }
     const done = Math.abs(deg);
     if (done > i.degrees + i.toleranceDeg) {
-      return {
-        ok: false,
-        mistake: true,
-        feedback: step.commonMistake?.feedback ?? `${Math.round(done)}° çevirdin, hedef ${i.degrees}°. Fazla açı cıvatayı kopma sınırına taşır.`,
-      };
+      return uyari(step, "asiri-aci", `${Math.round(done)}° çevirdin, hedef ${i.degrees}°. Fazla açı cıvatayı kopma sınırına taşır.`);
     }
     return { ok: done >= i.degrees - i.toleranceDeg, mistake: false };
   }
@@ -276,14 +312,13 @@ export function evaluate(step: Step, input: Input, toolInHand?: string): Result 
   if (i.type === "rotate" && input.amount !== 0) {
     const wanted = i.direction === "cw" ? 1 : -1;
     if (Math.sign(input.amount) !== wanted) {
-      return {
-        ok: false,
-        mistake: true,
-        feedback:
-          i.direction === "ccw"
-            ? "Ters yöne çeviriyorsun. Sökmek için saat yönünün tersi."
-            : "Ters yöne çeviriyorsun. Sıkmak için saat yönü.",
-      };
+      return uyari(
+        step,
+        "ters-yon",
+        i.direction === "ccw"
+          ? "Ters yöne çeviriyorsun. Sökmek için saat yönünün tersi."
+          : "Ters yöne çeviriyorsun. Sıkmak için saat yönü.",
+      );
     }
   }
 

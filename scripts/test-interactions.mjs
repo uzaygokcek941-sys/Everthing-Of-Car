@@ -5,7 +5,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { evaluate, dragTarget, grade, motionFor, olcumAlani, olcumYuvarla, NM_PER_TURN } from "../web/lib/interactions.ts";
+import {
+  evaluate,
+  dragTarget,
+  grade,
+  motionFor,
+  olcumAlani,
+  olcumYuvarla,
+  BAGLANMAYAN_UYARILAR,
+  UYARI_ADLARI,
+  NM_PER_TURN,
+} from "../web/lib/interactions.ts";
 
 const proc = JSON.parse(readFileSync("web/public/procedures/motor-buji-degisimi.json", "utf8"));
 const step = (id) => proc.steps.find((s) => s.id === id);
@@ -26,8 +36,11 @@ test("yanlış alet adımı bitirmez, JSON'daki uyarıyı verir", () => {
   const s = step(5);
   const r = evaluate(s, drag(-8), "tool.circir");
   assert.equal(r.ok, false);
-  assert.equal(r.mistake, true);
   assert.match(r.feedback, /porselen/);
+  // Bu adım pahalı işaretli: porselen kırılmaz, usta durdurur. Ama kayda
+  // geçer — durdurulmak, o adımı yapamamaktır.
+  assert.equal(r.dur, true);
+  assert.equal(r.mistake, true);
 });
 
 test("rotate: doğru aletle ters yön hatadır, doğru yön 8 turda biter", () => {
@@ -59,8 +72,8 @@ test("tork: az sıkma bitmemiştir, tolerans içi geçer, aşırı sıkma hatad�
   assert.equal(evaluate(s, drag(turnsFor(t)), "tool.tork-anahtari").ok, true);
   const over = evaluate(s, drag(turnsFor(t + tol + 1)), "tool.tork-anahtari");
   assert.equal(over.ok, false);
-  assert.equal(over.mistake, true);
   assert.match(over.feedback, /helicoil/);
+  assert.equal(over.dur, true, "aşırı sıkma pahalıdır: usta klik sesinde durdurur");
 });
 
 // Hareket: her etkileşim tipi parçayı farklı oynatır. Çevirenler kendi ekseninde
@@ -110,8 +123,8 @@ test("açı torku: fazla çevirmek hatadır — rotate'in yapamadığı ayrım",
   const { degrees, toleranceDeg, tool } = aciAdim.interaction;
   const r = evaluate(aciAdim, derece(degrees + toleranceDeg + 20), tool);
   assert.equal(r.ok, false);
-  assert.equal(r.mistake, true);
   assert.match(r.feedback, /kopma/);
+  assert.equal(r.dur, true, "açıda fazla çevirmek pahalıdır: kapak cıvatası kopar");
 });
 
 test("açı torku: ters yön hatadır, yanlış alet adımı bitirmez", () => {
@@ -260,5 +273,62 @@ test("her teşhis adımında tam bir doğru şık var", () => {
       if (s.interaction.type !== "inspect-and-choose") continue;
       const n = s.interaction.options.filter((o) => o.correct).length;
       assert.equal(n, 1, `${p.id} adım ${s.id}: ${n} doğru şık var, 1 olmalı`);
+    }
+});
+
+// ——— beklenen hata: ucuz mu pahalı mı ——————————————————————————————
+
+const dersi = (ad) => JSON.parse(readFileSync(`web/public/procedures/${ad}.json`, "utf8"));
+const adimi = (ad, id) => dersi(ad).steps.find((s) => s.id === id);
+
+test("pahalı hata yaptırılmaz: usta durdurur ama kayda geçer", () => {
+  // Buji lokması yerine normal lokma: porselen kırılır. Usta bunu görür.
+  const s = adimi("motor-buji-degisimi", 5);
+  assert.equal(s.commonMistake.agirlik, "pahali");
+  const r = evaluate(s, drag(-1), "tool.circir");
+  assert.equal(r.ok, false);
+  assert.equal(r.dur, true, "porselen kırılmaz: usta lokmayı elinde görür ve durdurur");
+  assert.equal(r.mistake, true, "durdurulmak da kayda geçer — bkz. docs/MUFREDAT.md, MYK B1");
+  assert.match(r.feedback, /porselen/i, "adımın kendi metni gösterilmeli");
+});
+
+test("aşırı tork da durdurulur", () => {
+  const s = adimi("temel-tork-anahtari", 4);
+  const asiri = (s.interaction.targetTorqueNm + s.interaction.toleranceNm) / NM_PER_TURN + 1;
+  const r = evaluate(s, drag(asiri), s.interaction.tool);
+  assert.equal(r.dur, true);
+  assert.equal(r.mistake, true, "puanlama yumuşatılmaz: bkz. docs/MUFREDAT.md, MYK B1");
+});
+
+test("ucuz hata yaptırılır ve kayda geçer", () => {
+  // Ters yön: hiçbir şey kırılmaz, çırak eliyle anlar. Usta karışmaz.
+  const s = adimi("motor-sogutma-bakim", 2);
+  assert.equal(s.commonMistake.if, "ters-yon");
+  assert.equal(s.commonMistake.agirlik, undefined);
+  const r = evaluate(s, drag(s.interaction.direction === "ccw" ? 1 : -1));
+  assert.equal(r.mistake, true);
+  assert.equal(r.dur, undefined);
+  assert.equal(r.feedback, s.commonMistake.feedback, "ters yön metni artık ölü değil");
+});
+
+test("uyarı adı olayla eşleşmiyorsa adımın metni gösterilmez", () => {
+  // Bu adımda beklenen hata ters yön. Çırak yanlış ALET seçtiğinde ona
+  // "ters yöne çeviriyorsun" demek, hiç dememekten kötüdür.
+  const s = adimi("lastik-somun-torku", 2);
+  assert.equal(s.commonMistake.if, "ters-yon");
+  const r = evaluate(s, drag(0), "tool.tornavida-duz");
+  assert.equal(r.mistake, true);
+  assert.notEqual(r.feedback, s.commonMistake.feedback);
+  assert.match(r.feedback, /doğru aleti seç/);
+});
+
+test("her commonMistake.if ya bir olaya bağlı ya da bilerek bağlanmamış", () => {
+  // Üçüncü ihtimal yazım hatasıdır ve sessizce ölür.
+  const bilinen = new Set([...Object.values(UYARI_ADLARI).flat(), ...BAGLANMAYAN_UYARILAR]);
+  for (const p of all)
+    for (const s of p.steps) {
+      const ad = s.commonMistake?.if;
+      if (!ad) continue;
+      assert.ok(bilinen.has(ad), `${p.id} adım ${s.id}: "${ad}" motorun tanımadığı bir uyarı adı`);
     }
 });
