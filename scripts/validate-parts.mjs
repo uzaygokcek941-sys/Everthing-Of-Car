@@ -100,6 +100,16 @@ for (const path of listJson("web/public/procedures")) {
 }
 console.log(`  ${baglanmayan} uyarı bilerek bağlanmamış (yapısal karşılığı yok), ${pahali} hata pahalı işaretli`);
 
+// "Ustayı çağırırım" bir hamledir: teşhis derslerinde geçerli bir şık olmalı.
+const ustaCagir = new Set();
+for (const path of listJson("web/public/procedures")) {
+  const proc = read(path);
+  for (const step of proc.steps)
+    for (const o of step.interaction?.options ?? [])
+      if (o.verdict === "usta-cagir") ustaCagir.add(proc.id);
+}
+console.log(`  ${ustaCagir.size} ders "ustayı çağırırım" hamlesini şık olarak sunuyor`);
+
 // Müfredat kapısı: "yazildi" diyen her prosedürün dosyası gerçekten olmalı.
 // Olmayan içeriği yazılmış göstermek, kilitli göstermekten kötüdür.
 const written = new Set(listJson("web/public/procedures").map((p) => read(p).id));

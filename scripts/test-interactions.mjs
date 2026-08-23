@@ -332,3 +332,27 @@ test("her commonMistake.if ya bir olaya bağlı ya da bilerek bağlanmamış", (
       assert.ok(bilinen.has(ad), `${p.id} adım ${s.id}: "${ad}" motorun tanımadığı bir uyarı adı`);
     }
 });
+
+test("\"ustayı çağırırım\" şıkkı doldurma değil: her biri sınırı öğretir", () => {
+  // Bu şık her teşhis dersinde geçerli bir hamledir. Ama gerekçesiz konursa
+  // bariz bir çeldiriciye döner ve öğretmez; kapı onu engelliyor.
+  let sayi = 0;
+  for (const p of all)
+    for (const s of p.steps) {
+      if (s.interaction.type !== "inspect-and-choose") continue;
+      for (const o of s.interaction.options) {
+        if (o.verdict !== "usta-cagir") continue;
+        sayi++;
+        assert.ok(
+          (o.explain ?? "").length >= 160,
+          `${p.id} adım ${s.id}: "ustayı çağırırım" şıkkı derse özgü bir gerekçe taşımalı`,
+        );
+        assert.match(
+          o.explain,
+          /sınır|kapsam/i,
+          `${p.id} adım ${s.id}: gerekçe, çağırmanın DOĞRU olduğu yerin neresi olduğunu söylemeli`,
+        );
+      }
+    }
+  assert.ok(sayi >= 12, `şık yalnız ${sayi} yerde var`);
+});

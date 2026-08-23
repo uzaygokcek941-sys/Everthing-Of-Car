@@ -255,7 +255,13 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    `web/scripts/is-emri-kontrol.mjs` bunu her seferinde tekrar edebilir
 4. ~~`commonMistake` ucuz/pahalı ayrımı~~ — **yapıldı** (§4.1). 13 adım pahalı
    işaretlendi; iki uyarı adı yapısal karşılığı olmadığı için bilerek bağlanmadı
-5. "Ustayı çağırırım" şıkkını bütün teşhis derslerine yay (örnek derste var)
+5. ~~"Ustayı çağırırım" şıkkını teşhis derslerine yay~~ — **yapıldı**: 13 ders
+   sunuyor. Bilgi sorusuna ("bu tarif neyi işaret eder?") konmadı, yalnız
+   **eylem** sorusuna ("ne yapılır?") konabilir — diğerinde cevap değil,
+   konu değiştirmedir. Sınır dersleri (airbag, immobilizer, taşıyıcı yapı)
+   bu hamleyi zaten kendi sözleriyle öğrettiği için oralara ikinci kez
+   eklenmedi. Bir kapı doldurmayı engelliyor: gerekçesiz konan şık, sınırın
+   nerede olduğunu söylemeyen şık kabul edilmiyor
 6. Müfredatı kademelere göre yeniden diz (28 mevcut ders taşınır, yeniden yazılmaz)
 7. `docs/MOTOR-MUFREDAT.md`'deki 34 yeni dersi bu biçimde yaz
 8. Usta onayı — Faz 4
