@@ -90,6 +90,89 @@ export function dragTarget(i: Interaction): number | null {
   }
 }
 
+// ——— ölçüm kaydırıcısı ——————————————————————————————————————————
+// Kaydırıcının alanı bir zamanlar [lo-0.4, hi+0.4] idi: kabul aralığı her
+// ölçümde tam ortaya düşüyordu. 150 ölçüm adımının 150'si, kaydırıcı ortada
+// bırakılarak geçilebiliyordu — yani hiç hesap yapmadan. Alan artık sıfırdan
+// başlar ve tavanı derse göre değişir; ortasının kabul aralığının DIŞINDA
+// kalması zorunludur, testte denetlenir.
+
+/**
+ * FNV-1a. Aynı tohum aynı sayıyı verir: ekran yenilenince ne şık sırası ne de
+ * kaydırıcı alanı oynar. İşaret olduğu gibi bırakılıyor — `karistir` bu sayıyı
+ * yıllardır işaretiyle kullanıyor, mutlak değere çevirmek 164 dersin şık
+ * sırasını sebepsiz değiştirirdi.
+ */
+function tohumdan(tohum: string): number {
+  let h = 2166136261;
+  for (const c of tohum) {
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return h;
+}
+
+export type OlcumAlani = { min: number; max: number; adim: number; basamak: number; baslangic: number };
+
+export function olcumAlani(kabul: [number, number], tohum: string): OlcumAlani {
+  const [lo, hi] = kabul;
+  if (!(hi > 0) || lo > hi) return { min: 0, max: 1, adim: 0.1, basamak: 1, baslangic: 0 };
+
+  const buyukluk = Math.pow(10, Math.floor(Math.log10(hi)));
+  const h = Math.abs(tohumdan(tohum));
+
+  // Tavan ile adım birlikte seçilir: ikisi ayrı seçilince ızgaraya oturan orta
+  // nokta kabul aralığının içine düşebiliyordu (0,30 tam ortada ve tam geçerli).
+  // Aday tavan, ancak ızgaraya oturmuş ortası aralığın DIŞINDA kalıyorsa kabul
+  // edilir. Kaydırıcıyı ortada bırakmak hiçbir derste geçmemeli.
+  for (let deneme = 0; deneme < 16; deneme++) {
+    const max = duzelt(Math.ceil((hi * (1.6 + ((h + deneme * 5) % 16) / 10)) / buyukluk) * buyukluk);
+    const alan = kur(max, lo, hi);
+    if (alan && ortasiDisarida(alan, lo, hi)) return alan;
+  }
+  // 4×hi'nin ortası 2×hi'dir; her zaman aralığın üstünde kalır.
+  return (
+    kur(duzelt(Math.ceil((hi * 4) / buyukluk) * buyukluk), lo, hi) ?? {
+      min: 0,
+      max: hi * 4,
+      adim: (hi - lo) / 4 || hi / 100,
+      basamak: 3,
+      baslangic: 0,
+    }
+  );
+}
+
+/** Kayan nokta artığını siler: 3 × 0,2 burada 0,6 olur, 0,6000000000000001 değil. */
+const duzelt = (x: number): number => Number(x.toPrecision(12));
+
+/**
+ * Verilen tavana, kabul aralığına tam oturan en kaba adımı bulur. Oturmayan
+ * adım doğru okumayı ızgaranın arasına düşürür ve adımı oynanamaz hâle getirir.
+ */
+function kur(max: number, lo: number, hi: number): OlcumAlani | null {
+  for (let us = 2; us >= -6; us--) {
+    for (const m of [5, 2, 1]) {
+      const adim = duzelt(m * Math.pow(10, us));
+      if (max / adim < 20) continue; // 20 kademeden kısa kaydırıcı kullanılmaz
+      if (max / adim > 500) return null; // buradan sonrası daha da ince
+      const basamak = Math.max(0, Math.min(6, -Math.floor(Math.log10(adim))));
+      const alan = { min: 0, max, adim, basamak, baslangic: 0 };
+      const deger = olcumYuvarla(Math.round(lo / adim) * adim, alan);
+      if (deger >= lo && deger <= hi) return alan;
+    }
+  }
+  return null;
+}
+
+const ortasiDisarida = (alan: OlcumAlani, lo: number, hi: number): boolean => {
+  const orta = olcumYuvarla((alan.min + alan.max) / 2, alan);
+  return orta < lo || orta > hi;
+};
+
+/** Kaydırıcıdan gelen ham değeri ızgaraya oturtur; kayan nokta artığını siler. */
+export const olcumYuvarla = (deger: number, alan: OlcumAlani): number =>
+  Number((Math.round(deger / alan.adim) * alan.adim).toFixed(alan.basamak));
+
 // ——— hareket ————————————————————————————————————————————————
 // Adımın tipi, parçanın ekranda nasıl hareket edeceğini belirler. Burası
 // yalnız "ne kadar döner, ne kadar öteler" der; three.js tarafı bunu uygular.
@@ -151,7 +234,13 @@ export function evaluate(step: Step, input: Input, toolInHand?: string): Result 
     return {
       ok,
       mistake: !ok,
-      feedback: ok ? undefined : `Ölçtüğün ${input.value} ${i.unit}, kabul aralığı ${lo}-${hi} ${i.unit}.`,
+      // Kabul aralığı YAZILMAZ. Eskiden yazıyordu ve öğrenci kaydırıcıya
+      // dokunur dokunmaz doğru cevabı okuyordu. Usta da kaç olması
+      // gerektiğini söylemez; "yanlış ölçtün, tekrar ölç" der.
+      feedback: ok
+        ? undefined
+        : step.commonMistake?.feedback ??
+          `Okuduğun ${input.value} ${i.unit} kabul edilmiyor. İki okumayı ve aradaki farkı yeniden hesapla.`,
     };
   }
 
@@ -213,6 +302,7 @@ const allClean = (log: RunEntry[], type: Interaction["type"]) => {
 const PASS_RULES: Record<string, (log: RunEntry[], proc: Procedure) => boolean> = {
   tumAdimlarTamam: (log, proc) => log.length === proc.steps.length,
   teshisDogru: (log) => allClean(log, "inspect-and-choose"),
+  olcumDogru: (log) => allClean(log, "measure"),
   torkToleransIcinde: (log) => allClean(log, "rotate-to-torque"),
   aciToleransIcinde: (log) => allClean(log, "rotate-to-angle"),
 };
@@ -240,11 +330,7 @@ export function grade(proc: Procedure, log: RunEntry[], answers: (string | undef
  * Bu gerekliydi cunku prosedur dosyalarinda dogru sik daima ilk yazilmis.
  */
 export function karistir<T>(liste: T[], tohum: string): T[] {
-  let h = 2166136261;
-  for (const c of tohum) {
-    h ^= c.charCodeAt(0);
-    h = Math.imul(h, 16777619);
-  }
+  let h = tohumdan(tohum);
   const kopya = [...liste];
   for (let i = kopya.length - 1; i > 0; i--) {
     h = Math.imul(h ^ (h >>> 15), 2246822507);

@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { evaluate, dragTarget, grade, motionFor, NM_PER_TURN } from "../web/lib/interactions.ts";
+import { evaluate, dragTarget, grade, motionFor, olcumAlani, olcumYuvarla, NM_PER_TURN } from "../web/lib/interactions.ts";
 
 const proc = JSON.parse(readFileSync("web/public/procedures/motor-buji-degisimi.json", "utf8"));
 const step = (id) => proc.steps.find((s) => s.id === id);
@@ -182,17 +182,76 @@ test("her testin doğru cevabı şıklar arasında var", () => {
     }
 });
 
-test("her measure aralığı kaydırıcıyla tutturulabilir", () => {
-  // Procedure.tsx:122-124 — kaydırıcı lo-0.4'ten başlar ve 0.05 adımla ilerler.
-  // Aralık bu ızgaraya denk gelmiyorsa adım oynanamaz hâle gelir.
-  for (const p of all)
-    for (const s of p.steps) {
-      if (s.interaction.type !== "measure") continue;
-      const [lo, hi] = s.interaction.acceptRange;
-      const k = Math.ceil(0.4 / 0.05 - 1e-9);
-      const v = lo - 0.4 + k * 0.05;
-      assert.ok(v <= hi + 1e-9, `${p.id} adım ${s.id}: [${lo}, ${hi}] aralığına kaydırıcı değeri düşmüyor`);
+const olcumler = () =>
+  all.flatMap((p) =>
+    p.steps
+      .filter((s) => s.interaction.type === "measure")
+      .map((s) => ({ p, s, alan: olcumAlani(s.interaction.acceptRange, `${p.id}:${s.id}`) })),
+  );
+
+test("her ölçüm kaydırıcının ızgarasında tutturulabilir", () => {
+  // Izgaraya oturmayan adım, doğru okumayı iki kademe arasına düşürür ve
+  // adım oynanamaz hâle gelir.
+  for (const { p, s, alan } of olcumler()) {
+    const [lo] = s.interaction.acceptRange;
+    const deger = olcumYuvarla(Math.round(lo / alan.adim) * alan.adim, alan);
+    assert.ok(
+      evaluate(s, { kind: "value", value: deger }).ok,
+      `${p.id} adım ${s.id}: [${s.interaction.acceptRange}] ızgarada tutturulamıyor (adım ${alan.adim})`,
+    );
+  }
+});
+
+test("kaydırıcıyı ortada bırakmak hiçbir ölçümü geçmez", () => {
+  // Yayın kapısı. Kaydırıcı eskiden [lo-0.4, hi+0.4] idi: kabul aralığı her
+  // ölçümde tam ortaya düşüyordu ve 150 ölçüm adımının 150'si hiç hesap
+  // yapılmadan geçiliyordu. Bu test o kaçağın geri gelmesini engeller.
+  for (const { p, s, alan } of olcumler()) {
+    const orta = olcumYuvarla((alan.min + alan.max) / 2, alan);
+    assert.equal(
+      evaluate(s, { kind: "value", value: orta }).ok,
+      false,
+      `${p.id} adım ${s.id}: kaydırıcının ortası (${orta}) kabul ediliyor`,
+    );
+  }
+});
+
+test("ölçüm kaydırıcısı kullanılabilir kalıyor", () => {
+  for (const { p, s, alan } of olcumler()) {
+    const kademe = alan.max / alan.adim;
+    assert.ok(kademe >= 20 && kademe <= 500, `${p.id} adım ${s.id}: ${kademe} kademe`);
+    const [lo, hi] = s.interaction.acceptRange;
+    assert.ok((hi - lo) / alan.max <= 0.25, `${p.id} adım ${s.id}: kabul aralığı kaydırıcının dörtte birinden geniş`);
+  }
+});
+
+test("yanlış ölçümün geri bildirimi kabul aralığını söylemez", () => {
+  // Eskiden söylüyordu: "kabul aralığı 4.8-5.2 bar". Öğrenci kaydırıcıya
+  // dokunur dokunmaz cevabı okuyordu.
+  for (const { p, s } of olcumler()) {
+    const [lo, hi] = s.interaction.acceptRange;
+    // Öğrencinin kendi okuması geri bildirimde tekrar edilir; sızıntı arayan
+    // testi yanıltmasın diye o sayı metinden çıkarılıyor. Aranan şey SINIR.
+    const okuma = -1; // bütün kabul aralıkları pozitif
+    const geri = (evaluate(s, { kind: "value", value: okuma }).feedback ?? "").replaceAll(String(okuma), "");
+    for (const sayi of [lo, hi]) {
+      assert.ok(
+        !geri.includes(String(sayi)),
+        `${p.id} adım ${s.id}: geri bildirim sınır değeri (${sayi}) sızdırıyor — "${geri}"`,
+      );
     }
+  }
+});
+
+test("ölçümde hata yapan geçemez", () => {
+  const sahte = {
+    steps: [{ id: 1 }],
+    assessment: { passRequires: ["olcumDogru"], questions: [] },
+  };
+  const temiz = [{ stepId: 1, type: "measure", mistakes: 0 }];
+  const hatali = [{ stepId: 1, type: "measure", mistakes: 1 }];
+  assert.equal(grade(sahte, temiz, []).flags.olcumDogru, true);
+  assert.equal(grade(sahte, hatali, []).flags.olcumDogru, false);
 });
 
 test("her teşhis adımında tam bir doğru şık var", () => {
