@@ -127,48 +127,69 @@ Ders metinleri okul kitabı gibi değil, **usta ağzı** yazılır:
 Projenin kuralı duruyor: **ders veridir, motor kod.** Aşağıdaki dokuz maddenin yedisi veri,
 ikisi yapısal kod. Hiçbiri derse özel kod değil.
 
-### 6.1 Ders JSON'una eklenecekler (veri)
+### 6.1 Ders JSON'una eklenenler (veri) — **yapıldı**
 
 ```jsonc
-"job": {                          // 1. bölüm: araç geldi
+"job": {                                   // 1. bölüm: araç geldi
   "vehicle": "Binek, sıra 4 benzinli, 180.000 km",
   "complaint": "Araba çekmiyor.",          // müşterinin kendi cümlesi
   "history": "İki hafta önce başka bir yerde buji değişmiş.",
-  "ustaNotu": "Müşteri acelesi var, öğleden sonra alacak."
+  "ustaNotu": "Sahibi öğleden sonra alacak..."
 },
-"intake": [ /* 2. bölüm: ne sorarsın — inspect-and-choose adımları */ ],
-"kabul": { /* 3. bölüm: işi al / ustaya ver / dışarı ver */ },
-"customerReport": { /* 8. bölüm: müşteriye ne söylersin */ },
-"variants": [ /* aynı işin farklı araç ve ölçüm okumalarıyla tekrarı */ ]
+"ustaTekrari": true,                       // 7. bölüm: adımlar ipuçsuz tekrarlanır
+"customerReport": { "question": "...", "options": [ /* Choice */ ] }   // 8. bölüm
 ```
 
-Ayrıca **zaten yazılı ama hiç kullanılmayan iki alan** işe koşulur:
-`prerequisites` (164 dosyanın hepsinde var, hiçbir yerde denetlenmiyor) → "bu işi almadan
-önce şunu yapmış olacaksın"; `estimatedMinutes` (hepsinde var, ekranda hiç görünmüyor) →
-usta süresi, 7. bölümde çırağın süresiyle karşılaştırılır.
+Üçü de isteğe bağlıdır: taşımayan 163 ders eskisi gibi çalışır, fazlar sessizce
+atlanır.
 
-### 6.2 Motora eklenecek iki yapısal özellik (kod)
+Tasarım sırasında düşünülen `intake` ve `kabul` alanları **yazılmadı ve
+gerekmedi**: "ne sorarsın" ve "işi al mı" zaten birer `inspect-and-choose`
+adımıdır. Yeni alan eklemek yerine var olan adımı kullanmak, motorun yüzeyini
+büyütmemek demek. `variants` (aynı işin farklı araçla tekrarı) ertelendi.
 
-1. **Usta modu (fading).** Aynı adım listesi ikinci turda: `hint`, `teachingNote` ve hata
-   metni gizli, süre tutuluyor, şık sırası farklı tohumla karıştırılıyor. Tek bir bayrak;
-   derse özel dal yok. *Uzmanlık tersine dönmesi bunu zorunlu kılıyor.*
-2. **İş emri ve müşteri fazları.** İki yeni faz (`isEmri`, `musteri`) — `Procedure.tsx`'in
-   mevcut faz makinesine iki dal. Ders verisi olmayan derslerde faz atlanır, eski dersler
-   çalışmaya devam eder.
+`estimatedMinutes` — 164 dosyanın hepsinde yazılıydı, hiçbir yerde
+görünmüyordu — artık iş emrinde ("usta bu işi 30 dakikada bitiriyor") ve
+sonuç ekranında çırağın süresiyle yan yana gösteriliyor. Süre puana girmez:
+ceza değil ayna. `prerequisites` hâlâ denetlenmiyor; aşama kilidi onun yerine
+duruyor.
 
-`interactions.ts`'e **dokunulmuyor**: yukarıdakilerin tamamı sekiz mevcut etkileşim tipiyle
-yazılabiliyor. Bu, tasarımın doğru olduğunun testi — dört alan boyunca motor açılmadıysa,
-pedagoji değişikliği de motoru açmamalı.
+### 6.2 Motora eklenen iki yapısal özellik (kod) — **yapıldı**
 
-### 6.3 Bunun zorunlu ön koşulu
+1. **Usta modu (fading).** `ustaTekrari` taşıyan derste adımlar ikinci kez
+   koşulur: `hint` ve `teachingNote` kapalı, şıklar farklı tohumla karıştırılmış,
+   süre tutuluyor. **Puanlanan koşu ikincisidir** — birinci turun kaydı silinir.
+   Hata geri bildirimi kapanmaz: usta yanlışı söylemeyi bırakmaz, önden yol
+   göstermeyi bırakır.
+2. **İş emri ve müşteri fazları.** `Procedure.tsx`'in faz makinesine iki dal.
 
-Çıraklık modeli **yapmaya** dayanır. Uygulamanın bugünkü 1.122 adımının %79'u çoktan seçmeli;
-el hareketi içeren adım 86, tork/açı adımı yalnız 4. Bu dağılımla "sanayi gibi öğretiyoruz"
-denemez — bugünkü hâliyle uygulama sanayiyi değil, **yazılı sınavı** taklit ediyor.
+Bir sınır: **müşteri fazı not vermez.** Çırak seçer, ustanın cevabını görür,
+geçer. Puanlamaya bağlamak `grade()`'in imzasını ya da etkileşim tiplerini
+değiştirmeyi gerektiriyordu; şimdilik biçimlendirici bırakıldı.
 
-Dahası ölçüm adımları şu an bedava geçiyor (kaydırıcı kabul aralığının ortasında başlıyor ve
-hata metni doğru aralığı ekrana yazıyor). **Ölçen** ve **karar veren** kademeleri bu kaçak
-kapatılmadan yazılırsa model kâğıt üstünde kalır.
+### 6.3 Ön koşul — **yapıldı**
+
+Ölçüm kaçağı kapatıldı. Üç değişiklik:
+
+- **Kaydırıcının alanı artık cevabı ele vermiyor.** Eskiden `[lo-0.4, hi+0.4]`
+  idi, yani kabul aralığı her ölçümde tam ortadaydı; 150 ölçüm adımının 150'si
+  kaydırıcı ortada bırakılarak geçiliyordu. Alan artık sıfırdan başlıyor,
+  tavanı derse göre değişiyor ve **ortasının kabul aralığının dışında kalması
+  zorunlu** — bunu bir test her koşuda 150 adımın hepsinde denetliyor.
+- **Geri bildirim sınır değerini söylemiyor.** Eskiden "kabul aralığı 4.8-5.2
+  bar" yazıyordu: çırak kaydırıcıya dokunur dokunmaz cevabı okuyordu. Artık
+  usta gibi konuşuyor: "bu okuma kabul edilmiyor, farkı yeniden hesapla."
+- **Ölçüm onaya bağlandı.** Kaydırıcı yalnız okumayı kurar; adıma geçen şey
+  "Ölçtüm" düğmesidir. Onaysız değerlendirme yoktu diye doğru değerin üstünden
+  geçmek adımı kendiliğinden bitiriyor, yanlış değerlerin üstünden geçmek de
+  hata sayılıyordu.
+
+Ölçüm artık gerçekten geçilebilir olduğu için `olcumDogru` geçiş kuralı
+eklendi: hatalı ölçen dersi geçemez.
+
+Bu üçü `interactions.ts`'i açtı — ama **hata düzeltmesi olarak**, pedagoji
+için değil. Sekiz etkileşim tipine dokunulmadı, `evaluate`'e yeni dal
+eklenmedi: çırak modelinin tamamı mevcut tiplerle yazılabiliyor.
 
 ## 7. Örnek — bir dersin dönüşümü
 
@@ -209,13 +230,16 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
 
 ## 9. Sıra
 
-1. Ölçüm kaçağını kapat *(çıraklık modelinin ön koşulu)*
-2. Usta modu (fading) + iş emri/müşteri fazları — iki yapısal ekleme, `interactions.ts` kapalı
-3. `commonMistake` ucuz/pahalı ayrımı — bugün ölü olan alanı çalıştırır
-4. "Ustayı çağırırım" şıkkını teşhis derslerine ekle
-5. Müfredatı kademelere göre yeniden diz (28 mevcut ders taşınır, yeniden yazılmaz)
-6. `docs/MOTOR-MUFREDAT.md`'deki 34 yeni dersi bu biçimde yaz
-7. Usta onayı — Faz 4
+1. ~~Ölçüm kaçağını kapat~~ — **yapıldı** (§6.3)
+2. ~~Usta modu + iş emri/müşteri fazları~~ — **yapıldı** (§6.2)
+3. ~~Örnek ders~~ — **yapıldı**: `motor.performans-kaybi` iş emri biçiminde.
+   Gerçek tarayıcıda baştan sona oynandı, kanıt `shots/is-emri-*.png`;
+   `web/scripts/is-emri-kontrol.mjs` bunu her seferinde tekrar edebilir
+4. `commonMistake` ucuz/pahalı ayrımı — bugün ölü olan `if` alanını çalıştırır
+5. "Ustayı çağırırım" şıkkını bütün teşhis derslerine yay (örnek derste var)
+6. Müfredatı kademelere göre yeniden diz (28 mevcut ders taşınır, yeniden yazılmaz)
+7. `docs/MOTOR-MUFREDAT.md`'deki 34 yeni dersi bu biçimde yaz
+8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar
 

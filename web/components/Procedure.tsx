@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   dragTarget,
   evaluate,
   grade,
   karistir,
   NM_PER_TURN,
+  olcumAlani,
+  olcumYuvarla,
+  type Choice,
   type Input,
+  type Interaction,
   type Procedure,
   type RunEntry,
   type Step,
@@ -16,6 +20,19 @@ import Scene from "./Scene";
 import { bulutaYaz, bulutuGetir, yerelYaz } from "@/lib/ilerleme";
 
 const ZERO: Input = { kind: "drag", amount: 0 };
+
+/**
+ * Ders artık bir iş emridir: atölyeye bir araç girer. Üç alan da isteğe
+ * bağlıdır — taşımayan 163 ders eskisi gibi çalışır, fazlar sessizce atlanır.
+ */
+type IsEmri = { vehicle?: string; complaint: string; history?: string; ustaNotu?: string };
+type MusteriRaporu = { question: string; options: Choice[] };
+type Ders = Procedure & {
+  job?: IsEmri;
+  /** Adımlar ikinci kez, ipuçsuz ve süre tutularak tekrarlanır. */
+  ustaTekrari?: boolean;
+  customerReport?: MusteriRaporu;
+};
 
 /** Parmakla çevirme. Tur sayısı işaretlidir: + saat yönü, - ters. */
 function Rotary({ turns, onTurn }: { turns: number; onTurn: (t: number) => void }) {
@@ -85,6 +102,61 @@ function Linear({ value, need, onDrag }: { value: number; need: number; onDrag: 
   );
 }
 
+/**
+ * Ölçüm. Kaydırıcı yalnız okumayı kurar; adıma geçen şey "Ölçtüm" düğmesidir.
+ * Onaysız değerlendirme yapılmıyor, çünkü kaydırıcı her değerin üstünden
+ * geçiyor: doğru değerin üstünden geçmek adımı kendiliğinden bitiriyor,
+ * yanlış değerlerin üstünden geçmek de hata sayılıyordu. Usta da "kaç
+ * okudun?" diye sorar, elini kadranda gezdirmez.
+ */
+function Olcum({
+  adim,
+  input,
+  setInput,
+  tohum,
+}: {
+  adim: Extract<Interaction, { type: "measure" }>;
+  input: Input;
+  setInput: (i: Input) => void;
+  tohum: string;
+}) {
+  const alan = useMemo(() => olcumAlani(adim.acceptRange, tohum), [adim.acceptRange, tohum]);
+  const [okuma, setOkuma] = useState(alan.baslangic);
+  const girildi = input.kind === "value";
+
+  return (
+    <div>
+      <p className="mb-2 text-center font-mono text-2xl text-zinc-100">
+        {okuma.toFixed(alan.basamak)} {adim.unit}
+      </p>
+      <input
+        type="range"
+        min={alan.min}
+        max={alan.max}
+        step={alan.adim}
+        value={okuma}
+        onChange={(e) => {
+          setOkuma(olcumYuvarla(Number(e.target.value), alan));
+          // Kaydırıcı oynayınca önceki okuma düşer: kırmızı kutu asılı kalmaz.
+          if (girildi) setInput(ZERO);
+        }}
+        className="w-full accent-amber-400"
+      />
+      <div className="mt-1 flex justify-between font-mono text-[11px] text-zinc-600">
+        <span>{alan.min.toFixed(alan.basamak)}</span>
+        <span>{alan.max.toFixed(alan.basamak)}</span>
+      </div>
+      <button
+        onClick={() => setInput({ kind: "value", value: okuma })}
+        disabled={girildi}
+        className="mt-3 w-full rounded border border-zinc-600 py-2 text-sm text-zinc-200 disabled:border-zinc-800 disabled:text-zinc-600"
+      >
+        {girildi ? "Ölçüm girildi" : "Ölçtüm"}
+      </button>
+    </div>
+  );
+}
+
 function Control({
   step,
   input,
@@ -123,26 +195,7 @@ function Control({
     );
   }
 
-  if (i.type === "measure") {
-    const [lo, hi] = i.acceptRange;
-    const v = input.kind === "value" ? input.value : lo - 0.3;
-    return (
-      <div>
-        <p className="mb-2 text-center font-mono text-2xl text-zinc-100">
-          {v.toFixed(2)} {i.unit}
-        </p>
-        <input
-          type="range"
-          min={lo - 0.4}
-          max={hi + 0.4}
-          step={0.05}
-          value={v}
-          onChange={(e) => setInput({ kind: "value", value: Number(e.target.value) })}
-          className="w-full accent-amber-400"
-        />
-      </div>
-    );
-  }
+  if (i.type === "measure") return <Olcum key={tohum} adim={i} input={input} setInput={setInput} tohum={tohum} />;
 
   if (i.type === "rotate-to-torque") {
     return (
@@ -243,11 +296,16 @@ function Guide({ procedureId, stepId }: { procedureId: string; stepId: number })
   );
 }
 
-type Phase = "ders" | "safety" | "steps" | "quiz" | "done";
+type Phase = "isEmri" | "ders" | "safety" | "steps" | "musteri" | "quiz" | "done";
 
 export default function ProcedureRunner({ src, onFinish }: { src: string; onFinish: () => void }) {
-  const [proc, setProc] = useState<Procedure | null>(null);
+  const [proc, setProc] = useState<Ders | null>(null);
   const [phase, setPhase] = useState<Phase>("ders");
+  // Adımlar iki tur koşulabilir: 1 usta yanında (ipuçlu), 2 tek başına.
+  const [tur, setTur] = useState(1);
+  const [musteri, setMusteri] = useState<number>();
+  const [basladi, setBasladi] = useState<number>();
+  const [sure, setSure] = useState<number>();
   const [checked, setChecked] = useState<number[]>([]);
   const [ders, setDers] = useState(0);
   const [video, setVideo] = useState(true);
@@ -262,7 +320,10 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
   useEffect(() => {
     fetch(src)
       .then((r) => r.json())
-      .then(setProc);
+      .then((ders: Ders) => {
+        setProc(ders);
+        if (ders.job) setPhase("isEmri");
+      });
     // Yerel kayıt hemen gelir; bulut varsa üstüne senkron olur.
     bulutuGetir().then(setDone);
   }, [src]);
@@ -277,6 +338,57 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
   // Anlatım: soru sormadan önce dersi gösterir. Malzeme yeni değil — doğru şıkkın
   // açıklaması ve teachingNote zaten yazılıydı, ama yalnız doğru cevaptan SONRA
   // görünüyordu. Bilmeyen biri o yüzden kilitleniyordu; sıra burada düzeltiliyor.
+  // Araç geldi. Ders başlığıyla değil, müşterinin cümlesiyle açılır.
+  if (phase === "isEmri" && proc.job) {
+    const is = proc.job;
+    return (
+      <div className="flex min-h-dvh flex-col md:h-dvh md:flex-row">
+        <div className="h-[45dvh] shrink-0 md:h-full md:flex-1">
+          <Scene bench={proc.vehicleClass === "atolye-egzersizi"} interaction={proc.steps[0]?.interaction} amount={0} />
+        </div>
+
+        <div className="min-h-0 space-y-4 overflow-y-auto p-4 md:w-96 md:shrink-0">
+          <button onClick={onFinish} className="text-xs text-zinc-500 hover:text-zinc-300">
+            ← aşamalar
+          </button>
+
+          <p className="text-xs uppercase tracking-widest text-amber-500/80">İş emri</p>
+          <h2 className="text-base font-medium text-zinc-100">{proc.title}</h2>
+
+          {is.vehicle && <p className="text-sm text-zinc-400">{is.vehicle}</p>}
+
+          <blockquote className="border-l-2 border-amber-500/60 pl-3 text-[15px] leading-relaxed text-zinc-100">
+            “{is.complaint}”
+          </blockquote>
+
+          {is.history && (
+            <p className="text-sm leading-relaxed text-zinc-400">
+              <span className="text-zinc-500">Geçmiş: </span>
+              {is.history}
+            </p>
+          )}
+          {is.ustaNotu && (
+            <p className="rounded border border-zinc-800 bg-zinc-900/60 p-3 text-sm leading-relaxed text-zinc-300">
+              <span className="text-zinc-500">Usta: </span>
+              {is.ustaNotu}
+            </p>
+          )}
+
+          <p className="text-xs text-zinc-500">
+            Usta bu işi {proc.estimatedMinutes} dakikada bitiriyor.
+          </p>
+
+          <button
+            onClick={() => setPhase("ders")}
+            className="w-full rounded bg-amber-500 py-2 text-sm font-medium text-zinc-900"
+          >
+            İşi al
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (phase === "ders") {
     const step = proc.steps[ders];
     const i = step.interaction;
@@ -397,11 +509,65 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
         ))}
         <button
           disabled={checked.length < blocking.length}
-          onClick={() => setPhase("steps")}
+          onClick={() => {
+            setBasladi(Date.now());
+            setPhase("steps");
+          }}
           className="w-full rounded bg-amber-500 py-2 text-sm font-medium text-zinc-900 disabled:bg-zinc-700 disabled:text-zinc-500"
         >
           Başla
         </button>
+      </div>
+    );
+  }
+
+  // Müşteriye anlatma. Ustanın "söyle bakalım, ne bulduk" dediği an; not
+  // verilmez, düzeltilir. Öğrenilen şeyi kendi cümlesiyle kurmak, öğrenmenin
+  // kendisidir — bilişsel çıraklıkta buna articulation deniyor.
+  if (phase === "musteri" && proc.customerReport) {
+    const rapor = proc.customerReport;
+    const secilen = musteri === undefined ? undefined : rapor.options[musteri];
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 p-4">
+        <p className="text-xs uppercase tracking-widest text-amber-500/80">Müşteri bekliyor</p>
+        <p className="text-sm text-zinc-300">{rapor.question}</p>
+
+        {karistir(
+          rapor.options.map((o, n) => ({ o, n })),
+          `${proc.id}:musteri`,
+        ).map(({ o, n }) => (
+          <button
+            key={o.verdict}
+            onClick={() => setMusteri(n)}
+            disabled={secilen !== undefined}
+            className={`block w-full rounded border px-3 py-2 text-left text-sm ${
+              musteri === n
+                ? "border-amber-400 bg-zinc-800 text-zinc-100"
+                : "border-zinc-700 text-zinc-300 hover:border-zinc-500 disabled:hover:border-zinc-700"
+            }`}
+          >
+            {o.label}
+          </button>
+        ))}
+
+        {secilen && (
+          <div
+            className={`rounded border p-3 text-sm leading-relaxed ${
+              secilen.correct ? "border-emerald-800 bg-emerald-950/40 text-emerald-200" : "border-red-800 bg-red-950/40 text-red-200"
+            }`}
+          >
+            {secilen.explain}
+          </div>
+        )}
+
+        {secilen && (
+          <button
+            onClick={() => setPhase("quiz")}
+            className="w-full rounded bg-amber-500 py-2 text-sm font-medium text-zinc-900"
+          >
+            Bitiş testine geç
+          </button>
+        )}
       </div>
     );
   }
@@ -453,8 +619,15 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
       <div className="space-y-4 p-4">
         <p className="text-3xl font-medium text-zinc-100">{r.score} puan</p>
         <p className="text-sm text-zinc-400">
-          {r.passed ? "Geçtin. Bu prosedürü ustalıkla bitirdin." : "Geçemedin. Aşağıdaki maddeleri tekrar et."}
+          {r.passed ? "Geçtin. Bu işi ustalıkla bitirdin." : "Geçemedin. Aşağıdaki maddeleri tekrar et."}
         </p>
+
+        {/* Süre ceza değil ayna: ustanınkiyle yan yana durur, puana girmez. */}
+        {sure !== undefined && (
+          <p className="text-sm text-zinc-500">
+            Tek başına süren: {Math.max(1, Math.round(sure / 60000))} dk · usta {proc.estimatedMinutes} dk
+          </p>
+        )}
 
         <ul className="space-y-1 text-sm">
           {Object.entries(r.flags).map(([flag, ok]) => (
@@ -489,12 +662,32 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
 
   const step = proc.steps[index];
   const result = evaluate(step, input, tool);
+  // İkinci tur: ipucu ve öğretim notu kapalı. Destek kalıcı olursa öğrenci ona
+  // yaslanır; bilenler için ayrıntılı rehberlik yavaşlatıcıdır (uzmanlık
+  // tersine dönmesi). Hata geri bildirimi kapanmaz — usta da yanlışı söyler.
+  const ipucsuz = tur === 2;
   const next = () => {
-    setLog((l) => [...l, { stepId: step.id, type: step.interaction.type, mistakes: dirty ? 1 : 0 }]);
+    const son = index + 1 >= proc.steps.length;
+    const kayit = { stepId: step.id, type: step.interaction.type, mistakes: dirty ? 1 : 0 };
     setDirty(false);
     setInput(ZERO);
-    if (index + 1 >= proc.steps.length) setPhase("quiz");
-    else setIndex(index + 1);
+
+    if (!son) {
+      setLog((l) => [...l, kayit]);
+      setIndex(index + 1);
+      return;
+    }
+    // Usta yanında bitti; şimdi tek başına. Puanlanan koşu bu ikincisidir.
+    if (proc.ustaTekrari && tur === 1) {
+      setLog([]);
+      setTur(2);
+      setIndex(0);
+      setBasladi(Date.now());
+      return;
+    }
+    setLog((l) => [...l, kayit]);
+    setSure(basladi ? Date.now() - basladi : undefined);
+    setPhase(proc.customerReport ? "musteri" : "quiz");
   };
 
   return (
@@ -508,12 +701,18 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
       </div>
 
       <div className="min-h-0 space-y-4 overflow-y-auto p-4 md:w-96 md:shrink-0">
+      {ipucsuz && (
+        <p className="rounded border border-amber-500/40 bg-amber-500/5 px-3 py-2 text-xs text-amber-300/90">
+          Tek başına. Usta bakıyor, ipucu yok — puanlanan koşu bu.
+        </p>
+      )}
+
       <div>
         <p className="text-xs uppercase tracking-widest text-zinc-500">
           Adım {step.id} / {proc.steps.length}
         </p>
         <p className="text-sm text-zinc-100">{step.instruction}</p>
-        {step.hint && <p className="mt-1 text-xs text-zinc-500">{step.hint}</p>}
+        {!ipucsuz && step.hint && <p className="mt-1 text-xs text-zinc-500">{step.hint}</p>}
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -530,7 +729,9 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
         ))}
       </div>
 
-      <Control step={step} input={input} setInput={apply} tohum={`${proc.id}:${step.id}`} />
+      {/* Tohuma tur ekleniyor: ikinci turda şıklar aynı sırayla gelmesin,
+          çırak yeri değil cevabı hatırlasın. */}
+      <Control step={step} input={input} setInput={apply} tohum={`${proc.id}:${step.id}:${tur}`} />
 
       {result.mistake && result.feedback && (
         <div className="rounded border border-red-800 bg-red-950/50 p-3 text-sm text-red-200">
@@ -548,9 +749,15 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
               {result.feedback}
             </p>
           )}
-          {step.teachingNote && <p className="text-xs italic text-zinc-500">{step.teachingNote}</p>}
+          {!ipucsuz && step.teachingNote && <p className="text-xs italic text-zinc-500">{step.teachingNote}</p>}
           <button onClick={next} className="w-full rounded bg-amber-500 py-2 text-sm font-medium text-zinc-900">
-            {index + 1 >= proc.steps.length ? "Bitiş testine geç" : "Sonraki adım"}
+            {index + 1 < proc.steps.length
+              ? "Sonraki adım"
+              : proc.ustaTekrari && tur === 1
+                ? "Şimdi tek başına yap"
+                : proc.customerReport
+                  ? "Müşteriye anlat"
+                  : "Bitiş testine geç"}
           </button>
         </div>
       )}
