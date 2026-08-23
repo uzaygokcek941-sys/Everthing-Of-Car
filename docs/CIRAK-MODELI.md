@@ -1,0 +1,226 @@
+# Çırak Modeli — Nasıl öğreteceğiz
+
+`docs/MOTOR-MUFREDAT.md` **ne** öğreteceğimizi belirledi. Bu belge **nasıl** öğreteceğimizi
+belirler ve uygulamanın ders biçimini değiştirir.
+
+## 1. Tez
+
+Üç model var. Üçünün de bildiği ve bilmediği bir şey var.
+
+| | Okul (MEB) | Sanayi (usta-çırak) | Bizim olacağımız |
+|---|---|---|---|
+| Öğrenmenin birimi | **Konu** — "Sabit Motor Parçaları" | **İş** — "şu araç geldi" | **İş** |
+| Sıra | Sistemli, boşluksuz | O gün ne geldiyse — rastgele | **Sistemli** |
+| Gerekçe | Kitapta var, sınavda çıkar | Çoğu zaman söylenmez: "şöyle yap" der, neden'i demez | **Her adımda söylenir** |
+| Tekrar | Bir kez | Yüzlerce kez | **Sınırsız** |
+| Hata | Kâğıt üzerinde | Pahalı, bu yüzden çırağa yaptırılmaz | **Bedava — bilerek yaptırılır** |
+| Süre | 4 yıl, çoğu teorik | 3-5 yıl, ilk yılı çoğunlukla süpürge | **Kısa ve doğrudan** |
+| El hissi | Yok denecek kadar az | **Var — asıl değeri bu** | **Yok** |
+
+Sanayinin yöntemi doğru: iş üzerinden, sorumluluğu kademeli artırarak, ustanın gözü üstünde.
+Ama sanayinin üç kusuru var — **rastgelelik** (çırak o gün gelen aracı öğrenir), **sessizlik**
+(usta işi yapar, neden'i anlatmaz; anlatacak vakti de yoktur) ve **yavaşlık** (ilk yıl büyük
+ölçüde ayak işi). MEB bu üç kusuru düzeltir ama karşılığında işi kâğıda çevirir.
+
+**Biz sanayinin yöntemini alıp üç kusurunu atacağız.** Okulun sistemliliğini alacağız ama
+konu-merkezli olmasını almayacağız.
+
+Dürüst sınır: **el hissini veremeyiz.** Tork anahtarının klik anı, cıvatanın yürüdüğü an,
+sesin tınısı, yağın kokusu — bunlar ekranda öğrenilmez. Uygulama çırağın **kafasını** eğitir,
+elini eğitmez. Konumumuz "atölyenin yerine geçer" değil, "**atölyeye hazır gelir**" olmalı;
+aksini söylemek ilk gerçek atölye gününde çürür.
+
+## 2. Sanayinin yöntemi neden işe yarıyor
+
+Usta-çırak ilişkisi eğitim biliminde adı konmuş bir modeldir: **bilişsel çıraklık**
+(Collins, Brown, Newman). Altı yöntemi var ve altısı da sanayide zaten uygulanır:
+
+| Yöntem | Sanayideki karşılığı | Bizdeki karşılığı |
+|---|---|---|
+| **Modeling** (usta yapar, düşüncesini sesli söyler) | "Bak şimdi, bunu şöyle tutuyorum çünkü…" | Anlatım fazı — ama usta artık **sesli düşünmeli** |
+| **Coaching** (usta izler, anında müdahale eder) | "Dur, ters çeviriyorsun" | Adım geri bildirimi (`commonMistake`) |
+| **Scaffolding + fading** (destek verilir, sonra çekilir) | Önce tutar, sonra bırakır | **Yok — eklenecek: usta modu** |
+| **Articulation** (öğrenci ne yaptığını anlatır) | "Söyle bakalım, neden bu conta?" | **Yok — eklenecek: müşteriye anlatma** |
+| **Reflection** (kendi işini ustanınkiyle karşılaştırır) | "Benim yaptığımla seninkini karşılaştır" | **Yok — eklenecek: usta değerlendirmesi** |
+| **Exploration** (kendi başına problem çözer) | "Bu araç senin, bak bakalım" | Teşhis dersleri (kısmen var) |
+
+İki ek bulgu, ders tasarımını doğrudan belirliyor:
+
+- **Solmalı örnek (faded worked examples):** önce tam çözüm gösterilir, sonra son adım
+  boş bırakılır, sonra son iki adım… en sonunda öğrenci tek başına yapar. Usta-çırak
+  ilişkisinin kendisi budur ve prosedürel beceride en güçlü kanıtlı yöntemlerden biridir.
+- **Uzmanlık tersine dönmesi (expertise reversal):** acemiye yarayan ayrıntılı rehberlik,
+  ilerlemiş öğrenciye **zarar verir**. Yani ipuçları kalıcı olmamalı; bilen birine ipucu
+  göstermek onu yavaşlatır. Bu, "usta modu"nun bir konfor özelliği değil, **gereklilik**
+  olduğu anlamına gelir.
+
+## 3. Ders artık bir iş emridir
+
+Bugün ders şu: başlık → anlatım → güvenlik → adımlar → test → puan.
+Yarın ders şu: **atölyeye bir araç girer.**
+
+### 3.1 İş emrinin dokuz bölümü
+
+| # | Bölüm | Ne olur | Bilişsel çıraklık karşılığı |
+|---|---|---|---|
+| 1 | **Araç geldi** | Müşteri şikâyeti, araç, kilometre, geçmiş iş, ustanın notu | Bağlam |
+| 2 | **Ne sorarsın** | Müşteriye sorulacak doğru sorular | Exploration |
+| 3 | **İşi al ya da alma** | Bu iş sende mi, ustada mı, dışarıda mı (rektifiye, kaynak, HV) | Karar |
+| 4 | **Hazırlık** | Güvenlik kuralları + doğru alet seçimi | Scaffolding |
+| 5 | **Usta yapıyor** | Usta işi yapar ve **neden'ini sesli söyler** | Modeling |
+| 6 | **Beraber yapıyoruz** | Adımlar, ipucu açık, hata anında müdahale | Coaching |
+| 7 | **Sen yapıyorsun** | Aynı iş, ipucu kapalı, süre tutuluyor | Fading |
+| 8 | **Müşteriye anlat** | Ne buldun, ne yaptın, ne yapılmalı, yapılmazsa ne olur | Articulation |
+| 9 | **Usta ne der** | Sonuç, hatalar, ustanın kendi yaptığıyla karşılaştırma | Reflection |
+
+Bugünkü beş faz (`ders → safety → steps → quiz → done`) bu dokuzun altısını zaten karşılıyor.
+Eksik olan üçü: **işi alma kararı (3), ipuçsuz tekrar (7), müşteriye anlatma (8)**.
+
+### 3.2 Kademeler — aşama artık konu değil, çırağın rütbesi
+
+Müfredatın görünen ekseni MEB birimi olmaktan çıkar, **çırağın kademesi** olur.
+MEB/ASE eşlemesi kaybolmaz; ders başına saklanır (belgeye ve `docs/MUFREDAT.md`'ye lazım).
+
+| Kademe | Adı | Çırak burada ne yapabilir | Örnek işler |
+|---|---|---|---|
+| 0 | **Süpürge ve ışık** | Atölyede güvenle durur, aracı emniyete alır, ustaya ışık tutar | KKD, kaldırma-sehpalama, atölye düzeni |
+| 1 | **Alet veren** | İstenen aleti doğru seçip verir, tork anahtarını ayarlar, kılavuzdan değer bulur | El aletleri, ölçü aletleri, tork anahtarı, **kılavuz okuma** |
+| 2 | **Sökücü** | Söker; sırayı bozmaz, işaretler, dizer, temizler | Cıvata sökme, sıkışmış cıvata, filtre, manifolt |
+| 3 | **Takan** | Takar; elle başlatır, sırayla ve torkla sıkar, sızdırmazlığı sağlar | Buji, kapak, conta, kayış |
+| 4 | **Ölçen** | Ölçer ve okuduğunu söyler | Sentil, kumpas, mikrometre, kompresyon, yağ basıncı |
+| 5 | **Karar veren** | Ölçüyü limitle karşılaştırır: **kullanılır mı, kullanılmaz mı** | Silindir ölçümü, yatak boşluğu, düzlem sapması, yenileştirme kararı |
+| 6 | **Teşhis eden** | Semptomdan sisteme iner, ölçerek eler | Çalışmama, güç kaybı, ısınma, duman, ses |
+| 7 | **İş alan** | Müşteriyle konuşur, süreyi ve bedeli tahmin eder, sınırını bilir | İş kabul, dışarı verme, sınır dersleri |
+
+Bir iş birden çok kademede görünebilir — **görünmelidir de**. Yağ değişimi 2. kademede
+"söktün mü", 4. kademede "eski yağda ne gördün", 6. kademede "yağ tüketiyor, neden"dir.
+Sanayide de öyledir: aynı işi her yıl bir kademe yukarıdan yaparsın.
+
+## 4. Ustanın kuralları — ve uygulamadaki karşılıkları
+
+Bunlar süs değil; her biri bir tasarım kuralına çevrildi.
+
+| Usta kuralı | Uygulama kuralı |
+|---|---|
+| **Ucuz hatayı yaptır, pahalı hatayı durdur** | `commonMistake` ikiye ayrılır: `ucuz` → hatayı yaptır, sonucu göster, dersi oradan ver. `pahali` → adım tamamlanmadan durdur ("dur, o kadar değil"). Bu, bugün hiçbir tetiğe bağlı olmayan `commonMistake.if` alanına ilk gerçek anlamını verir |
+| **Önce elle, sonra anahtarla** | Takma işlerinde "elle başlatma" ayrı ve atlanamaz bir adım olur |
+| **Söktüğün sırayı boz, taktığın sırayı bozma** | Dizme/işaretleme gerçek bir adımdır, dekor değil |
+| **Ölçmediğin şeye karar verme** | Karar adımı ancak ölçüm adımından sonra açılır |
+| **Parçayı değil sebebi değiştir** | Teşhis derslerinde "parça değiştirerek dene" her zaman bir şıktır ve her zaman yanlıştır |
+| **Bilmiyorsan sor** | **"Ustayı çağırırım" her teşhis dersinde geçerli bir şıktır ve bazı derslerde DOĞRU şıktır.** Bugün uygulamada yok; en büyük eksiklerden biri — sanayide çırağı kurtaran cümle budur |
+| **Aracı sahibine anlat** | Müşteriye anlatma fazı |
+| **Geri gelen araç ustanın adıdır** | Hatalı biten iş, sonraki bir derste "bu araç geri geldi" olarak karşına çıkar |
+
+## 5. Dil ve ton
+
+Ders metinleri okul kitabı gibi değil, **usta ağzı** yazılır:
+
+- Kısa cümle, emir kipi, **sonra gerekçe**. "Sıcak motorda buji sökme — alüminyum kapakta diş gider."
+- Gerekçe her zaman **maddi sonuçla** biter: ne kırılır, ne kaçırır, ne kadara patlar, kim yanar.
+- Terim kullanılır ama ilk geçtiğinde ustanın dediği gibi de söylenir ("segman", "gömlek").
+- Öğrenciye "öğrenci" denmez, **çırak** denir. "Prosedür" değil **iş**. "Aşama" değil **kademe**.
+- Övgü ucuz verilmez. Usta "aferin" demez; "tamam, sıradaki" der. Geçilen işte kutlama değil,
+  **bir sonraki iş** vardır.
+
+## 6. Ne değişecek — veri ve kod
+
+Projenin kuralı duruyor: **ders veridir, motor kod.** Aşağıdaki dokuz maddenin yedisi veri,
+ikisi yapısal kod. Hiçbiri derse özel kod değil.
+
+### 6.1 Ders JSON'una eklenecekler (veri)
+
+```jsonc
+"job": {                          // 1. bölüm: araç geldi
+  "vehicle": "Binek, sıra 4 benzinli, 180.000 km",
+  "complaint": "Araba çekmiyor.",          // müşterinin kendi cümlesi
+  "history": "İki hafta önce başka bir yerde buji değişmiş.",
+  "ustaNotu": "Müşteri acelesi var, öğleden sonra alacak."
+},
+"intake": [ /* 2. bölüm: ne sorarsın — inspect-and-choose adımları */ ],
+"kabul": { /* 3. bölüm: işi al / ustaya ver / dışarı ver */ },
+"customerReport": { /* 8. bölüm: müşteriye ne söylersin */ },
+"variants": [ /* aynı işin farklı araç ve ölçüm okumalarıyla tekrarı */ ]
+```
+
+Ayrıca **zaten yazılı ama hiç kullanılmayan iki alan** işe koşulur:
+`prerequisites` (164 dosyanın hepsinde var, hiçbir yerde denetlenmiyor) → "bu işi almadan
+önce şunu yapmış olacaksın"; `estimatedMinutes` (hepsinde var, ekranda hiç görünmüyor) →
+usta süresi, 7. bölümde çırağın süresiyle karşılaştırılır.
+
+### 6.2 Motora eklenecek iki yapısal özellik (kod)
+
+1. **Usta modu (fading).** Aynı adım listesi ikinci turda: `hint`, `teachingNote` ve hata
+   metni gizli, süre tutuluyor, şık sırası farklı tohumla karıştırılıyor. Tek bir bayrak;
+   derse özel dal yok. *Uzmanlık tersine dönmesi bunu zorunlu kılıyor.*
+2. **İş emri ve müşteri fazları.** İki yeni faz (`isEmri`, `musteri`) — `Procedure.tsx`'in
+   mevcut faz makinesine iki dal. Ders verisi olmayan derslerde faz atlanır, eski dersler
+   çalışmaya devam eder.
+
+`interactions.ts`'e **dokunulmuyor**: yukarıdakilerin tamamı sekiz mevcut etkileşim tipiyle
+yazılabiliyor. Bu, tasarımın doğru olduğunun testi — dört alan boyunca motor açılmadıysa,
+pedagoji değişikliği de motoru açmamalı.
+
+### 6.3 Bunun zorunlu ön koşulu
+
+Çıraklık modeli **yapmaya** dayanır. Uygulamanın bugünkü 1.122 adımının %79'u çoktan seçmeli;
+el hareketi içeren adım 86, tork/açı adımı yalnız 4. Bu dağılımla "sanayi gibi öğretiyoruz"
+denemez — bugünkü hâliyle uygulama sanayiyi değil, **yazılı sınavı** taklit ediyor.
+
+Dahası ölçüm adımları şu an bedava geçiyor (kaydırıcı kabul aralığının ortasında başlıyor ve
+hata metni doğru aralığı ekrana yazıyor). **Ölçen** ve **karar veren** kademeleri bu kaçak
+kapatılmadan yazılırsa model kâğıt üstünde kalır.
+
+## 7. Örnek — bir dersin dönüşümü
+
+`motor.performans-kaybi` bugün şöyle başlıyor (1. adım, birebir):
+
+> **Adım 1** — "Müşteri geldi: 'Araba çekmiyor.' Başka bir şey söylemiyor."
+> *Kaputu açmadan önce ne yapılır?* → dört şık
+
+İçerik doğru, **yeri yanlış**: iş emri bir adımın içine sıkışmış. Çırak modelinde aynı ders:
+
+| Bölüm | İçerik |
+|---|---|
+| **Araç geldi** | Binek, sıra 4 benzinli, 180.000 km. Müşteri: "Araba çekmiyor." Geçmiş: iki hafta önce başka yerde buji değişmiş. Ustanın notu: "Öğleden sonra alacak." |
+| **Ne sorarsın** | Ne zaman başladı · soğukta mı sıcakta mı · rölantide mi yükte mi · sürekli mi ara ara mı · sarsıntı var mı *(mevcut 1. adımın şıkları buraya taşınır)* |
+| **İşi al** | Şikâyet mekanik — iş sende. Yakıt basıncı ölçümü gerekiyorsa alet var mı? Yoksa ustaya söyle |
+| **Hazırlık** | Çalışan motorda bobin çekilmez *(mevcut safety)* + alet seçimi |
+| **Usta yapıyor** | Usta eleme mantığını sesli kurar: "Sarsıntı var mı diye soruyorum çünkü sarsıntı tek silindiri, sarsıntısız kayıp bütün motoru gösterir." |
+| **Beraber** | Mevcut 7 adım, ipuçları açık |
+| **Sen yap** | Aynı 7 adım, ipucu kapalı, süre tutuluyor, **farklı varyant**: bu sefer sarsıntı yok — yani cevap tek silindir değil, solunum yolu |
+| **Müşteriye anlat** | "Buji yenmiş ama sebep o değil; egzoz karşı basıncı yüksek, katalizör tıkalı. Şimdi yapmazsan motor ısınır ve yeni katalizör de gider." |
+| **Usta ne der** | Yaptığın eleme sırası + kaçırdığın adım + ustanın süresi |
+
+Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişiyor, üstüne üç yeni bölüm
+(işi al, sen yap, müşteriye anlat) ekleniyor.
+
+## 8. Ne değişmiyor
+
+- **Üretici değeri uydurulmaz.** `sourceRequired` künyeleri aynen kalır; müşteri şikâyeti
+  ve senaryo kurgulanabilir, **teknik sayı kurgulanamaz**.
+- **Usta onayı şartı.** `reviewedByMechanic` her ders için geçerli; 164 dersin hiçbiri
+  henüz geçmedi. Çırak modeli bu kapıyı kolaylaştırmaz, **zorlaştırır**: artık müşteriye
+  söylenen cümle de denetlenmeli.
+- **MEB/ASE eşlemesi.** Kademeler görünen eksen olur ama her ders MEB birimini ve ASE
+  alanını taşımaya devam eder. Kapsam iddiamızın belgesi budur.
+- **Kapsam dışı işler.** SRS, immobilizer, HV, şasi çekme, ADAS ve emisyon iptali —
+  bunlar 7. kademenin (**iş alan**) dersleridir: çırak burada "bu iş bende değil" demeyi
+  öğrenir. Sanayide de öyle öğrenilir.
+
+## 9. Sıra
+
+1. Ölçüm kaçağını kapat *(çıraklık modelinin ön koşulu)*
+2. Usta modu (fading) + iş emri/müşteri fazları — iki yapısal ekleme, `interactions.ts` kapalı
+3. `commonMistake` ucuz/pahalı ayrımı — bugün ölü olan alanı çalıştırır
+4. "Ustayı çağırırım" şıkkını teşhis derslerine ekle
+5. Müfredatı kademelere göre yeniden diz (28 mevcut ders taşınır, yeniden yazılmaz)
+6. `docs/MOTOR-MUFREDAT.md`'deki 34 yeni dersi bu biçimde yaz
+7. Usta onayı — Faz 4
+
+## 10. Kaynaklar
+
+Bilişsel çıraklık (Collins, Brown, Newman; Collins, Brown, Holum — *Cognitive Apprenticeship:
+Making Thinking Visible*), solmalı çözümlü örnek ve uzmanlık tersine dönmesi literatürü.
+Bu belge yazılırken kaynakların tam metinlerine erişilemedi; arama özetlerinden yararlanıldı.
+Sanayi tarafı (kademeler, usta kuralları, iş emri akışı) **saha bilgisidir ve bir usta
+tarafından okunmalıdır** — `docs/MOTOR-MUFREDAT.md`'deki uyarı burada da geçerli.
