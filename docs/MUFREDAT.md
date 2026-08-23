@@ -117,3 +117,11 @@ testi, sonuçlarını *yorumlayarak arıza tespiti* kazanımıyla birlikte veril
 
 **Uygulamadaki karşılığı:** `web/public/curriculum/lastik-tekerlek.json` — 10 aşama, 25 prosedür.
 Aşama sırası bu kazanım sırasıdır. Fren sistemi bilinçli olarak dışarıda: MEB'de ayrı birim.
+
+---
+
+## 6. Motor alanının derin karşılaştırması
+
+Motor ve Mekanik alanı için MEB programının ASE A1 ve MYK 11UY0021-4 ile karşılaştırması,
+motorun tam sistem/arıza/teşhis haritası ve önerilen genişletilmiş müfredat ayrı belgede:
+`docs/MOTOR-MUFREDAT.md`.
