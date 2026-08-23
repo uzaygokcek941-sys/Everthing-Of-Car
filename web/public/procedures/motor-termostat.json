@@ -1,7 +1,7 @@
 {
   "id": "motor.termostat",
   "area": "motor-mekanik",
-  "stage": 5,
+  "stage": 6,
   "title": "Termostat Değişimi ve İki Arıza Yönünün Ayrımı",
   "vehicleClass": "binek-arac",
   "estimatedMinutes": 22,

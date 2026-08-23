@@ -1,7 +1,7 @@
 {
   "id": "motor.volan-kece",
   "area": "motor-mekanik",
-  "stage": 8,
+  "stage": 11,
   "title": "Volan ve Arka Keçe: Kaçağı Değil Sebebini Değiştirmek",
   "vehicleClass": "binek-arac",
   "estimatedMinutes": 30,

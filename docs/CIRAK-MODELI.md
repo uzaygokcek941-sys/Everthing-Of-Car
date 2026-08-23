@@ -262,8 +262,12 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    bu hamleyi zaten kendi sözleriyle öğrettiği için oralara ikinci kez
    eklenmedi. Bir kapı doldurmayı engelliyor: gerekçesiz konan şık, sınırın
    nerede olduğunu söylemeyen şık kabul edilmiyor
-6. Müfredatı kademelere göre yeniden diz (28 mevcut ders taşınır, yeniden yazılmaz)
-7. `docs/MOTOR-MUFREDAT.md`'deki 34 yeni dersi bu biçimde yaz
+6. ~~Müfredatı yeniden diz~~ — **yapıldı**: Motor ve Mekanik artık 16 aşama,
+   75 ders. 28 mevcut ders taşındı, yeniden yazılmadı; 47 boş slot `yazilmadi`
+   olarak açık duruyor ve müfredat kapısı bunu denetliyor. Her derse **kademe**
+   (0-7) işlendi ve ekranda görünüyor: aşama konuyu, kademe çırağın ne
+   yapabildiğini söyler. Aşama kilidi artık geçmeye bakıyor — denemeye değil
+7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

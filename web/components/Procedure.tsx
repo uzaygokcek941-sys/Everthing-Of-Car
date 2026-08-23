@@ -600,7 +600,15 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
           disabled={!allAnswered}
           onClick={() => {
             const r = grade(proc, log, answers);
-            const merged = { ...done, [proc.id]: { score: r.score, at: new Date().toISOString() } };
+            // En iyi puan kalır. Bulut tarafı zaten böyle birleştiriyordu; yerelde
+            // son deneme üstüne yazıyordu, yani geçilmiş bir dersi tekrar deneyip
+            // düşük almak aşama kilidini geri kapatıyordu.
+            const onceki = done[proc.id];
+            const merged = {
+              ...done,
+              [proc.id]:
+                onceki && onceki.score >= r.score ? onceki : { score: r.score, at: new Date().toISOString() },
+            };
             yerelYaz(merged);
             setDone(merged);
             void bulutaYaz(proc.id, r.score, r.passed);

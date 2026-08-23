@@ -434,8 +434,11 @@ eklenen bütün ölçüm dersleri de bedava puana dönüşür. **Sıra önemli: 
 
 ## 7. Önerilen kendi müfredatımız
 
-15 aşama, 62 ders. Mevcut 28 ders korunuyor (yeniden yazılmıyor, yerleri değişiyor);
-**34 yeni ders** ekleniyor. `[V]` = mevcut, `[Y]` = yeni.
+16 aşama, 75 ders. Mevcut 28 ders korunuyor (yeniden yazılmıyor, yerleri değişiyor);
+**47 yeni ders** ekleniyor. `[V]` = mevcut, `[Y]` = yeni.
+
+> Bu satır önce "15 aşama, 62 ders / 34 yeni" diyordu; tablo sayılınca tutmadı.
+> Doğrusu tablonun kendisidir, özet yanlış yazılmıştı.
 
 | # | Aşama | Dersler | MEB karşılığı | ASE A1 |
 |---|---|---|---|---|
@@ -474,7 +477,7 @@ eklenen bütün ölçüm dersleri de bedava puana dönüşür. **Sıra önemli: 
 ### 7.2 Etkileşim tipi dağılımı — bilinçli hedef
 
 Mevcut alanın sorunu ders sayısı değil, **etkileşim dengesizliği**: uygulamadaki 1.122
-adımın %79'u çoktan seçmeli. Yeni 34 dersin hedefi:
+adımın %79'u çoktan seçmeli. Yeni 47 dersin hedefi:
 
 - `measure` — silindir ölçümü, segman ağzı, düzlem sapması, karşı basınç, yağ basıncı, vakum
   (**önce kaydırıcı kaçağı kapatılmalı**)
@@ -494,7 +497,7 @@ adımın %79'u çoktan seçmeli. Yeni 34 dersin hedefi:
 - **Gerçek marka/model motor ve ticari CAD:** kullanılmaz (mevcut kural).
 - **Üretici değeri uydurulmaz:** tork, tolerans, boşluk, sıcaklık, basınç — hepsi
   `sourceRequired` künyesiyle boş bırakılır; ölçüm adımları iki okuma verip **farkı** sorar.
-- **Usta onayı olmadan yayın yok:** `reviewedByMechanic` bu 34 yeni ders için de geçerlidir;
+- **Usta onayı olmadan yayın yok:** `reviewedByMechanic` bu 47 yeni ders için de geçerlidir;
   şu an 164 dersin hiçbiri onaydan geçmemiştir.
 
 ---
@@ -503,7 +506,7 @@ adımın %79'u çoktan seçmeli. Yeni 34 dersin hedefi:
 
 1. **Ölçüm kaçağını kapat.** Kaydırıcı sınırlarını kabul aralığına göre değil sabit/rastgele
    bir tabana göre kur; hata metninden kabul aralığını kaldır. Aksi hâlde eklenecek ölçüm
-   ağırlıklı 34 ders de bedava puan olur.
+   ağırlıklı 47 ders de bedava puan olur.
 2. **Aşama 1 ve 2'nin eksik derslerini yaz** (belge okuma, temel mekanik işlemler) — kapsam
    iddiasındaki en görünür boşluk burası.
 3. **Aşama 5-8'i yaz** (yağlama, soğutma, emme/turbo, egzoz) — serviste en çok karşılaşılan

@@ -14,18 +14,31 @@ const AREAS = [
 ];
 const DONE_KEY = "efmc.done";
 
-type Proc = { id: string; title: string; status: string };
+type Proc = { id: string; title: string; status: string; kademe?: number };
 type Stage = { no: number; title: string; why: string; gate: string; ustalikIsareti: string; procedures: Proc[] };
 // ustalikTanimi bazi alan dosyalarinda tek metin, bazilarinda satir dizisi.
 // Ikisi de icerik acisindan gecerli; bilesen ikisini de kabul eder.
-type Area = { title: string; goal: string; ustalikTanimi: string[] | string; stages: Stage[] };
+type Area = {
+  title: string;
+  goal: string;
+  ustalikTanimi: string[] | string;
+  stages: Stage[];
+  /** Çırağın rütbeleri. Aşama konuyu, kademe çırağın ne yapabildiğini söyler. */
+  kademeler?: string[];
+};
 type Done = Record<string, { score: number; at: string }>;
 
 /** Prosedür kimliği dosya adına birebir çevrilir: motor.buji-degisimi -> motor-buji-degisimi.json */
 const fileFor = (id: string) => `/procedures/${id.replace(/\./g, "-")}.json`;
 
 const writtenIn = (s: Stage) => s.procedures.filter((p) => p.status === "yazildi");
-const stageComplete = (s: Stage, done: Done) => writtenIn(s).every((p) => done[p.id]);
+
+// Geçmek 100 puandır: grade() ancak bütün maddeler karşılandığında geçirir.
+// Aşama kilidi de buna bakar. Eskiden yalnız "denendi mi" diye bakıyordu —
+// sıfır puanla bitiren bir sonraki aşamayı açıyordu. MYK B1'in mantığı bu
+// değil: kritik adımda hata affedilmiyor (docs/MUFREDAT.md).
+const gecti = (kayit?: { score: number }) => kayit !== undefined && kayit.score === 100;
+const stageComplete = (s: Stage, done: Done) => writtenIn(s).every((p) => gecti(done[p.id]));
 
 export default function Curriculum() {
   const [area, setArea] = useState<Area | null>(null);
@@ -119,9 +132,22 @@ export default function Curriculum() {
                           : "border-zinc-800/70 text-zinc-600"
                       }`}
                     >
-                      <span>{p.title}</span>
+                      <span>
+                        {p.title}
+                        {p.kademe !== undefined && area.kademeler?.[p.kademe] && (
+                          <span className="mt-0.5 block text-[11px] text-zinc-500">
+                            kademe {p.kademe} · {area.kademeler[p.kademe]}
+                          </span>
+                        )}
+                      </span>
                       <span className={`shrink-0 text-xs ${playable ? "text-amber-400" : "text-zinc-600"}`}>
-                        {result ? `${result.score} puan` : p.status === "yazildi" ? "başla" : "yazılmadı"}
+                        {result
+                          ? gecti(result)
+                            ? "geçti"
+                            : `${result.score} puan · tekrar`
+                          : p.status === "yazildi"
+                            ? "başla"
+                            : "yazılmadı"}
                       </span>
                     </button>
                   </li>

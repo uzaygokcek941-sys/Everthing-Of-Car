@@ -1,7 +1,7 @@
 {
   "id": "motor.supap-ayari",
   "area": "motor-mekanik",
-  "stage": 7,
+  "stage": 10,
   "title": "Supap Boşluğu: Ölçüm, Ayar ve Sıkının Neden Boştan Tehlikeli Olduğu",
   "vehicleClass": "binek-arac",
   "estimatedMinutes": 30,

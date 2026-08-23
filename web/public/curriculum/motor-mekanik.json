@@ -18,6 +18,7 @@
       "title": "Atölye, güvenlik ve aracı emniyete alma",
       "why": "Yanlış sehpalanan araç öldürür. Program da buradan başlıyor.",
       "mebUnit": "İş Sağlığı ve Güvenliği",
+      "aseAlan": null,
       "procedures": [
         {
           "id": "temel.kkd-ve-atolye",
@@ -27,7 +28,8 @@
             "kkd",
             "yangin",
             "acil-durum"
-          ]
+          ],
+          "kademe": 0
         },
         {
           "id": "temel.kaldirma-sehpalama",
@@ -37,7 +39,8 @@
             "kaldirma-noktalari",
             "sehpa",
             "aku-eksi-kutup"
-          ]
+          ],
+          "kademe": 0
         }
       ],
       "gate": "Aracı doğru noktadan kaldırıp sehpaya almadan hiçbir motor aşaması açılmaz.",
@@ -45,9 +48,10 @@
     },
     {
       "no": 1,
-      "title": "Alet takımları",
+      "title": "Alet, ölçü ve belge",
       "why": "Yanlış alet parçayı bozar. Buji lokması ile normal lokmanın farkını bilmeyen porseleni kırar.",
       "mebUnit": "Temel Servis Ekipmanları",
+      "aseAlan": null,
       "procedures": [
         {
           "id": "temel.el-aletleri",
@@ -57,7 +61,8 @@
             "anahtar-tipleri",
             "lokma-secimi",
             "uzatma-ve-mafsal"
-          ]
+          ],
+          "kademe": 1
         },
         {
           "id": "temel.olcu-aletleri",
@@ -67,7 +72,7 @@
             "olcme",
             "tolerans-okuma"
           ],
-          "kapsamNotu": "Verniyer aritmetiği şıklarla öğretiliyor. Skalayı ekranda çizip okutmak read-scale etkileşimini gerektirir; 3B ölçü aleti modeli gelene kadar bekliyor."
+          "kademe": 1
         },
         {
           "id": "temel.tork-anahtari",
@@ -77,7 +82,19 @@
             "tork-kavrami",
             "klik-noktasi",
             "anti-seize-etkisi"
-          ]
+          ],
+          "kademe": 1
+        },
+        {
+          "id": "temel.kilavuz-okuma",
+          "title": "Onarım kılavuzu, tork tablosu ve ölçü limiti okuma",
+          "status": "yazilmadi",
+          "teaches": [
+            "belge-okuma",
+            "tork-tablosu",
+            "olcu-limiti"
+          ],
+          "kademe": 1
         }
       ],
       "gate": "Verilen işe doğru aleti seçer; yanlış alet seçimi aşamayı bitirmez.",
@@ -88,6 +105,7 @@
       "title": "Temel mekanik işlemler",
       "why": "Cıvata sökmek işin yarısı. Diş sıyırmak işin sonu.",
       "mebUnit": "Temel Mekanik İşlemler",
+      "aseAlan": null,
       "procedures": [
         {
           "id": "temel.civata-sokme-takma",
@@ -97,7 +115,8 @@
             "sokme-yonu",
             "capraz-sikma-sirasi",
             "elle-baslatma"
-          ]
+          ],
+          "kademe": 2
         },
         {
           "id": "temel.sikismis-civata",
@@ -107,7 +126,8 @@
             "pas-sokucu",
             "isi",
             "ekstraktor"
-          ]
+          ],
+          "kademe": 2
         },
         {
           "id": "temel.dis-acma",
@@ -115,7 +135,20 @@
           "status": "yazildi",
           "teaches": [
             "dis-onarimi"
-          ]
+          ],
+          "kademe": 2
+        },
+        {
+          "id": "temel.mekanik-islemler",
+          "title": "Markalama, delme, eğeleme ve perçin",
+          "status": "yazilmadi",
+          "teaches": [
+            "markalama",
+            "delme",
+            "egeleme",
+            "percin"
+          ],
+          "kademe": 2
         }
       ],
       "gate": "Cıvatayı elle başlatmadan anahtara geçmez; çapraz sıkma sırasını uygular.",
@@ -126,6 +159,7 @@
       "title": "Motoru tanı",
       "why": "Parça değiştirmeden önce motorun nasıl çalıştığını bilmek gerekir.",
       "mebUnit": "Motor Terimleri ve Motoru Senteye Getirme",
+      "aseAlan": null,
       "procedures": [
         {
           "id": "motor.terimler-ve-cevrim",
@@ -136,7 +170,7 @@
             "ust-olu-nokta",
             "sikistirma-orani"
           ],
-          "kapsamNotu": "Motor kesiti modeli yok; piston ve supap hareketi henüz animasyonlu değil."
+          "kademe": 1
         },
         {
           "id": "motor.senteye-getirme",
@@ -146,7 +180,18 @@
             "sente-isareti",
             "krank-cevirme"
           ],
-          "kapsamNotu": "Krank ve kam kasnağı işaretleri model bekliyor."
+          "kademe": 1
+        },
+        {
+          "id": "motor.tipler-ve-atesleme-sirasi",
+          "title": "Motor tipleri ve ateşleme sırası",
+          "status": "yazilmadi",
+          "teaches": [
+            "sira-v-boxer",
+            "ohc-dohc",
+            "atesleme-sirasi"
+          ],
+          "kademe": 1
         }
       ],
       "gate": "Motorun hangi zamanda olduğunu işaretlerden okur.",
@@ -157,7 +202,7 @@
       "title": "Periyodik bakım",
       "why": "Ustanın ekmek parası burada. MYK B1 biriminin çekirdeği de bu.",
       "mebUnit": "Motor Donanımları / periyodik bakım işleri",
-      "mykUnit": "11UY0021-4/B1",
+      "aseAlan": null,
       "procedures": [
         {
           "id": "motor.buji-degisimi",
@@ -167,7 +212,8 @@
             "tork",
             "tirnak-boslugu",
             "elektrot-teshisi"
-          ]
+          ],
+          "kademe": 3
         },
         {
           "id": "motor.yag-ve-filtre",
@@ -178,7 +224,7 @@
             "conta",
             "seviye-kontrolu"
           ],
-          "kapsamNotu": "Aracın altı ve blok modeli bekliyor; tapa ve filtre dönüşü henüz animasyonlu değil."
+          "kademe": 3
         },
         {
           "id": "motor.hava-filtresi",
@@ -187,7 +233,28 @@
           "teaches": [
             "filtre-teshisi"
           ],
-          "kapsamNotu": "Hava filtre kutusu modeli bekliyor."
+          "kademe": 3
+        },
+        {
+          "id": "motor.sivi-seviyeleri",
+          "title": "Sıvı seviyeleri ve kaçak taraması",
+          "status": "yazilmadi",
+          "teaches": [
+            "seviye-kontrolu",
+            "kacak-tarama"
+          ],
+          "kademe": 3
+        },
+        {
+          "id": "motor.kayis-ve-gergi",
+          "title": "Aksesuar kayışı ve gergi kontrolü",
+          "status": "yazilmadi",
+          "teaches": [
+            "kayis-asinmasi",
+            "gergi",
+            "hiza"
+          ],
+          "kademe": 3
         }
       ],
       "gate": "Her bakım işini tork değerine uyarak bitirir ve söktüğü parçadan teşhis çıkarır.",
@@ -195,9 +262,72 @@
     },
     {
       "no": 5,
-      "title": "Soğutma ve yağlama sistemleri",
-      "why": "Motoru öldüren iki şey: susuz kalmak ve yağsız kalmak.",
+      "title": "Yağlama sistemi",
+      "why": "Motoru öldüren iki şeyden biri yağsız kalmaktır. Yağ basıncı düşen motor sessizce ölür.",
       "mebUnit": "Motor Donanımları",
+      "aseAlan": "D",
+      "procedures": [
+        {
+          "id": "motor.yag-basinci",
+          "title": "Yağ basıncı ölçümü",
+          "status": "yazildi",
+          "teaches": [
+            "basinc-okuma"
+          ],
+          "kademe": 4
+        },
+        {
+          "id": "motor.yaglama-devresi",
+          "title": "Yağ pompası, by-pass ve galeri",
+          "status": "yazilmadi",
+          "teaches": [
+            "pompa",
+            "by-pass",
+            "galeri"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.karter-havalandirma",
+          "title": "Karter havalandırma (PCV) ve blow-by",
+          "status": "yazilmadi",
+          "teaches": [
+            "pcv",
+            "karter-basinci",
+            "blow-by"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.yag-tuketimi",
+          "title": "Yağ tüketimi: segman mı, supap keçesi mi",
+          "status": "yazilmadi",
+          "teaches": [
+            "duman-zamani",
+            "kacak-testi"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.yag-kacagi",
+          "title": "Yağ kaçağının yerini bulmak",
+          "status": "yazilmadi",
+          "teaches": [
+            "uv-boya",
+            "temizle-calistir-izle"
+          ],
+          "kademe": 6
+        }
+      ],
+      "gate": "Basınç düşüklüğünde sebebi ölçerek bulur; müşüre değil manometreye bakar.",
+      "ustalikIsareti": "Yağ lekesini görüp 'keçe değişecek' demez; önce karter basıncını sorar."
+    },
+    {
+      "no": 6,
+      "title": "Soğutma sistemi",
+      "why": "Motoru öldüren ikinci şey susuz kalmaktır. Isınma şikâyeti tek bir arıza değil, altı ayrı arızanın ortak adıdır.",
+      "mebUnit": "Motor Donanımları",
+      "aseAlan": "D",
       "procedures": [
         {
           "id": "motor.sogutma-bakim",
@@ -208,7 +338,7 @@
             "hava-kilidi",
             "basinc-testi"
           ],
-          "kapsamNotu": "Radyatör kapağı, genleşme deposu ve üst hortum modeli bekliyor. Basınç testi cihazla değil, belirti okumayla öğretiliyor."
+          "kademe": 3
         },
         {
           "id": "motor.termostat",
@@ -217,26 +347,172 @@
           "teaches": [
             "acilma-sicakligi"
           ],
-          "kapsamNotu": "Termostat, kapağı ve radyatör alt tapası modeli bekliyor; cıvata sökme animasyonlu değil."
+          "kademe": 3
         },
         {
-          "id": "motor.yag-basinci",
-          "title": "Yağ basıncı ölçümü",
-          "status": "yazildi",
+          "id": "motor.su-pompasi",
+          "title": "Su pompası: sızdırma, boşluk ve uğultu",
+          "status": "yazilmadi",
           "teaches": [
-            "basinc-okuma"
+            "pompa-arizasi",
+            "triger-tahriki"
           ],
-          "kapsamNotu": "read-gauge yazılmadı: kadranlı manometre çizilmeden measure ile aynı davranırdı. Okuma koşulu ve yorumu inspect-and-choose ile veriliyor; kadran modeli gelince yeniden değerlendirilir."
+          "kademe": 3
+        },
+        {
+          "id": "motor.radyator-fan-kapak",
+          "title": "Radyatör, fan ve basınç kapağı",
+          "status": "yazilmadi",
+          "teaches": [
+            "tikaniklik",
+            "fan-devresi",
+            "kapak-basinci"
+          ],
+          "kademe": 4
+        },
+        {
+          "id": "motor.asiri-isinma",
+          "title": "Aşırı ısınma teşhis ağacı",
+          "status": "yazilmadi",
+          "teaches": [
+            "eleme-sirasi",
+            "blok-testi"
+          ],
+          "kademe": 6
         }
       ],
-      "gate": "Isınma şikâyetinde radyatörden mi termostattan mı olduğunu ayırır.",
-      "ustalikIsareti": "Hortumu elleyerek termostatın açılıp açılmadığını anlar."
+      "gate": "Isınma şikâyetinde 'nerede ısınıyor' sorusunu sorar ve arızayı yarıya indirir.",
+      "ustalikIsareti": "Termostatı değiştirip göndermez; kapak contasını da eler."
     },
     {
-      "no": 6,
-      "title": "Sabit motor parçaları",
+      "no": 7,
+      "title": "Emme yolu ve turbo",
+      "why": "Motor bir hava pompasıdır. Nefes yolundaki her kısıtlama güç kaybı olarak görünür.",
+      "mebUnit": "Sabit Motor Parçaları (kısmen)",
+      "aseAlan": "E",
+      "procedures": [
+        {
+          "id": "motor.emme-yalanci-hava",
+          "title": "Emme manifoldu ve yalancı hava",
+          "status": "yazilmadi",
+          "teaches": [
+            "vakum-kacagi",
+            "duman-makinesi"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.gaz-kelebegi",
+          "title": "Gaz kelebeği, kurum ve adaptasyon",
+          "status": "yazilmadi",
+          "teaches": [
+            "kurum",
+            "ogrenme"
+          ],
+          "kademe": 3
+        },
+        {
+          "id": "motor.turbo",
+          "title": "Turbo: çalışma, yatak aşınması ve yağ kaçağı",
+          "status": "yazilmadi",
+          "teaches": [
+            "saft-boslugu",
+            "yag-besleme"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.vnt-basinc",
+          "title": "VNT kanatları ve basınç kontrolü",
+          "status": "yazilmadi",
+          "teaches": [
+            "degisken-kanat",
+            "hedef-gercek-basinc"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.gdi-supap-kurumu",
+          "title": "GDI: emme supabı kurumu",
+          "status": "yazilmadi",
+          "teaches": [
+            "endoskop",
+            "ceviz-kabugu"
+          ],
+          "kademe": 5
+        }
+      ],
+      "gate": "Yalancı havayı duman makinesiyle bulur, tahminle conta değiştirmez.",
+      "ustalikIsareti": "Turbo değiştirmeden önce yağ besleme ve dönüşüne bakar; yoksa yenisi de gider."
+    },
+    {
+      "no": 8,
+      "title": "Egzoz ve emisyon",
+      "why": "Tıkalı bir çıkış, tıkalı bir girişten daha sinsidir: motor nefes alır ama veremez.",
+      "mebUnit": null,
+      "aseAlan": "E",
+      "procedures": [
+        {
+          "id": "motor.egzoz-kacagi",
+          "title": "Egzoz kaçağı ve kırık saplama",
+          "status": "yazilmadi",
+          "teaches": [
+            "tislama",
+            "saplama-cikarma"
+          ],
+          "kademe": 3
+        },
+        {
+          "id": "motor.katalizor-tikanmasi",
+          "title": "Katalizör tıkanması ve karşı basınç ölçümü",
+          "status": "yazilmadi",
+          "teaches": [
+            "karsi-basinc",
+            "sicaklik-farki"
+          ],
+          "kademe": 4
+        },
+        {
+          "id": "motor.egr",
+          "title": "EGR: sıkışma, kurum ve belirtileri",
+          "status": "yazilmadi",
+          "teaches": [
+            "kumanda-konum",
+            "kurum"
+          ],
+          "kademe": 3
+        },
+        {
+          "id": "motor.dpf",
+          "title": "DPF ve rejenerasyon",
+          "status": "yazilmadi",
+          "teaches": [
+            "fark-basinci",
+            "kul-yuku"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.emisyon-sinir",
+          "title": "Sınır: DPF ve EGR iptali neden yapılmaz",
+          "status": "yazilmadi",
+          "teaches": [
+            "kapsam-disi",
+            "hukuk",
+            "motor-hasari"
+          ],
+          "kademe": 7
+        }
+      ],
+      "gate": "Katalizörü değiştirmeden önce karşı basıncı ölçer ve tıkanmanın sebebini bulur.",
+      "ustalikIsareti": "Emisyon sistemini iptal etmez; neden edilmediğini müşteriye anlatır."
+    },
+    {
+      "no": 9,
+      "title": "Sabit parçalar ve sızdırmazlık",
       "why": "Silindir kapağı açılınca geri dönüş yok; sıra ve tork burada hayati.",
       "mebUnit": "Sabit Motor Parçaları",
+      "aseAlan": "B, C",
       "procedures": [
         {
           "id": "motor.manifolt",
@@ -246,7 +522,7 @@
             "conta",
             "sikma-sirasi"
           ],
-          "kapsamNotu": "Egzoz conta kaçağının ısıyla kaybolan sesi, ısı görmüş cıvatanın kırılmadan sökülmesi ve merkezden dışa kademeli sıkma. Emme kaçağı araması bilerek yanıcı sprey yerine duman/sabunlu su ile öğretiliyor."
+          "kademe": 3
         },
         {
           "id": "motor.silindir-kapagi",
@@ -257,7 +533,7 @@
             "aci-torku",
             "gonye-kontrolu"
           ],
-          "kapsamNotu": "Sökme sırasının sıkma sırasının tersi olması, gönye+sentil ile çok yönlü düzlük kontrolü ve rotate-to-angle ile açı torku. Açı değeri (90) senaryo verisidir, araca ait bir iddia değildir."
+          "kademe": 3
         },
         {
           "id": "motor.kapak-contasi",
@@ -267,17 +543,48 @@
             "su-yag-karismasi",
             "kompresyon-kacagi"
           ],
-          "kapsamNotu": "Teşhis ve kanıt dersi: depoda kabarcık, emülsiyon + seviye artışı, tek temiz buji, yanma gazı testi. Sökme-takma silindir kapağı dersinde işlendiği için tekrarlanmadı; asıl vurgu contayı patlatan sebebin bulunması."
+          "kademe": 6
+        },
+        {
+          "id": "motor.blok-ve-gomlek",
+          "title": "Blok ve gömlek muayenesi",
+          "status": "yazilmadi",
+          "teaches": [
+            "catlak",
+            "gomlek-oturmasi"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.duzlem-olcumu",
+          "title": "Düzlem ölçümü: gönye ve sentil",
+          "status": "yazilmadi",
+          "teaches": [
+            "egilme",
+            "tolerans-karari"
+          ],
+          "kademe": 4
+        },
+        {
+          "id": "motor.conta-ve-macun",
+          "title": "Conta, keçe ve sızdırmazlık macunu seçimi",
+          "status": "yazilmadi",
+          "teaches": [
+            "macun-tipi",
+            "yuzey-hazirligi"
+          ],
+          "kademe": 3
         }
       ],
       "gate": "Kapak cıvatalarını numara sırasına ve açı torkuna göre sıkar.",
       "ustalikIsareti": "Egzoz dumanından ve yağ kapağından conta patlağını teşhis eder."
     },
     {
-      "no": 7,
-      "title": "Supap ve zaman ayarı",
+      "no": 10,
+      "title": "Supap mekanizması ve zaman ayarı",
       "why": "Triger kayarsa motor kendini yer. Uygulamanın en pahalı hatası burada öğretilir.",
       "mebUnit": "Supap Sistemleri",
+      "aseAlan": "B",
       "procedures": [
         {
           "id": "motor.supap-ayari",
@@ -287,7 +594,7 @@
             "sentil-kullanimi",
             "sicak-soguk-ayar"
           ],
-          "kapsamNotu": "Ölçüm yalnız kam lobu taban dairesindeyken; sentil hissi; sıkı ayarın supabı yaktığı, boş ayarın yalnız ses yaptığı. Boşluk değeri (0,20-0,30 mm) senaryo verisidir, adımın kendisi bunu öğrenciye söylüyor."
+          "kademe": 4
         },
         {
           "id": "motor.triger-degisimi",
@@ -298,7 +605,7 @@
             "gergi",
             "yanlis-dis-sonucu"
           ],
-          "kapsamNotu": "Kilometre ile süreden hangisi önce dolarsa o; sökmeden önce işaret hizalama; montajdan sonra elle iki tam tur ve tekrar kontrol; bir dişin girişimli motordaki bedeli."
+          "kademe": 3
         },
         {
           "id": "motor.kam-mili",
@@ -307,17 +614,58 @@
           "teaches": [
             "asinma-olcumu"
           ],
-          "kapsamNotu": "Kardeş loblarla karşılaştırma — kılavuzdan bağımsız kanıt. Ölçüm adımı üretici sınırı değil, iki okumanın farkı. Sebep yağlamada aranıyor, eşleşen itici de değişiyor."
+          "kademe": 5
+        },
+        {
+          "id": "motor.zincir-uzamasi",
+          "title": "Zincir uzaması, gergi ve kam korelasyonu",
+          "status": "yazilmadi",
+          "teaches": [
+            "zincir",
+            "korelasyon-kodu"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.vvt",
+          "title": "VVT / kam faz ayarı",
+          "status": "yazilmadi",
+          "teaches": [
+            "yag-basinci-iliskisi",
+            "suzgec"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.hidrolik-itici",
+          "title": "Hidrolik itici sesi",
+          "status": "yazilmadi",
+          "teaches": [
+            "soguk-tikirti",
+            "yag-kalitesi"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.supap-kecesi",
+          "title": "Supap keçesi ve mavi duman",
+          "status": "yazilmadi",
+          "teaches": [
+            "duman-zamani",
+            "kece-degisimi"
+          ],
+          "kademe": 6
         }
       ],
       "gate": "İşaretleri hizalamadan kayışı takamaz; bir diş kayma senaryosunun sonucunu görür.",
       "ustalikIsareti": "Tıkırtı sesinden supap boşluğunun açıldığını anlar."
     },
     {
-      "no": 8,
+      "no": 11,
       "title": "Piston, biyel, krank",
       "why": "Motorun içi. Buraya gelen usta, motoru komple açıp kapatabilir.",
       "mebUnit": "Piston-Biyel Krank Mekanizması",
+      "aseAlan": "C",
       "procedures": [
         {
           "id": "motor.piston-biyel",
@@ -327,7 +675,7 @@
             "segman-acikligi",
             "silindir-olcumu"
           ],
-          "kapsamNotu": "Silindir aşınması üst-alt ölçüm farkıyla (kılavuzdan bağımsız kanıt); piston/biyel/kapak işaretleme ve yön; segman ağızlarının dağıtılması; biyel cıvatasının tek kullanımlık olması; her biyelden sonra elle çevirme."
+          "kademe": 5
         },
         {
           "id": "motor.krank-yatak",
@@ -337,7 +685,7 @@
             "plastigage",
             "yatak-teshisi"
           ],
-          "kapsamNotu": "Vuruntuyu yer-devir-yük üçlüsüyle tanıma; muylu ovalliği iki dik doğrultunun farkıyla (kılavuzsuz kanıt); yatak kabuğundaki izi okuma; plastik telle boşluk; sırta yağ sürülmemesinin ısı gerekçesi; ilk çalıştırmada önce yağ basıncı."
+          "kademe": 5
         },
         {
           "id": "motor.volan-kece",
@@ -346,17 +694,151 @@
           "teaches": [
             "kacak-teshisi"
           ],
-          "kapsamNotu": "İki komşu keçeyi sıvı cinsinden ayırma; keçeden önce karter havalandırması (asıl sebep); volan yüzeyindeki ısı izi; keçe dudağının yönü; volan cıvatasının tek kullanımlık olması ve çapraz sıkma."
+          "kademe": 3
+        },
+        {
+          "id": "motor.silindir-olcumu",
+          "title": "Silindir ölçümü: konikleşme ve ovalleşme",
+          "status": "yazilmadi",
+          "teaches": [
+            "komparator",
+            "tolerans-karari"
+          ],
+          "kademe": 4
+        },
+        {
+          "id": "motor.segman-montaji",
+          "title": "Segman ağız açıklığı ve montaj sırası",
+          "status": "yazilmadi",
+          "teaches": [
+            "agiz-acikligi",
+            "montaj-sirasi"
+          ],
+          "kademe": 3
+        },
+        {
+          "id": "motor.damperli-kasnak",
+          "title": "Damperli kasnak ve burulma titreşimi",
+          "status": "yazilmadi",
+          "teaches": [
+            "kaucuk-ayrismasi",
+            "isaret-kaymasi"
+          ],
+          "kademe": 4
         }
       ],
       "gate": "Ölçü aletiyle toleransı okur ve parçanın kullanılabilir olup olmadığına karar verir.",
       "ustalikIsareti": "Yatak yüzeyine bakıp yağlama mı yoksa aşırı yük mü olduğunu ayırır."
     },
     {
-      "no": 9,
-      "title": "Arıza teşhis — ustalık sınavı",
-      "why": "Buraya kadar parça değiştirdi. Burada arızayı bulacak.",
-      "mykUnit": "11UY0021-4/B1 — arıza tespit",
+      "no": 12,
+      "title": "Yenileştirme kararı",
+      "why": "Parçayı değiştirmek kolaydır. Asıl ustalık, ölçüp 'bu kullanılır' ya da 'kullanılmaz' diyebilmektir.",
+      "mebUnit": "Otomotiv Motor Yenileştirme dalı",
+      "aseAlan": "B, C",
+      "procedures": [
+        {
+          "id": "motor.honlama-mi-taslama-mi",
+          "title": "Honlama mı taşlama mı: sınır nerede",
+          "status": "yazilmadi",
+          "teaches": [
+            "asinma-limiti",
+            "buyuk-piston"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.kapak-taslama-karari",
+          "title": "Kapak düzlem taşlama kararı",
+          "status": "yazilmadi",
+          "teaches": [
+            "sapma-limiti",
+            "sikistirma-orani"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.supap-taslama",
+          "title": "Supap ve yuva taşlama",
+          "status": "yazilmadi",
+          "teaches": [
+            "oturma-genisligi",
+            "sizdirmazlik"
+          ],
+          "kademe": 5
+        },
+        {
+          "id": "motor.motoru-indirme",
+          "title": "Motoru araçtan indirme ve bağlama",
+          "status": "yazilmadi",
+          "teaches": [
+            "baglanti-sirasi",
+            "sehpa",
+            "isaretleme"
+          ],
+          "kademe": 3
+        }
+      ],
+      "gate": "Ölçüyü limitle karşılaştırır ve kararını gerekçesiyle söyler.",
+      "ustalikIsareti": "'Nasılsa açtık, değiştirelim' demez. Değiştirilen her parçanın bir ölçüsü vardır."
+    },
+    {
+      "no": 13,
+      "title": "Ses, titreşim ve kaçak",
+      "why": "Ustayı ustadan ayıran şey kulaktır. Ama kulak da sırayla eğitilir.",
+      "mebUnit": null,
+      "aseAlan": "A",
+      "procedures": [
+        {
+          "id": "motor.vuruntu-mu-tikirti-mi",
+          "title": "Vuruntu mu tıkırtı mı",
+          "status": "yazilmadi",
+          "teaches": [
+            "derinlik",
+            "devir-iliskisi"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.dinleme-cubugu",
+          "title": "Dinleme çubuğu ve silindir kesme yöntemi",
+          "status": "yazilmadi",
+          "teaches": [
+            "dinleme",
+            "silindir-kesme"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.takozlar",
+          "title": "Motor takozları ve titreşim",
+          "status": "yazilmadi",
+          "teaches": [
+            "takoz-hareketi",
+            "rolanti-titresimi"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.kayis-sesi",
+          "title": "Kayış gıcırtısı ve rulman uğultusu",
+          "status": "yazilmadi",
+          "teaches": [
+            "kayis-sokme-denemesi",
+            "rulman"
+          ],
+          "kademe": 6
+        }
+      ],
+      "gate": "Sesin derinliğini ve devirle ilişkisini kullanarak yeri daraltır.",
+      "ustalikIsareti": "Sesi duyup parça sipariş etmez; önce dinleme çubuğuyla yeri bulur."
+    },
+    {
+      "no": 14,
+      "title": "Ölçerek teşhis",
+      "why": "Buraya kadar parça değiştirdi. Burada sökmeden karar verecek.",
+      "mebUnit": "Motor Yenileştirmede Arıza Tespiti",
+      "aseAlan": "A",
       "procedures": [
         {
           "id": "motor.kompresyon-testi",
@@ -366,8 +848,59 @@
             "kompresyon-okuma",
             "kacak-yorumlama"
           ],
-          "kapsamNotu": "Doğru test koşulları, silindirler arası farkın kanıt olarak kullanılması, yaş test ile segman-supap ayrımı, kaçak testinde dört dinleme adresi ve testin sebebi değil yeri söylediği. read-gauge etiketi kaldırıldı: fark okuması mevcut measure tipiyle karşılanıyor."
+          "kademe": 4
         },
+        {
+          "id": "motor.vakum-egrisi",
+          "title": "Vakum eğrisi okuma",
+          "status": "yazilmadi",
+          "teaches": [
+            "marş-vakumu",
+            "solunum"
+          ],
+          "kademe": 4
+        },
+        {
+          "id": "motor.calisir-kompresyon",
+          "title": "Çalışır durumda kompresyon",
+          "status": "yazilmadi",
+          "teaches": [
+            "supap-zamanlamasi",
+            "kisit"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.bagil-kompresyon",
+          "title": "Bağıl kompresyon: osiloskop ve akım pensesi",
+          "status": "yazilmadi",
+          "teaches": [
+            "sokmeden-karar",
+            "silindir-farki"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.silindir-ici-basinc",
+          "title": "Silindir içi basınçla supap olayını okumak",
+          "status": "yazilmadi",
+          "teaches": [
+            "transduser",
+            "kam-zamanlamasi"
+          ],
+          "kademe": 6
+        }
+      ],
+      "gate": "Semptomdan sisteme ölçerek iner; parça değiştirerek denemez.",
+      "ustalikIsareti": "Kompresyon düşük çıktığında nereden kaçtığını da söyler."
+    },
+    {
+      "no": 15,
+      "title": "Ustalık sınavı",
+      "why": "Buraya kadar parça değiştirdi. Burada arızayı bulacak.",
+      "mebUnit": "11UY0021-4/B1 performans",
+      "aseAlan": "A",
+      "procedures": [
         {
           "id": "motor.calismama-teshisi",
           "title": "Çalışmayan motor: yakıt mı, ateşleme mi, kompresyon mu?",
@@ -375,7 +908,7 @@
           "teaches": [
             "eleme-yontemi"
           ],
-          "kapsamNotu": "Marş dönüyor mu ilk ayrımı, marş sesinden kompresyon kaybını duymak, krankı çevirip kam işaretiyle kopan trigeri doğrulamak, girişimli motorda marş vermeyi durdurmak, kayışı kesen sebebi bulmak ve ilk çalıştırmadan önce kompresyon testi."
+          "kademe": 6
         },
         {
           "id": "motor.performans-kaybi",
@@ -384,7 +917,36 @@
           "teaches": [
             "semptom-neden-eslestirme"
           ],
-          "kapsamNotu": "Belirtiyi koşullarıyla tarif ettirmek, rölanti sarsıntısından tek silindir teklemesini okumak, kompresyon farkıyla mekanik dalı elemek, yer değiştirme testiyle parçayı kanıtla suçlamak, sarsıntısız yük kaybında nefes yolu kısıtlaması ve onarımı belirtinin kendi koşulunda doğrulamak."
+          "kademe": 6
+        },
+        {
+          "id": "motor.asiri-isinma-senaryosu",
+          "title": "Aşırı ısınma senaryosu",
+          "status": "yazilmadi",
+          "teaches": [
+            "eleme",
+            "dogrulama"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.duman-rengi",
+          "title": "Duman rengi teşhisi: mavi, beyaz, siyah",
+          "status": "yazilmadi",
+          "teaches": [
+            "duman-okuma"
+          ],
+          "kademe": 6
+        },
+        {
+          "id": "motor.karma-senaryo",
+          "title": "Karma senaryo: iki arıza aynı anda",
+          "status": "yazilmadi",
+          "teaches": [
+            "oncelik",
+            "musteriye-anlatim"
+          ],
+          "kademe": 7
         }
       ],
       "gate": "Verilen semptomdan doğru sistemi eler; parça değiştirerek deneme yapmaz.",
@@ -395,5 +957,15 @@
     "status": "yazildi = prosedür dosyası var ve oynanabilir. planlandi = yalnız başlık; uygulamada kilitli görünmeli, açılmamalı.",
     "needsNewInteraction": "Bu prosedürler mevcut etkileşim dilbilgisiyle karşılanamıyor, kod işi gerektirir. Diğerlerinin hepsi yalnız JSON yazmakla açılır.",
     "kapsam": "Aşama 6-8 gerçek motor sökümüdür ve 3D modelde iç parçalar gerektirir. Aşama 0-4 dış motor modeliyle yapılabilir."
-  }
+  },
+  "kademeler": [
+    "Süpürge ve ışık",
+    "Alet veren",
+    "Sökücü",
+    "Takan",
+    "Ölçen",
+    "Karar veren",
+    "Teşhis eden",
+    "İş alan"
+  ]
 }

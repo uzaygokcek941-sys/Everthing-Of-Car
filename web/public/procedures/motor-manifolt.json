@@ -1,7 +1,7 @@
 {
   "id": "motor.manifolt",
   "area": "motor-mekanik",
-  "stage": 6,
+  "stage": 9,
   "title": "Emme ve Egzoz Manifoltu: Conta Kaçağı ve Sıkma Sırası",
   "vehicleClass": "binek-arac",
   "estimatedMinutes": 25,

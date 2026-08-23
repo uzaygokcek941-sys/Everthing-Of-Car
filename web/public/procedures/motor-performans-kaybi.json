@@ -1,7 +1,7 @@
 {
   "id": "motor.performans-kaybi",
   "area": "motor-mekanik",
-  "stage": 9,
+  "stage": 15,
   "title": "Güç Kaybı ve Sarsıntı: Belirtiyi Sebebe Bağlamak",
   "vehicleClass": "binek-arac",
   "estimatedMinutes": 30,

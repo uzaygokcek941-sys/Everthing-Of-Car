@@ -1,7 +1,7 @@
 {
   "id": "motor.silindir-kapagi",
   "area": "motor-mekanik",
-  "stage": 6,
+  "stage": 9,
   "title": "Silindir Kapağı: Sökme Sırası, Gönye Kontrolü ve Açı Torku",
   "vehicleClass": "binek-arac",
   "estimatedMinutes": 35,
