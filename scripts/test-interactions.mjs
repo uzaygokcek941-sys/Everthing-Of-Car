@@ -195,22 +195,27 @@ test("her testin doğru cevabı şıklar arasında var", () => {
     }
 });
 
+// Tohum, Procedure.tsx'in Control'a verdiğiyle AYNI olmalı: `id:adım:tur`.
+// Önce `id:adım` yazılmıştı — yani test, ekranda hiç çizilmeyen bir kaydırıcıyı
+// denetliyordu. İki tur iki farklı alan üretir; ikisi de tutmak zorunda.
 const olcumler = () =>
   all.flatMap((p) =>
     p.steps
       .filter((s) => s.interaction.type === "measure")
-      .map((s) => ({ p, s, alan: olcumAlani(s.interaction.acceptRange, `${p.id}:${s.id}`) })),
+      .flatMap((s) =>
+        [1, 2].map((tur) => ({ p, s, tur, alan: olcumAlani(s.interaction.acceptRange, `${p.id}:${s.id}:${tur}`) })),
+      ),
   );
 
 test("her ölçüm kaydırıcının ızgarasında tutturulabilir", () => {
   // Izgaraya oturmayan adım, doğru okumayı iki kademe arasına düşürür ve
   // adım oynanamaz hâle gelir.
-  for (const { p, s, alan } of olcumler()) {
+  for (const { p, s, tur, alan } of olcumler()) {
     const [lo] = s.interaction.acceptRange;
     const deger = olcumYuvarla(Math.round(lo / alan.adim) * alan.adim, alan);
     assert.ok(
       evaluate(s, { kind: "value", value: deger }).ok,
-      `${p.id} adım ${s.id}: [${s.interaction.acceptRange}] ızgarada tutturulamıyor (adım ${alan.adim})`,
+      `${p.id} adım ${s.id} tur ${tur}: ızgarada tutturulamıyor (adım ${alan.adim})`,
     );
   }
 });
@@ -219,20 +224,20 @@ test("kaydırıcıyı ortada bırakmak hiçbir ölçümü geçmez", () => {
   // Yayın kapısı. Kaydırıcı eskiden [lo-0.4, hi+0.4] idi: kabul aralığı her
   // ölçümde tam ortaya düşüyordu ve 150 ölçüm adımının 150'si hiç hesap
   // yapılmadan geçiliyordu. Bu test o kaçağın geri gelmesini engeller.
-  for (const { p, s, alan } of olcumler()) {
+  for (const { p, s, tur, alan } of olcumler()) {
     const orta = olcumYuvarla((alan.min + alan.max) / 2, alan);
     assert.equal(
       evaluate(s, { kind: "value", value: orta }).ok,
       false,
-      `${p.id} adım ${s.id}: kaydırıcının ortası (${orta}) kabul ediliyor`,
+      `${p.id} adım ${s.id} tur ${tur}: kaydırıcının ortası (${orta}) kabul ediliyor`,
     );
   }
 });
 
 test("ölçüm kaydırıcısı kullanılabilir kalıyor", () => {
-  for (const { p, s, alan } of olcumler()) {
+  for (const { p, s, tur, alan } of olcumler()) {
     const kademe = alan.max / alan.adim;
-    assert.ok(kademe >= 20 && kademe <= 500, `${p.id} adım ${s.id}: ${kademe} kademe`);
+    assert.ok(kademe >= 20 && kademe <= 500, `${p.id} adım ${s.id} tur ${tur}: ${kademe} kademe`);
     const [lo, hi] = s.interaction.acceptRange;
     assert.ok((hi - lo) / alan.max <= 0.25, `${p.id} adım ${s.id}: kabul aralığı kaydırıcının dörtte birinden geniş`);
   }

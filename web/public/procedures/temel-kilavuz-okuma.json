@@ -1,0 +1,365 @@
+{
+  "id": "temel.kilavuz-okuma",
+  "area": "motor-mekanik",
+  "stage": 1,
+  "title": "Onarım Kılavuzu, Tork Tablosu ve Ölçü Limiti Okuma",
+  "vehicleClass": "atolye-egzersizi",
+  "estimatedMinutes": 18,
+  "job": {
+    "vehicle": "Atölye tezgâhı — egzersiz flanşı",
+    "complaint": "Şu flanşı tak, iyice sık.",
+    "history": "Aynı flanş geçen ay bir kez daha sökülmüş.",
+    "ustaNotu": "'İyice' diye bir tork yoktur. Bugün öğreneceğin şey cıvata sıkmak değil, sayıyı nereden bulacağın."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "temel.el-aletleri",
+    "temel.tork-anahtari"
+  ],
+  "learningGoals": [
+    "Bir teknik değeri kaynağıyla birlikte aramak ve kaynağı olmayan değeri kullanmamak",
+    "Tablodaki değerin yanındaki notların değeri nasıl geçersiz kılabildiğini görmek",
+    "Ölçü limiti ile yeni ölçüyü ayırmak ve aradaki aşınma payından karar üretmek"
+  ],
+  "safety": [
+    {
+      "rule": "Kaynağı bilinmeyen bir tork değeri uygulanmaz",
+      "why": "Yanlış tork iki yöne de bozar: az sıkılan cıvata titreşimle gevşer ve parça yolda ayrılır, fazla sıkılan cıvata akma sınırını geçer ve gözle sağlam görünürken ilk yükte kopar. İkisi de sökülene kadar görünmez.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu (üreticinin belgesi)",
+      "required": true
+    },
+    {
+      "id": "tool.tork-anahtari",
+      "label": "Tork anahtarı",
+      "required": true
+    },
+    {
+      "id": "tool.kumpas",
+      "label": "Kumpas",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Usta flanşı gösterdi ve gitti. Elinde tork anahtarı var ama bir sayı yok.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.flans-civata",
+        "question": "Sayıyı nereden alırsın?",
+        "options": [
+          {
+            "label": "Aracın kendi onarım kılavuzundaki tork tablosundan; parçayı adıyla arar, bulduğum değeri yanındaki notlarla birlikte okurum",
+            "verdict": "kilavuz",
+            "correct": true,
+            "explain": "Tork bir cıvatanın boyuna değil, o bağlantının tasarımına aittir: aynı ölçüde iki cıvata, biri alüminyum kapağa biri çelik bloğa girdiği için farklı torkla sıkılır. Bunu bilen tek yer üreticinin belgesidir. Kılavuza bakmak acemilik değil, ustalığın kendisidir — usta kafasındaki sayıya değil, kayıtlı sayıya güvenir."
+          },
+          {
+            "label": "Elimle hissederim; tecrübe zaten budur",
+            "verdict": "his",
+            "explain": "El, kopma sınırına ne kadar kaldığını hissedemez. Cıvata akma bölgesine girdiğinde direnci artmaz, azalır — yani senin 'daha sıkılır' diye hissettiğin an, cıvatanın çoktan gerildiği andır. Bu hata sökülene kadar görünmez."
+          },
+          {
+            "label": "Aynı boyda başka bir cıvatanın torkunu kullanırım",
+            "verdict": "benzer",
+            "explain": "Ölçü aynı olabilir ama malzeme, diş hatvesi, kalite sınıfı ve girdiği yer aynı değildir. Alüminyum kapağa giren M10 ile çelik gövdeye giren M10 aynı sayıyı kaldırmaz; birinde diş sıyrılır."
+          },
+          {
+            "label": "İnternette bu araç için yazılmış bir değeri bulurum",
+            "verdict": "internet",
+            "explain": "İnternetteki sayının hangi motor koduna, hangi yıla ve hangi diş durumuna ait olduğu belli değildir. Doğru çıkabilir; ama doğru çıktığını ancak kılavuza bakarak anlarsın, o zaman da zaten kılavuza bakmış olursun."
+          },
+          {
+            "label": "Ustaya sorarım, o bilir",
+            "verdict": "usta-cagir",
+            "explain": "Usta da aynı yere bakacak. Kafasındaki sayı bir kılavuzdan gelir ve o kılavuz başka bir araca ait olabilir; bu yüzden iyi usta 'şu kadar' demez, 'bak bakalım kaç yazıyor' der. Ustayı çağırmanın gerçekten doğru olduğu yer, işin senin kapsamının dışına çıktığı yerdir — hava yastığı, yüksek gerilim, immobilizer. Bir sayıya bakmak o sınırın çok berisindedir."
+          }
+        ]
+      },
+      "camera": "bench-close",
+      "hint": "Sorunun cevabı 'kaç Nm' değil. Soru şu: bu sayıyı kim söyleyebilir?",
+      "teachingNote": "Uygulamanın bütün derslerinde tork, tolerans ve süre değerleri bilerek boş bırakıldı. Sebebi bu ders: o değerler araca özgüdür ve uydurulmuş bir sayı, hiç sayı olmamasından tehlikelidir."
+    },
+    {
+      "id": 2,
+      "instruction": "Tabloda değeri buldun. Yanında bir not var: dişin yağlı mı kuru mu olacağı yazılı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.flans-civata",
+        "question": "Bu not neyi değiştirir?",
+        "options": [
+          {
+            "label": "Değerin hangi koşul için verildiğini söyler; koşul değişirse değer geçersizdir",
+            "verdict": "surtunme",
+            "correct": true,
+            "explain": "Uyguladığın torkun büyük kısmı cıvatayı germeye değil, sürtünmeyi yenmeye gider. Diş yağlanınca sürtünme düşer ve aynı torkta cıvata çok daha fazla gerilir — sayı değişmediği hâlde cıvata kopabilir. Bu yüzden tablo değeri tek başına bir bilgi değildir; koşuluyla birlikte bir bilgidir."
+          },
+          {
+            "label": "Bir şey değiştirmez, tork torktur",
+            "verdict": "gerekmez",
+            "explain": "Tork bir sonuç değil, bir girdidir. Aynı torkun yarattığı gerilme, dişin durumuna göre değişir; not tam olarak bunu ayarlar."
+          },
+          {
+            "label": "Yalnız sökmeyi kolaylaştırmak için yazılmıştır",
+            "verdict": "kolaylik",
+            "explain": "Sökme kolaylığı yan etkidir. Notun asıl işi, değerin geçerli olduğu koşulu tanımlamaktır."
+          },
+          {
+            "label": "Yalnız paslanmayı önlemek içindir",
+            "verdict": "pas",
+            "explain": "Paslanma ayrı bir konudur ve genellikle ayrı bir ürünle çözülür. Buradaki not sürtünme koşulunu söyler."
+          }
+        ]
+      },
+      "camera": "bench-close",
+      "hint": "Torkun ne kadarı cıvatayı geriyor, ne kadarı sürtünmeye gidiyor?"
+    },
+    {
+      "id": 3,
+      "instruction": "Kılavuzun ölçü limitleri tablosunda bu parçanın servis limiti 0,15 mm yazıyor. Sen 0,42 mm ölçtün. Parça limiti ne kadar aşmış — farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.olcu-aletleri",
+        "unit": "mm",
+        "acceptRange": [
+          0.26,
+          0.28
+        ]
+      },
+      "camera": "bench-close",
+      "hint": "Ölçtüğün değerden limiti çıkar. Kılavuz sana kararı vermez; kararı bu fark verir.",
+      "teachingNote": "Servis limiti 'bu ölçüde olmalı' demek değildir; 'buraya kadar kullanılır' demektir. Yeni ölçü ile servis limiti arasındaki alan aşınma payıdır. Parça payı bitirmişse ölçü ne kadar düzgün görünürse görünsün değişir. Buradaki 0,15 ve 0,42 egzersiz değerleridir, belirli bir araca ait değildir."
+    },
+    {
+      "id": 4,
+      "instruction": "Başka bir iş: aradığın değer tabloda hiç geçmiyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.olcu-aletleri",
+        "question": "Ne yaparsın?",
+        "options": [
+          {
+            "label": "O adımı yapmam: doğru belgeyi ararım, bulunamıyorsa işi orada durdurup ustaya ve araç sahibine söylerim",
+            "verdict": "uydurmam",
+            "correct": true,
+            "explain": "Bilmediğini söylemek işi durdurur; uydurmak işi bitirir ama aracı bozar. Durdurulan iş ertesi gün doğru belgeyle biter, yanlış torkla sıkılmış bir cıvata ise aylar sonra yolda kopar ve kimse sebebini bilmez."
+          },
+          {
+            "label": "Yakın bir modelin değerini kullanırım",
+            "verdict": "yakin",
+            "explain": "Yakın model aynı model değildir. Aynı gövdede iki farklı motor, aynı isimli iki farklı kapak olabilir; tablo bu yüzden motor koduyla ayrılır."
+          },
+          {
+            "label": "Cıvata boyuna göre genel bir tork tablosundan ortalama alırım",
+            "verdict": "ortalama",
+            "explain": "Genel tablolar cıvatanın kendi dayanımını verir, bağlantının dayanımını değil. Cıvata kopmadan önce girdiği alüminyum diş sıyrılır ve genel tablo bunu bilmez."
+          },
+          {
+            "label": "Elimle sıkarım, sonra bakarız",
+            "verdict": "his",
+            "explain": "'Sonra bakarız' diye bir sonra yoktur; araç çıkar gider. Bu, bir sonraki ustanın çözeceği bir arıza üretmektir."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    },
+    {
+      "id": 5,
+      "instruction": "Kılavuzda cıvataların üstünde numaralar ve bir sıra şeması var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzersiz-civata.1",
+        "question": "Bu numaralar ne söyler?",
+        "options": [
+          {
+            "label": "Sıkma sırasını: ortadan dışa ve çapraz",
+            "verdict": "sira",
+            "correct": true,
+            "explain": "Bir flanş tek noktadan sıkılırsa oradan yatar; conta bir yerden fazla, bir yerden az ezilir ve o bağlantı kısa sürede sızdırır. Sıra, yükü yüzeye eşit dağıtmak içindir ve genellikle birden fazla kademede uygulanır."
+          },
+          {
+            "label": "Cıvataların boyunu",
+            "verdict": "boy",
+            "explain": "Farklı boydaki cıvatalar kılavuzda ayrı bir çizimle ya da parça numarasıyla gösterilir; sıra şeması bunun için değildir."
+          },
+          {
+            "label": "Kaç adet cıvata olduğunu",
+            "verdict": "adet",
+            "explain": "Adet zaten görülür. Şemanın söylediği şey adet değil, hangisinden başlanacağıdır."
+          },
+          {
+            "label": "Hangisinin daha önemli olduğunu",
+            "verdict": "onem",
+            "explain": "Hepsi aynı derecede önemlidir; önemli olan hangisinin önce sıkılacağıdır."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    },
+    {
+      "id": 6,
+      "instruction": "Bir forumda aynı araç için başka bir tork değeri yazıyor ve altında çok sayıda onay var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.flans-civata",
+        "question": "Hangisi geçerlidir?",
+        "options": [
+          {
+            "label": "Kılavuz; forumdaki değeri ancak kılavuzla aynı çıktığını görürsem kullanırım",
+            "verdict": "kilavuz",
+            "correct": true,
+            "explain": "Onay sayısı bir kanıt değildir: aynı yanlış değeri yüz kişi uygulamış olabilir ve hiçbiri sökene kadar sonucu görmez. Kılavuzun arkasında ise o bağlantıyı tasarlayan hesap vardır. Forumdaki değeri kullanmanın tek meşru yolu, kılavuzla aynı çıktığını görmektir."
+          },
+          {
+            "label": "Forum; sahada denenmiş",
+            "verdict": "forum",
+            "explain": "Sahada 'denenmiş' olması, sonucun izlendiği anlamına gelmez. Az sıkılmış bir cıvata aylar sonra gevşer ve kimse o forumu hatırlamaz."
+          },
+          {
+            "label": "İkisinin ortalaması",
+            "verdict": "ortalama-iki",
+            "explain": "İki değerin ortalaması üçüncü bir uydurma değerdir; hiçbir belgeye dayanmaz."
+          },
+          {
+            "label": "Büyük olanı; sağlam olsun",
+            "verdict": "buyuk",
+            "explain": "Fazla tork sağlamlık değildir. Cıvata akma sınırını geçtiğinde gerilmesini kaybeder — yani 'sağlam olsun' diye sıkılan cıvata, tam da bu yüzden gevşer ya da kopar."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    },
+    {
+      "id": 7,
+      "instruction": "İş bitti, flanş takıldı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.flans-civata",
+        "question": "İş emrine ne yazılır?",
+        "options": [
+          {
+            "label": "Uygulanan değer ve o değerin hangi belgeden alındığı",
+            "verdict": "deger-ve-kaynak",
+            "correct": true,
+            "explain": "Kaynağıyla yazılan bir değer, aynı araç bir daha geldiğinde tartışmayı bitirir; kaynaksız yazılan değer ise yalnız senin hatırlamana bağlıdır. Bu alışkanlık aynı zamanda seni korur: yanlış çıkan şey belgeyse, hatayı sen yapmamışsındır."
+          },
+          {
+            "label": "Bir şey yazmaya gerek yok",
+            "verdict": "gerekmez",
+            "explain": "Yazılmayan iş yapılmamış sayılır. Araç bir yıl sonra geldiğinde en son ne yapıldığını kimse hatırlamaz."
+          },
+          {
+            "label": "Yalnız değişen parçanın adı",
+            "verdict": "sadece-parca",
+            "explain": "Parça adı neyin değiştiğini söyler, nasıl takıldığını söylemez. Bir sonraki söküm için gereken bilgi ikincisidir."
+          },
+          {
+            "label": "Yalnız harcanan süre",
+            "verdict": "sadece-sure",
+            "explain": "Süre muhasebe bilgisidir, teknik bilgi değildir."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    }
+  ],
+  "customerReport": {
+    "soran": "Usta soruyor",
+    "question": "Usta döndü: 'Bu sayıyı nereden aldın?'",
+    "options": [
+      {
+        "label": "Aracın onarım kılavuzundaki tork tablosundan; şu bölümde, dişin kuru olması koşuluyla verilmiş ve iş emrine kaynağıyla yazdım",
+        "verdict": "belge-ve-kosul",
+        "correct": true,
+        "explain": "Doğru cevap üç şey içerir: değer, kaynak ve koşul. Üçü birden söylenebiliyorsa iş savunulabilir. Ustanın sorduğu şey sayı değil, sayının arkasında ne olduğuydu."
+      },
+      {
+        "label": "Tabloda yazıyordu",
+        "verdict": "sadece-tablo",
+        "explain": "Hangi tablo, hangi koşul? Yarım cevap, kaynağa gerçekten bakıp bakmadığını göstermez."
+      },
+      {
+        "label": "Ustam geçen sefer böyle söylemişti",
+        "verdict": "kulaktan",
+        "explain": "Kulaktan gelen sayı, kaynağı olmayan sayıdır. Aynı ustanın söylediği değer başka bir araca ait olabilir."
+      },
+      {
+        "label": "Tork anahtarı zaten o değerde ayarlıydı",
+        "verdict": "anahtar-ayarli",
+        "explain": "Anahtarın üstünde kalan ayar, bir önceki işin ayarıdır. Tork anahtarı kullanılmadan önce ayarlanır, kullanıldıktan sonra da en düşük kademeye alınıp öyle bırakılır."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Tork tablosundaki değerin yanında 'kuru diş' notu varken diş yağlanırsa ne olur?",
+        "a": "fazla-gerilme",
+        "options": [
+          {
+            "verdict": "fazla-gerilme",
+            "label": "Aynı torkta cıvata daha fazla gerilir; değer artık geçerli değildir",
+            "explain": "Sürtünme düştüğü için torkun daha büyük kısmı cıvatayı germeye gider. Sayı aynı kalsa da sonuç değişir."
+          },
+          {
+            "verdict": "az-gerilme",
+            "label": "Cıvata daha az gerilir, bağlantı gevşek kalır",
+            "explain": "Tersi olur: yağlı dişte aynı tork daha fazla gerilme üretir."
+          },
+          {
+            "verdict": "degismez",
+            "label": "Hiçbir şey değişmez",
+            "explain": "Torkun büyük kısmı sürtünmeyi yenmeye gider; sürtünme değişince sonuç da değişir."
+          },
+          {
+            "verdict": "kopmaz",
+            "label": "Yalnız sökmek kolaylaşır",
+            "explain": "Sökme kolaylığı yan etkidir; asıl değişen, aynı torkta oluşan gerilmedir."
+          }
+        ]
+      },
+      {
+        "q": "Aradığın değer kılavuzda yoksa doğru davranış nedir?",
+        "a": "durdur",
+        "options": [
+          {
+            "verdict": "durdur",
+            "label": "O adımı yapmamak, doğru belgeyi aramak, bulunamıyorsa işi durdurup söylemek",
+            "explain": "Uydurulmuş bir değer, hiç değer olmamasından tehlikelidir: iş biter ama arıza gizlenir."
+          },
+          {
+            "verdict": "genel-tablo",
+            "label": "Genel tork tablosundan cıvata boyuna göre almak",
+            "explain": "Genel tablo cıvatanın dayanımını verir, bağlantının dayanımını değil; alüminyum dişte cıvata kopmadan diş sıyrılır."
+          },
+          {
+            "verdict": "yakin-model",
+            "label": "Yakın bir modelin değerini kullanmak",
+            "explain": "Aynı gövdede farklı motorlar olabilir; tablo bu yüzden motor koduyla ayrılır."
+          },
+          {
+            "verdict": "el",
+            "label": "Elle sıkıp sonra kontrol etmek",
+            "explain": "El, akma sınırına ne kadar kaldığını hissedemez."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Bu derste hiçbir üretici değeri kullanılmadı ve bilinçle kullanılmayacak: dersin konusu zaten değerin kendisi değil, değerin nereden alınacağıdır. Adım 3'teki 0,15 ve 0,42 mm egzersiz okumalarıdır; öğrenciden istenen bir üretici sınırı değil, iki okuma arasındaki farktır.",
+    "kapsam": "Gerçek bir kılavuz sayfasını ekranda gösterip üstünde arattırmak bu dersi çok güçlendirir; bunun için telif açısından kullanılabilir bir belge örneği gerekir. Şıklarla öğretilen kısım, o belge gelene kadar ayakta durur.",
+    "reviewedByMechanic": false
+  }
+}

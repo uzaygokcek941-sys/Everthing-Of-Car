@@ -26,7 +26,8 @@ const ZERO: Input = { kind: "drag", amount: 0 };
  * bağlıdır — taşımayan 163 ders eskisi gibi çalışır, fazlar sessizce atlanır.
  */
 type IsEmri = { vehicle?: string; complaint: string; history?: string; ustaNotu?: string };
-type MusteriRaporu = { question: string; options: Choice[] };
+/** `soran`: tezgâh egzersizinde soruyu soran müşteri değil ustadır. */
+type MusteriRaporu = { question: string; options: Choice[]; soran?: string };
 type Ders = Procedure & {
   job?: IsEmri;
   /** Adımlar ikinci kez, ipuçsuz ve süre tutularak tekrarlanır. */
@@ -530,7 +531,7 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
     const secilen = musteri === undefined ? undefined : rapor.options[musteri];
     return (
       <div className="mx-auto max-w-2xl space-y-4 p-4">
-        <p className="text-xs uppercase tracking-widest text-amber-500/80">Müşteri bekliyor</p>
+        <p className="text-xs uppercase tracking-widest text-amber-500/80">{rapor.soran ?? "Müşteri bekliyor"}</p>
         <p className="text-sm text-zinc-300">{rapor.question}</p>
 
         {karistir(
@@ -777,7 +778,9 @@ export default function ProcedureRunner({ src, onFinish }: { src: string; onFini
               : proc.ustaTekrari && tur === 1
                 ? "Şimdi tek başına yap"
                 : proc.customerReport
-                  ? "Müşteriye anlat"
+                  ? proc.customerReport.soran
+                    ? "Hesabını ver"
+                    : "Müşteriye anlat"
                   : "Bitiş testine geç"}
           </button>
         </div>

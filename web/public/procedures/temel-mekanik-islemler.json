@@ -1,0 +1,364 @@
+{
+  "id": "temel.mekanik-islemler",
+  "area": "motor-mekanik",
+  "stage": 2,
+  "title": "Markalama, Delme, Eğeleme ve Perçin",
+  "vehicleClass": "atolye-egzersizi",
+  "estimatedMinutes": 22,
+  "job": {
+    "vehicle": "Atölye tezgâhı — egzersiz sacı",
+    "complaint": "Şu sacın üstüne bir delik aç, sonra perçinle.",
+    "history": "Bir önceki çırak aynı sacı iki kez delmiş; ikisi de yanlış yere gelmiş.",
+    "ustaNotu": "Delik açmak kolaydır. Doğru yere açmak iştir. Kalemi eline almadan matkaba dokunma."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "temel.el-aletleri",
+    "temel.olcu-aletleri"
+  ],
+  "learningGoals": [
+    "İşlem sırasını kurmak: ölç, markala, noktala, del, çapak al",
+    "Malzemeye ve çapa göre devir ve baskı seçmek",
+    "Perçinin nerede yeterli, nerede yetersiz olduğunu bilmek"
+  ],
+  "safety": [
+    {
+      "rule": "Delme ve eğelemede gözlük takılır",
+      "why": "Matkap ucu kırıldığında parçası göze gelir ve talaş sıcaktır. Göz, bu atölyede tek yedeği olmayan parçadır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "İş parçası mengeneye bağlanır, elle tutulmaz",
+      "why": "Matkap ucu deliği geçerken parçayı kapar ve döndürür. Elde tutulan sac o anda bir bıçak gibi savrulur; bu, atölyedeki en sık el yaralanmasıdır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.markalama-kalemi",
+      "label": "Markalama kalemi ve gönye",
+      "required": true
+    },
+    {
+      "id": "tool.nokta",
+      "label": "Nokta (zımba) ve çekiç",
+      "required": true
+    },
+    {
+      "id": "tool.matkap",
+      "label": "Matkap ve uç takımı",
+      "required": true
+    },
+    {
+      "id": "tool.ege",
+      "label": "Eğe takımı",
+      "required": true
+    },
+    {
+      "id": "tool.percin-tabancasi",
+      "label": "Perçin tabancası",
+      "required": true
+    },
+    {
+      "id": "tool.kumpas",
+      "label": "Kumpas",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Sacın üstüne bir delik açacaksın. Matkap tezgâhın üstünde duruyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.olcu-aletleri",
+        "question": "İlk iş ne?",
+        "options": [
+          {
+            "label": "Ölçüp yeri markalarım, sonra o noktaya nokta vururum",
+            "verdict": "olc-markala-nokta",
+            "correct": true,
+            "explain": "Matkap ucu düz bir yüzeyde durmaz, kayar — ve kaydığı yerde saca bir çizik bırakır, o çizik de bir daha gitmez. Nokta darbesiyle açılan küçük çukur ucu yerinde tutar. Sıra şudur: ölç, markala, noktala, del. Bu sıra bozulduğunda geri dönüşü olmayan tek adım delmedir."
+          },
+          {
+            "label": "Matkabı elime alır, göz kararı delerim",
+            "verdict": "goz-karari",
+            "explain": "Göz kararı açılan delik, yerinden birkaç milimetre kayar ve perçin oturmaz. Kayan bir deliği büyüterek düzeltmek de işe yaramaz: delik büyüdükçe perçin sıkma gücünü kaybeder."
+          },
+          {
+            "label": "Önce eğeyle yüzeyi düzeltirim",
+            "verdict": "once-ege",
+            "explain": "Eğe delikten sonra gelir: açılan deliğin çapağını almak için. Baştan eğelemek malzeme kaybettirir ve yeri yine belirlemez."
+          },
+          {
+            "label": "Perçini yerine tutup çevresini çizerim",
+            "verdict": "percin-cizgi",
+            "explain": "Perçinin kendisi bir ölçü aleti değildir; çevresinden çizilen çizgi merkezi vermez. Merkezi veren şey iki ölçünün kesiştiği noktadır."
+          }
+        ]
+      },
+      "camera": "bench-close",
+      "hint": "Matkap ucu düz yüzeyde ne yapar?",
+      "teachingNote": "MEB programında bu birim motorun önünde gelir: kesme, eğeleme, markalama, delme, diş açma, perçinleme. Sebebi sıradan değil — motorun içinde yapılan her iş, bu el işlemlerinin üstüne kurulur."
+    },
+    {
+      "id": 2,
+      "instruction": "Kalın ve sert bir sacı deleceksin. Matkabın devir ayarı elinde.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzersiz-dis-deligi",
+        "question": "Devir ve baskı nasıl seçilir?",
+        "options": [
+          {
+            "label": "Kalın ve sert malzemede düşük devir, sabit ve yeterli baskı",
+            "verdict": "dusuk-devir",
+            "correct": true,
+            "explain": "Kesme işini yapan şey devir değil, ucun malzemeye gömülmesidir. Yüksek devirde uç kesmek yerine sürter; sürtünme ısıya döner, ucun sertliği gider ve uç bir daha kesmez. Baskı yetersiz kaldığında da aynı şey olur: uç yüzeyde parlatır. Düşük devir ve kararlı baskı, hem ucu hem deliği kurtarır."
+          },
+          {
+            "label": "Yüksek devir, hafif baskı — hızlı biter",
+            "verdict": "yuksek-devir",
+            "explain": "Hızlı bitmez, uç yanar. Yanmış bir ucu bileyerek kurtarmak da her zaman mümkün değildir."
+          },
+          {
+            "label": "Devir fark etmez, önemli olan bastırmaktır",
+            "verdict": "devir-fark-etmez",
+            "explain": "Aşırı baskı ince sacta deliği yırtar, kalın sacta ucu kırar. Baskı da devir kadar seçimdir."
+          },
+          {
+            "label": "Uç ısınırsa su dökerim, gerisi önemli değil",
+            "verdict": "su-dok",
+            "explain": "Kızgın uca ani su ucun sertliğini bozar. Soğutma işlem sırasında ve uygun sıvıyla yapılır, sonradan söndürerek değil."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    },
+    {
+      "id": 3,
+      "instruction": "Perçinin gövde çapı 4,8 mm. Açtığın deliği kumpasla ölçtün: 5,6 mm çıktı. Deliğin perçinden ne kadar büyük olduğunu gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.egzersiz-dis-deligi",
+        "unit": "mm",
+        "acceptRange": [
+          0.75,
+          0.85
+        ]
+      },
+      "camera": "bench-close",
+      "hint": "Delik çapından perçin çapını çıkar. Sonucun küçük olması gerektiğini aklında tut.",
+      "teachingNote": "Perçin deliği gövdeden yalnız birkaç onda milimetre büyük olur. Boşluk büyüdükçe perçin şişerken sacı çekmez, deliğin içinde şişer: bağlantı gevşek kalır ve titreşimde çalışır. Buradaki 4,8 ve 5,6 egzersiz değerleridir; gerçek işte perçin çapına karşılık gelen delik ölçüsü perçinin kendi belgesinde yazar."
+    },
+    {
+      "id": 4,
+      "instruction": "Delik açıldı. Matkabı deliğe dik tutup çevir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.egzersiz-dis-deligi",
+        "direction": "cw",
+        "turns": 6,
+        "tool": "tool.matkap"
+      },
+      "camera": "bench-close",
+      "hint": "Uç sağa döner. Dik tutmayı bırakırsan delik ovalleşir.",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Matkap ucu sağa döner. Ters yönde uç kesmez, sürter ve keskin ağzını yuvarlatır."
+      },
+      "teachingNote": "Deliğin dik olması, perçinin sacı düzgün çekmesi için gerekir. Eğik delikte perçin başı bir tarafa yaslanır ve o bağlantı tek taraftan yük taşır."
+    },
+    {
+      "id": 5,
+      "instruction": "Deliğin ağzında çapak kaldı ve kenar keskin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzersiz-dis-deligi",
+        "question": "Eğeyle nasıl çalışılır?",
+        "options": [
+          {
+            "label": "İleri harekette baskı verilir, geri dönüşte baskı kaldırılır; eğe iki elle ve düz tutulur",
+            "verdict": "ileri-keser",
+            "correct": true,
+            "explain": "Eğe dişleri tek yöne keser. Geri çekerken bastırmak kesmez, dişlerin arasına talaş sıkıştırır ve eğe bir daha kesmez hâle gelir — buna eğenin 'kayması' denir ve o eğe artık yalnız parlatır. Çapağın alınması ayrıca bir güvenlik işidir: kalan çapak hem parçayı oturtmaz hem eli keser."
+          },
+          {
+            "label": "İleri geri hızlıca sürtülür, ne kadar hızlı o kadar iyi",
+            "verdict": "ileri-geri",
+            "explain": "Hız kesmez, doğru hareket keser. Hızlı ve baskısız hareket yüzeyi parlatır ama malzeme almaz."
+          },
+          {
+            "label": "Tek elle, ucundan tutup çalışılır",
+            "verdict": "tek-el",
+            "explain": "Tek elle tutulan eğe düz gitmez; yüzey içbükey çıkar. İki el, biri sapta biri uçta, eğeyi düzlemde tutar."
+          },
+          {
+            "label": "Çapak zamanla kendiliğinden gider",
+            "verdict": "kendiliginden",
+            "explain": "Çapak gitmez; parçanın oturmasını engeller ve montajda görünmeyen bir boşluk bırakır."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    },
+    {
+      "id": 6,
+      "instruction": "Perçini takacaksın. Usta soruyor: 'Bu bağlantı nereye gidiyor?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.flans-civata",
+        "question": "Perçin nerede yeterlidir, nerede değildir?",
+        "options": [
+          {
+            "label": "Yük taşımayan ve sökülmesi gerekmeyen yerlerde yeterlidir; taşıyıcı yapıda kaynağın yerine geçmez",
+            "verdict": "tasiyici-degil",
+            "correct": true,
+            "explain": "Perçin iki sacı birbirine bastırır ama kaynak gibi sürekli bir bağ kurmaz; kesme yönünde tek tek perçinlere yüklenir. Taşıyıcı yapıda bir kazadaki kuvvet perçin sıralarını birer birer koparır. Bu ayrım keyfi değildir: taşıyıcı parçanın nasıl birleştirileceğini üreticinin onarım belgesi söyler."
+          },
+          {
+            "label": "Her yerde kullanılır, kaynaktan pratiktir",
+            "verdict": "her-yer",
+            "explain": "Pratik olması yeterli olduğu anlamına gelmez. Taşıyıcı yapıda birleştirme yöntemi seçime bırakılmaz."
+          },
+          {
+            "label": "Yalnız görünmeyen yerlerde kullanılır",
+            "verdict": "gorunmez",
+            "explain": "Ölçüt görünürlük değil, bağlantının taşıdığı yüktür."
+          },
+          {
+            "label": "Sökülmesi gereken yerlerde kullanılır",
+            "verdict": "sokulebilir",
+            "explain": "Tersi: perçin sökülmek için değil, kalıcı kalmak için takılır. Sökülmesi gereken yer cıvatanın yeridir."
+          }
+        ]
+      },
+      "camera": "bench-close"
+    },
+    {
+      "id": 7,
+      "instruction": "Perçin çekildi, iş bitti.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.calisma-alani",
+        "question": "Tezgâhtan kalkmadan önce ne yapılır?",
+        "options": [
+          {
+            "label": "Çapak ve talaş temizlenir, aletler yerine konur, iş parçası kontrol edilir",
+            "verdict": "temizlik",
+            "correct": true,
+            "explain": "Talaş tezgâhta kalırsa bir sonraki parçanın altına girer ve o parça düzgün oturmaz; yere düşen talaş lastiğe girer. Temizlik bu meslekte nezaket değil, bir sonraki işin ön koşuludur. Ustanın çırağa ilk öğrettiği şey de budur — süpürge boşuna verilmez."
+          },
+          {
+            "label": "Bir şey yapmaya gerek yok, sıradaki işe geçilir",
+            "verdict": "gerek-yok",
+            "explain": "Bırakılan talaş ve alet, bir sonraki işin hatasına dönüşür."
+          },
+          {
+            "label": "Yalnız aletler kaldırılır, talaş sonra süpürülür",
+            "verdict": "yalniz-alet",
+            "explain": "'Sonra' genelde gelmez. Talaş sıcakken ve azken temizlenir."
+          },
+          {
+            "label": "Perçin başı boyanır",
+            "verdict": "boya",
+            "explain": "Boya ayrı bir iştir ve yüzey hazırlığı ister; tezgâh temizliğinin yerine geçmez."
+          }
+        ]
+      },
+      "camera": "bench-wide"
+    }
+  ],
+  "customerReport": {
+    "soran": "Usta soruyor",
+    "question": "Usta parçayı eline aldı: 'Bu deliği neden buraya açtın?'",
+    "options": [
+      {
+        "label": "İki kenardan ölçüp markaladım, kesişme noktasına nokta vurdum; delik çapını perçin gövdesine göre seçtim ve çapağını aldım",
+        "verdict": "olcu-ve-gerekce",
+        "correct": true,
+        "explain": "Cevap işin sırasını içeriyor: ölçü, markalama, noktalama, çap seçimi, çapak. Ustanın sorduğu şey deliğin yeri değil, o yeri nasıl bulduğundu. Yaptığı işin sırasını söyleyebilen çırak, o işi bir daha aynı şekilde yapabilir demektir."
+      },
+      {
+        "label": "Göz kararı ortaladım, tuttu",
+        "verdict": "goz-karari",
+        "explain": "Tutması bu sefer şansa bağlıdır. Aynı işi ikinci kez aynı yere açamıyorsan, ilkini de sen açmış sayılmazsın."
+      },
+      {
+        "label": "Önceki çırağın açtığı deliği referans aldım",
+        "verdict": "onceki-cirak",
+        "explain": "Önceki çırak iki kez yanlış yere açmıştı. Yanlışın üstüne kurulan ölçü de yanlıştır."
+      },
+      {
+        "label": "Perçini saca dayayıp çevresinden çizdim",
+        "verdict": "percin-cizgi",
+        "explain": "Perçinin çevresi merkezi vermez; merkez iki ölçünün kesişmesiyle bulunur."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Nokta (zımba) darbesi neden gereklidir?",
+        "a": "uc-kaymasin",
+        "options": [
+          {
+            "verdict": "uc-kaymasin",
+            "label": "Matkap ucu düz yüzeyde kaymasın, delik markalanan yerde açılsın diye",
+            "explain": "Uç, açılan küçük çukura oturur ve yerinden kaçmaz. Kayan uç hem yeri kaydırır hem yüzeyi çizer."
+          },
+          {
+            "verdict": "sac-yumusasin",
+            "label": "Sacı yumuşatmak için",
+            "explain": "Nokta darbesi malzemeyi yumuşatmaz; yalnız bir başlangıç çukuru açar."
+          },
+          {
+            "verdict": "olcu",
+            "label": "Delik çapını belirlemek için",
+            "explain": "Çapı matkap ucu belirler; nokta yalnız merkezi işaretler."
+          },
+          {
+            "verdict": "gerekmez",
+            "label": "Gerekli değildir, alışkanlıktır",
+            "explain": "Noktasız delmede uç kayar ve o çizik saçtan bir daha çıkmaz."
+          }
+        ]
+      },
+      {
+        "q": "Perçin deliği perçin gövdesinden çok büyük açılırsa ne olur?",
+        "a": "cekmez",
+        "options": [
+          {
+            "verdict": "cekmez",
+            "label": "Perçin sacları birbirine çekmez, deliğin içinde şişer ve bağlantı gevşek kalır",
+            "explain": "Perçin şişerken sacı sıkması gerekir; boşlukta şişerse sıkma gücü kaybolur ve bağlantı titreşimde çalışır."
+          },
+          {
+            "verdict": "daha-saglam",
+            "label": "Daha rahat girer, bağlantı daha sağlam olur",
+            "explain": "Rahat girmesi sağlamlık değildir; sıkma gücünü boşluk yer."
+          },
+          {
+            "verdict": "fark-etmez",
+            "label": "Fark etmez, perçin boşluğu doldurur",
+            "explain": "Doldurur ama sacı çekmez; ikisi ayrı şeydir."
+          },
+          {
+            "verdict": "boya",
+            "label": "Yalnız görünüm bozulur",
+            "explain": "Görünüm en küçük sorundur; asıl kayıp sıkma gücüdür."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Bu derste hiçbir üretici değeri kullanılmadı. Adım 3'teki 4,8 ve 5,6 mm egzersiz okumalarıdır; öğrenciden istenen bir üretici ölçüsü değil, iki okuma arasındaki farktır. Gerçek işte perçin çapına karşılık gelen delik ölçüsü perçinin kendi belgesinde yazar ve devir/baskı değerleri malzemeye ve uç tipine göre değişir — ikisi de bilinçle verilmedi.",
+    "kapsam": "Delme ve eğeleme el hissi gerektirir; uygulama sırayı ve seçimi öğretir, hareketin kendisini öğretemez. Bu ders atölyedeki tezgâh çalışmasının yerine geçmez, ona hazırlar.",
+    "reviewedByMechanic": false
+  }
+}

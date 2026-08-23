@@ -88,7 +88,7 @@
         {
           "id": "temel.kilavuz-okuma",
           "title": "Onarım kılavuzu, tork tablosu ve ölçü limiti okuma",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "belge-okuma",
             "tork-tablosu",
@@ -141,7 +141,7 @@
         {
           "id": "temel.mekanik-islemler",
           "title": "Markalama, delme, eğeleme ve perçin",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "markalama",
             "delme",

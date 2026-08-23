@@ -251,8 +251,10 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
 1. ~~Ölçüm kaçağını kapat~~ — **yapıldı** (§6.3)
 2. ~~Usta modu + iş emri/müşteri fazları~~ — **yapıldı** (§6.2)
 3. ~~Örnek ders~~ — **yapıldı**: `motor.performans-kaybi` iş emri biçiminde.
-   Gerçek tarayıcıda baştan sona oynandı, kanıt `shots/is-emri-*.png`;
-   `web/scripts/is-emri-kontrol.mjs` bunu her seferinde tekrar edebilir
+   Gerçek tarayıcıda baştan sona oynandı; `web/scripts/ders-oyna.mjs <ders>`
+   bunu her ders için tekrar edebiliyor ve yalnız ekran görüntüsü almıyor:
+   ölçüm onaysız geçiyor mu, usta turunda ipucu sızıyor mu, her adım
+   tamamlanıyor mu — üçünü de denetliyor
 4. ~~`commonMistake` ucuz/pahalı ayrımı~~ — **yapıldı** (§4.1). 13 adım pahalı
    işaretlendi; iki uyarı adı yapısal karşılığı olmadığı için bilerek bağlanmadı
 5. ~~"Ustayı çağırırım" şıkkını teşhis derslerine yay~~ — **yapıldı**: 13 ders
@@ -267,7 +269,10 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    olarak açık duruyor ve müfredat kapısı bunu denetliyor. Her derse **kademe**
    (0-7) işlendi ve ekranda görünüyor: aşama konuyu, kademe çırağın ne
    yapabildiğini söyler. Aşama kilidi artık geçmeye bakıyor — denemeye değil
-7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz
+7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **2/47**:
+   `temel.kilavuz-okuma` ve `temel.mekanik-islemler` yazıldı ve tarayıcıda
+   oynandı (kanıt `shots/ders-temel-kilavuz-okuma-*.png`). Kalan 45 ders
+   aynı kalıpta; sıra `docs/MOTOR-MUFREDAT.md` §9'daki gibi aşama 5-8
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

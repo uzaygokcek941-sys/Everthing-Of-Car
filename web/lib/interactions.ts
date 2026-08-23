@@ -161,12 +161,13 @@ export function olcumAlani(kabul: [number, number], tohum: string): OlcumAlani {
 
   // Tavan ile adım birlikte seçilir: ikisi ayrı seçilince ızgaraya oturan orta
   // nokta kabul aralığının içine düşebiliyordu (0,30 tam ortada ve tam geçerli).
-  // Aday tavan, ancak ızgaraya oturmuş ortası aralığın DIŞINDA kalıyorsa kabul
-  // edilir. Kaydırıcıyı ortada bırakmak hiçbir derste geçmemeli.
+  // Aday tavan iki koşulu birden karşılamalı: ızgaraya oturmuş ortası aralığın
+  // DIŞINDA kalmalı ve kabul aralığı kaydırıcının dörtte birini geçmemeli.
+  // Kaydırıcıyı ortada bırakmak da rastgele bir yere bırakmak da geçmemeli.
   for (let deneme = 0; deneme < 16; deneme++) {
     const max = duzelt(Math.ceil((hi * (1.6 + ((h + deneme * 5) % 16) / 10)) / buyukluk) * buyukluk);
     const alan = kur(max, lo, hi);
-    if (alan && ortasiDisarida(alan, lo, hi)) return alan;
+    if (alan && ortasiDisarida(alan, lo, hi) && (hi - lo) / max <= 0.25) return alan;
   }
   // 4×hi'nin ortası 2×hi'dir; her zaman aralığın üstünde kalır.
   return (
