@@ -1,0 +1,372 @@
+{
+  "id": "motor.yag-tuketimi",
+  "area": "motor-mekanik",
+  "stage": 5,
+  "title": "Yağ Tüketimi: Segman mı, Supap Keçesi mi",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 30,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 195.000 km",
+    "complaint": "Üç bin kilometrede bir litre yağ eksiliyor. Park ettiğim yerde damla yok.",
+    "history": "Yağ altı ay önce değişmiş. Sahibi arada ekleyerek gidiyor.",
+    "ustaNotu": "Yağ ya dışarı akar ya içeride yanar. Önce hangisi olduğunu ayır, sonra nereden olduğunu ara. Sırayı bozarsan üç gün kaybedersin."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.karter-havalandirma",
+    "motor.kompresyon-testi"
+  ],
+  "learningGoals": [
+    "Tüketim ile kaçağı birbirinden ayırmak ve bu ayrımı ölçüye bağlamak",
+    "Dumanın hangi anda geldiğinden segman ile supap keçesini ayırmak",
+    "Turbolu motorda üçüncü ihtimali (turbo yatak kaçağı) elemek"
+  ],
+  "safety": [
+    {
+      "rule": "Egzoz gazı kapalı alanda solunmaz",
+      "why": "Duman gözlemi motor çalışırken yapılır. Kapalı bir atölyede biriken egzoz gazı renksiz ve kokusuz karbonmonoksit taşır; baş dönmesi başladığında karar verme yeteneği çoktan gitmiştir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Sıcak egzoza ve manifolda temas edilmez",
+      "why": "Duman izlerken el ve kol motor bölmesinde dolaşır. Egzoz manifoldu kısa sürede en sıcak yüzeydir ve teması derin yanık bırakır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.kacak-test-cihazi",
+      "label": "Silindir kaçak test cihazı",
+      "required": true
+    },
+    {
+      "id": "tool.kompresyon-olcer",
+      "label": "Kompresyon ölçer",
+      "required": true
+    },
+    {
+      "id": "tool.endoskop",
+      "label": "Endoskop kamera",
+      "required": false
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Araç geldi. Sahibi damla görmediğini söylüyor ama bu senin gözünle görülmüş değil.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "İlk ayrım nasıl yapılır?",
+        "options": [
+          {
+            "label": "Motorun altı ve dışı temizlenir, altına temiz karton konur ve araç birkaç gün izlenir; aynı sürede seviye ölçülür",
+            "verdict": "temizle-ve-izle",
+            "correct": true,
+            "explain": "Yağ ya dışarı akıyordur ya içeride yanıyordur ve bu ikisi tamamen farklı iki iştir. Ayrımı yapan şey konuşma değil gözlemdir: motor dışı temizlenmeden görülen her leke eski olabilir, temizlendikten sonra görülen her leke yenidir. Karton hem yeri hem hızı gösterir. Bu adım hiçbir alet istemez ve teşhisin yarısını halleder."
+          },
+          {
+            "label": "Doğrudan kompresyon ölçerim",
+            "verdict": "kompresyon-once",
+            "explain": "Kompresyon iyi bir testtir ama sıra dışıdır: yağ dışarı akıyorsa kompresyonun söyleyeceği bir şey yoktur ve yarım gün boşa gider."
+          },
+          {
+            "label": "Kalın yağ koyup tüketimi azaltırım",
+            "verdict": "kalin-yag",
+            "explain": "Tüketimi bir miktar azaltabilir ama sebebi gizler ve teşhisi imkânsızlaştırır. Üstelik araca uygun olmayan viskozite soğuk çalıştırmada yağlamayı geciktirir."
+          },
+          {
+            "label": "Bu kilometrede normaldir, ekleyerek gitsin",
+            "verdict": "normal",
+            "explain": "Ne kadarının normal olduğunu üretici söyler ve bu değer araca özgüdür. 'Normaldir' demeden önce o belgeye bakılır; bakılmadan söylenen normal, teşhis değil savuşturmadır."
+          },
+          {
+            "label": "Bu iş bende değil, ustayı çağırırım",
+            "verdict": "usta-cagir",
+            "explain": "Ustayı çağırmak bir yetenektir, kaçış değil. Burada henüz hiçbir ücretsiz ayrım yapılmadı: zemini temizleyip izlemek de dumanın ne zaman geldiğini sormak da alet istemez. Bu işin gerçek sınırı motorun içini açmaktır — silindir ölçümü, honlama ve rektifiye tezgâh işidir; orada durmamak hata, burada durmak öğrenmemektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yağ nereye gidiyor? Bu sorunun iki cevabı var ve ikisi ayrı iş."
+    },
+    {
+      "id": 2,
+      "instruction": "Üç gün sonra: karton temiz, motor dışı kuru. Yağ içeride yanıyor. Egzozu izliyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap",
+        "question": "Duman ne zaman geliyorsa nereyi gösterir?",
+        "options": [
+          {
+            "label": "Uzun rölantiden sonra gaz verince gelen mavi duman supap keçesini, yükte ve sürekli gelen duman segmanı düşündürür",
+            "verdict": "zamanlama-ayirir",
+            "correct": true,
+            "explain": "Motor rölantide çalışırken emme yolunda vakum yüksektir; yorulmuş bir supap keçesi bu vakumda gaidin içinden yağı yavaşça aşağı çeker. Gaz verildiğinde biriken yağ bir anda yanar ve mavi bulut çıkar — sonra kesilir. Segman aşınmasında ise yağ sürekli yanma odasına gelir; duman yükte ve devirde artar, kesilmez. Aynı belirtinin iki farklı zaman imzası vardır ve teşhisi yapan şey imzadır."
+          },
+          {
+            "label": "Fark etmez, mavi duman her zaman segman demektir",
+            "verdict": "hep-segman",
+            "explain": "Bu kısayol yüzünden çok sayıda motor gereksiz yere açılmıştır. Supap keçesi çoğu zaman kapak sökmeden değişebilir ve maliyeti bambaşkadır."
+          },
+          {
+            "label": "Mavi duman soğuk çalıştırmada normaldir",
+            "verdict": "soguk-normal",
+            "explain": "Soğukta kısa süreli beyazımsı buhar normaldir; o su buharıdır ve dağılır. Mavi duman yağdır ve normal değildir."
+          },
+          {
+            "label": "Duman rengine bakılmaz, doğrudan kompresyon ölçülür",
+            "verdict": "renge-bakma",
+            "explain": "Kompresyon ölçülecek ama rengin ve zamanın söylediği şey ölçümden önce gelir ve ölçümü yorumlamayı kolaylaştırır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Tüketimi sayıya bağlıyorsun. Yağ değişiminde kartere 4,6 litre konmuş; 3000 km sonra ölçtün, 3,4 litre var. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.yag-cubugu",
+        "unit": "litre",
+        "acceptRange": [
+          1.15,
+          1.25
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Konan miktardan kalan miktarı çıkar. Şikâyeti sayıya çevirmeden hiçbir karar verilmez.",
+      "teachingNote": "Şikâyet 'yağ eksiliyor'dur; teşhis ise 'şu kilometrede şu kadar' cümlesidir. Sayıya çevrilmemiş bir şikâyet ne karşılaştırılabilir ne de onarım sonrası doğrulanabilir. Buradaki 4,6 ve 3,4 litre senaryo okumalarıdır; kabul edilebilir tüketim sınırı araca özgüdür ve üreticinin belgesinden okunur."
+    },
+    {
+      "id": 4,
+      "instruction": "Kompresyon ölçtün: silindirler arasında kayda değer bir fark yok. Silindir kaçak testine geçtin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Kaçak testi kompresyondan fazla ne söyler?",
+        "options": [
+          {
+            "label": "Havanın nereden kaçtığını: emmeden gelirse emme supabı, egzozdan gelirse egzoz supabı, karterden gelirse segman, radyatörden gelirse conta ya da çatlak",
+            "verdict": "nereden-kaciyor",
+            "correct": true,
+            "explain": "Kompresyon bir toplam verir: 'bu silindir tutuyor mu?' Kaçak testi ise aynı soruyu 'nereden kaçırıyor?' diye sorar ve cevabı kulakla alınır. Karter havalandırmasından gelen üfleme sesi segmanı, emme manifoldundan gelen tıslama emme supabını gösterir. Yağ tüketiminde bu ayrım her şeydir: segmansa motor açılır, supap keçesiyse çoğu zaman açılmaz."
+          },
+          {
+            "label": "Aynı şeyi söyler, sadece daha hassastır",
+            "verdict": "ayni-sey",
+            "explain": "Hassasiyet değil, bilgi türü farklıdır. Biri miktar, diğeri yön verir."
+          },
+          {
+            "label": "Yağ basıncını ölçer",
+            "verdict": "yag-basinci",
+            "explain": "Yağ basıncı ayrı bir ölçümdür ve mekanik manometreyle yapılır."
+          },
+          {
+            "label": "Yalnız kapak contası için kullanılır",
+            "verdict": "yalniz-conta",
+            "explain": "Kapak contası kaçağını da yakalar ama kullanım alanı çok daha geniştir."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    },
+    {
+      "id": 5,
+      "instruction": "Kaçak testinde karter havalandırmasından belirgin üfleme geliyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Bu bulgu neyi doğruluyor?",
+        "options": [
+          {
+            "label": "Segman tarafını: yanma basıncı kartere kaçıyor, aynı yoldan yağ da yukarı geçiyor",
+            "verdict": "segman",
+            "correct": true,
+            "explain": "Karterden gelen üfleme, segmanların sızdırmazlığını kaybettiğini söyler. Aynı aralık iki yönde çalışır: gaz aşağı iner, yağ yukarı çıkar. Bu yüzden yağ tüketimiyle karter basıncı çoğu zaman aynı motorda birlikte bulunur. Bulguyu tamamlamak için karter basıncı da ölçülür ve iki ölçüm birbirini doğrular."
+          },
+          {
+            "label": "Supap keçesini",
+            "verdict": "kece",
+            "explain": "Supap keçesi kaçağı kaçak testinde karterden üfleme yapmaz; keçe emme yolundaki vakumla ilgilidir."
+          },
+          {
+            "label": "Kapak contasını",
+            "verdict": "kapak-contasi",
+            "explain": "Kapak contası kaçağında hava radyatöre ya da komşu silindire gider; belirti soğutma suyunda kabarcıktır."
+          },
+          {
+            "label": "Hiçbir şeyi, her motorda bir miktar üfleme olur",
+            "verdict": "normal-ufleme",
+            "explain": "Bir miktar olur, doğru. Ama 'belirgin' olan miktar karşılaştırmayla anlaşılır ve bu motorda diğer bulgularla birlikte okunur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Usta uyardı: 'Bu motorun turbosu var mı, baktın mı?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "Turbolu bir motorda üçüncü ihtimal nedir ve nasıl elenir?",
+        "options": [
+          {
+            "label": "Turbo yatak kaçağı: emme borusu ve intercooler sökülüp içinde yağ birikmesi olup olmadığına bakılır",
+            "verdict": "turbo-yatak",
+            "correct": true,
+            "explain": "Turbo şaftı yağla yağlanır ve yatak keçeleri yorulduğunda yağ emme tarafına sızar. Motor bu yağı emer ve yakar; belirti aynıdır — mavi duman ve tüketim, damla yok. Ama onarım bambaşkadır: motor açılmaz, turbo revizyona gider. Emme borusunun içindeki yağ birikmesi bu ihtimali ya doğrular ya eler. Turbolu bir motorda bu adım atlanırsa açılan motor boşuna açılmış olur."
+          },
+          {
+            "label": "Turbolu motorda yağ tüketimi normaldir",
+            "verdict": "turbo-normal",
+            "explain": "Turbo varlığı tüketimi normalleştirmez; yalnız ihtimal listesine bir madde ekler."
+          },
+          {
+            "label": "Turbo değiştirilir, en olası sebep odur",
+            "verdict": "turbo-degistir",
+            "explain": "Bakmadan değiştirmek pahalı bir tahmindir. Emme borusuna bakmak birkaç dakikadır."
+          },
+          {
+            "label": "Turbo ile yağ tüketiminin ilgisi yoktur",
+            "verdict": "ilgisiz",
+            "explain": "Doğrudan ilgisi vardır: turbo yatağı motorun yağ devresinden beslenir ve keçesi yorulduğunda yağ emme yoluna gider."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Emme borusu kuru, turbo elendi. Bulgular: sürekli mavi duman, karterden üfleme, ölçülen tüketim.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.piston",
+        "question": "Kararı ne verir?",
+        "options": [
+          {
+            "label": "Üç bulgunun birbirini doğrulaması: dumanın zamanı, kaçağın yönü ve ölçülen tüketim segmanı gösteriyor; kesin karar silindir ölçümüyle verilir",
+            "verdict": "uc-bulgu",
+            "correct": true,
+            "explain": "Tek bir bulgu üzerine motor açılmaz; üç bağımsız bulgu aynı yeri gösteriyorsa açılır. Ama 'segman' demek de yeterli değildir: silindir konikleşmişse yalnız segman değiştirmek birkaç bin kilometre sürer. Kesin kararı gömlek ölçüsü verir ve o ölçüm motor açıldıktan sonra, komparatörle yapılır. Yani bu ders bir sonrakine bağlanır."
+          },
+          {
+            "label": "Duman rengi tek başına yeterlidir",
+            "verdict": "duman-yeter",
+            "explain": "Duman rengi güçlü bir işarettir ama tek bulguyla motor açmak pahalı bir bahistir."
+          },
+          {
+            "label": "Müşterinin şikâyeti yeterlidir",
+            "verdict": "musteri-yeter",
+            "explain": "Şikâyet teşhisin başlangıcıdır, sonucu değil."
+          },
+          {
+            "label": "Kilometre yeterlidir; bu yaşta motor zaten yenilenir",
+            "verdict": "kilometre",
+            "explain": "Kilometre bir olasılık verir, karar vermez. Aynı kilometrede sağlam motorlar da vardır."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Yani ne oldu, ne yapacağız?'",
+    "options": [
+      {
+        "label": "Yağ dışarı akmıyor, içeride yanıyor: üç gün izledik, altı kuru. Duman yükte sürekli geliyor ve kaçak testinde hava karterden üflüyor; ikisi de segman tarafını gösteriyor. Turboyu da eledik. Kesin kararı silindir ölçüsü verecek; ona göre segman mı, gömlek işi mi olduğunu söyleyeceğiz",
+        "verdict": "bulgular-ve-sira",
+        "correct": true,
+        "explain": "Cevap üç şeyi içeriyor: ne elendi, ne bulundu, sırada ne var. Müşteri en çok belirsizlikten rahatsız olur; 'şu ölçüm sonrası şunu söyleyeceğiz' cümlesi belirsizliği bir sonraki adıma indirir. Ayrıca turbonun elendiğini söylemek, yapılan işin görünmeyen kısmını görünür kılar."
+      },
+      {
+        "label": "Motor yağ yakıyor, komple yenilenecek",
+        "verdict": "komple",
+        "explain": "Silindir ölçüsü alınmadan verilen bir hükümdür ve müşteriyi gereğinden büyük bir masrafa hazırlar."
+      },
+      {
+        "label": "Segmanları değiştireceğiz, sorun kalmaz",
+        "verdict": "segman-degistir",
+        "explain": "Gömlek ölçülmeden verilen bir sözdür. Silindir konikleşmişse yeni segman kısa sürede aynı sonucu verir."
+      },
+      {
+        "label": "Arada yağ ekleyerek gidebilirsiniz",
+        "verdict": "ekleyerek-git",
+        "explain": "Bir seçenek olabilir ama ancak ölçüm sonrası ve sınırları söylenerek sunulur: ne kadar süre, hangi riskle."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Uzun rölantiden sonra gaz verilince gelen ve sonra kesilen mavi duman neyi düşündürür?",
+        "a": "kece",
+        "options": [
+          {
+            "verdict": "kece",
+            "label": "Supap keçesini: rölanti vakmunda biriken yağın gaz verilince bir anda yanmasını",
+            "explain": "Zaman imzası ayırt edicidir: birikip bir anda yanan yağ keçeyi, sürekli gelen duman segmanı gösterir."
+          },
+          {
+            "verdict": "segman",
+            "label": "Segmanı",
+            "explain": "Segmanda duman yükte ve sürekli gelir, kesilmez."
+          },
+          {
+            "verdict": "conta",
+            "label": "Kapak contasını",
+            "explain": "Kapak contasında belirti beyaz duman ve soğutma suyunda kabarcıktır."
+          },
+          {
+            "verdict": "normal",
+            "label": "Normaldir",
+            "explain": "Mavi duman yağdır ve normal değildir; beyazımsı soğuk buharla karıştırılmamalıdır."
+          }
+        ]
+      },
+      {
+        "q": "Silindir kaçak testinde hava karter havalandırmasından üflüyorsa kaçak nereden?",
+        "a": "segman",
+        "options": [
+          {
+            "verdict": "segman",
+            "label": "Segmanlardan: yanma basıncı kartere iniyor",
+            "explain": "Aynı aralık iki yönde çalışır: gaz aşağı, yağ yukarı."
+          },
+          {
+            "verdict": "emme",
+            "label": "Emme supabından",
+            "explain": "Emme supabı kaçağında ses emme manifoldundan gelir."
+          },
+          {
+            "verdict": "egzoz",
+            "label": "Egzoz supabından",
+            "explain": "Egzoz supabı kaçağında ses egzoz borusundan gelir."
+          },
+          {
+            "verdict": "radyator",
+            "label": "Kapak contasından",
+            "explain": "Conta kaçağında hava radyatöre gider ve suda kabarcık görülür."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 4,6 ve 3,4 litre senaryo okumalarıdır; öğrenciden istenen üreticinin kabul sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir yağ tüketimi, kompresyon alt sınırı, kaçak yüzdesi ve karter yağ hacmi bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Duman rengi ve zamanlaması şıklarla öğretiliyor. Videoda gerçek duman göstermek dersi güçlendirir; üretken video modeli kullanılmayacağı için bu ancak izinli gerçek çekimle olur.",
+    "reviewedByMechanic": false
+  }
+}

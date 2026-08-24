@@ -269,10 +269,14 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    olarak açık duruyor ve müfredat kapısı bunu denetliyor. Her derse **kademe**
    (0-7) işlendi ve ekranda görünüyor: aşama konuyu, kademe çırağın ne
    yapabildiğini söyler. Aşama kilidi artık geçmeye bakıyor — denemeye değil
-7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **2/47**:
-   `temel.kilavuz-okuma` ve `temel.mekanik-islemler` yazıldı ve tarayıcıda
-   oynandı (kanıt `shots/ders-temel-kilavuz-okuma-*.png`). Kalan 45 ders
-   aynı kalıpta; sıra `docs/MOTOR-MUFREDAT.md` §9'daki gibi aşama 5-8
+7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **6/47**,
+   aşama aşama ilerliyor:
+   - Aşama 1-2: `temel.kilavuz-okuma`, `temel.mekanik-islemler`
+   - **Aşama 5 (Yağlama) tamam**: `motor.yaglama-devresi`,
+     `motor.karter-havalandirma`, `motor.yag-tuketimi`, `motor.yag-kacagi`
+   Her ders yazıldıktan sonra `web/scripts/ders-oyna.mjs` ile tarayıcıda
+   baştan sona oynanıyor. Sıradaki blok: aşama 6 (Soğutma), sonra 7 (Emme ve
+   turbo), sonra 8 (Egzoz ve emisyon)
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

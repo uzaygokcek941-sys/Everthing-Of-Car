@@ -1,0 +1,366 @@
+{
+  "id": "motor.yag-kacagi",
+  "area": "motor-mekanik",
+  "stage": 5,
+  "title": "Yağ Kaçağının Yerini Bulmak",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 24,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 168.000 km",
+    "complaint": "Park ettiğim yerde leke oluyor. Motorun her yeri yağlı, nereden geldiği belli değil.",
+    "history": "Bir yerde 'kapak contası' denmiş, değiştirilmiş ama leke sürüyor.",
+    "ustaNotu": "Yağ aşağı akar. Islak yerin en üstünden başla, en alttan değil. Herkes en alta bakar, o yüzden herkes yanılır."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.karter-havalandirma"
+  ],
+  "learningGoals": [
+    "Kaçağı aramadan önce yüzeyi temizleyerek gözlemi mümkün kılmak",
+    "Yerçekimi ve hava akışını hesaba katarak kaynağı yukarıdan aşağı aramak",
+    "Kaçağın sebebinin conta değil karter basıncı olabileceğini akılda tutmak"
+  ],
+  "safety": [
+    {
+      "rule": "Sıcak motorda temizlik yapılmaz",
+      "why": "Temizlik ürünleri sıcak yüzeyde buharlaşır ve solunur; bazıları sıcak egzoz üzerinde tutuşabilir. Ayrıca sıcak yüzeyde ürün anında kuruyup iz bırakır ve gözlemi bozar.",
+      "blocksStart": true
+    },
+    {
+      "rule": "UV lamba kullanılırken göze doğrudan bakılmaz",
+      "why": "Kaçak boyasını görünür kılan morötesi ışık gözde birikimli hasar yapar. Lamba parçaya tutulur, hiçbir zaman yüze doğru çevrilmez.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.uv-lamba",
+      "label": "UV lamba ve kaçak boyası",
+      "required": true
+    },
+    {
+      "id": "tool.temizleyici",
+      "label": "Motor temizleyici ve fırça",
+      "required": true
+    },
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri ve ayna",
+      "required": true
+    },
+    {
+      "id": "tool.karter-basinc-olcer",
+      "label": "Karter basıncı ölçer",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kaputu açtın. Motorun her yeri eşit derecede yağlı ve tozlu.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Nereden başlanır?",
+        "options": [
+          {
+            "label": "Motor soğukken temizlenir, kurutulur ve araç birkaç gün sürülür; ancak temiz bir yüzeyde yeni ıslaklık görülür",
+            "verdict": "once-temizlik",
+            "correct": true,
+            "explain": "Yağlı bir motorda kaçak aramak, ıslak zeminde ayak izi aramaya benzer. Eski yağ her yere yayılmıştır ve hava akışı onu geriye taşır; en yağlı yer çoğu zaman kaynağın çok gerisidir. Temizlik bir hazırlık değil, teşhisin ilk adımıdır. Temizlemeden verilen her karar tahmindir ve bu araçta bir kez zaten öyle verilmiş: kapak contası değişmiş, leke sürüyor."
+          },
+          {
+            "label": "En yağlı yer neresiyse orası kaynaktır",
+            "verdict": "en-yagli",
+            "explain": "Genellikle değildir. Yağ aşağı akar ve seyir hâlinde hava onu geriye sürükler; en yağlı bölge kaynağın altında ve arkasında toplanır."
+          },
+          {
+            "label": "Kapak contası zaten değişmiş, sıradaki karter contasıdır",
+            "verdict": "sirayla-degistir",
+            "explain": "Sırayla parça değiştirmek teşhis değil kumardır; müşteri her seferinde ödemek zorunda kalır."
+          },
+          {
+            "label": "Bu iş bende değil, ustayı çağırırım",
+            "verdict": "usta-cagir",
+            "explain": "Ustayı çağırmak bir yetenektir, kaçış değil. Burada henüz motoru temizlemek gibi hiçbir alet istemeyen bir adım bile atılmadı ve bu adım tek başına kaynağın yerini çoğu zaman gösterir. Bu işin gerçek sınırı motorun içini açmaktır ve orada bile önce ölçülür; kapsam dışına çıktığın yerde çağırmamak hata, buradaysa çağırmak öğrenmemektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Bu motorda daha önce bir kez tahminle parça değişmiş. Aynı yolu tekrar etme."
+    },
+    {
+      "id": 2,
+      "instruction": "Motor temizlendi, üç gün sürüldü. Şimdi belirli bir bölge ıslak.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.kapak-contasi",
+        "question": "Islak bölgede nereden başlanır?",
+        "options": [
+          {
+            "label": "Islaklığın en üst noktasından: yağ aşağı akar, kaynak en yüksek ıslak noktadadır",
+            "verdict": "en-ustten",
+            "correct": true,
+            "explain": "Bu tek cümle çoğu yağ kaçağı işini bitirir. Yağ yerçekimiyle aşağı, hava akışıyla geriye gider; bu yüzden kaynağın altındaki ve arkasındaki her şey ıslanır ama hiçbiri suçlu değildir. En üstteki ıslak nokta, yağın ilk göründüğü yerdir. Oradan yukarısı kuruysa kaynak bulunmuştur."
+          },
+          {
+            "label": "En alt noktadan: yağ oraya birikir",
+            "verdict": "en-alttan",
+            "explain": "Herkesin yaptığı hata budur. En alt nokta toplanma yeridir, kaynak değil."
+          },
+          {
+            "label": "Rastgele; conta conta sökülüp bakılır",
+            "verdict": "rastgele",
+            "explain": "Sökmek zaman ve conta parası demektir; bakarak bulunabilecek bir şey için sökmek en son yoldur."
+          },
+          {
+            "label": "Kaputun altından damlayan yerden",
+            "verdict": "kaput",
+            "explain": "Damlama noktası da bir toplanma noktasıdır ve kaynağın çok altında olabilir."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 3,
+      "instruction": "Islaklık belirli ama iki conta arasında kalıyor; gözle ayırt edilemiyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Nasıl kesinleştirilir?",
+        "options": [
+          {
+            "label": "Yağa kaçak boyası katılır, araç sürülür ve UV lambayla bakılır; boya yalnız yeni sızan yağda parlar",
+            "verdict": "uv-boya",
+            "correct": true,
+            "explain": "Boya yağın içindedir; dışarı ne çıkarsa onunla birlikte çıkar. UV altında parlayan iz, kaynağın kendisinden başlar ve akış yolunu çizer. Eski yağda boya yoktur, bu yüzden yeni ile eskiyi ayırır — gözle ayırt edilemeyen iki bitişik contayı ayıran şey budur. Boyanın araca ve yağa uygun olması gerekir; kılavuz bunu da söyler."
+          },
+          {
+            "label": "İki contayı da değiştiririm, biri tutar",
+            "verdict": "ikisini-de",
+            "explain": "İkisini birden değiştirmek işi bitirir ama hangisinin kaçırdığını öğretmez ve müşteriye gereksiz masraf yazar."
+          },
+          {
+            "label": "Talk pudrası dökülür",
+            "verdict": "pudra",
+            "explain": "Bazı ustalar kullanır ve kaba bir fikir verir, ama iki bitişik contayı ayırmakta UV kadar kesin değildir."
+          },
+          {
+            "label": "Basınçlı hava tutulur, yağ nereden çıkarsa oradandır",
+            "verdict": "basincli-hava",
+            "explain": "Basınçlı hava yağı yayar ve gözlemi bozar; ayrıca conta yüzeyine zarar verebilir."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 4,
+      "instruction": "Kaçağın hızını da kayda geçiriyorsun. Pazartesi seviye 4,2 litre ölçüldü; cuma günü 3,9 litre. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.yag-cubugu",
+        "unit": "litre",
+        "acceptRange": [
+          0.28,
+          0.32
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "İlk okumadan ikinci okumayı çıkar. Kaçağın hızı, onarımın aciliyetini belirler.",
+      "teachingNote": "Kaçak yalnız 'var' ya da 'yok' değildir; hızı vardır. Haftada damlayan bir conta ile günde seviye düşüren bir keçe aynı iş değildir ve müşteriye söylenecek cümle de aynı değildir. Onarımdan sonra aynı ölçüm tekrarlanır: sayı düzelmediyse iş bitmemiştir. Buradaki 4,2 ve 3,9 litre senaryo okumalarıdır."
+    },
+    {
+      "id": 5,
+      "instruction": "UV altında kaynak bulundu: supap kapağı contası. Contayı değiştirmeden önce usta bir soru sordu.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Contayı değiştirmeden önce ne kontrol edilir?",
+        "options": [
+          {
+            "label": "Karter basıncı: içeriden iten bir kuvvet varsa yeni conta da kısa sürede sızdırır",
+            "verdict": "karter-basinci",
+            "correct": true,
+            "explain": "Conta kendi kendine kaçırmaz; ya yorulmuştur, ya yüzey bozulmuştur, ya da içeriden itilmektedir. İlk ikisi görülür, üçüncüsü ölçülür. Karter havalandırması tıkalıysa ya da blow-by fazlaysa basınç en zayıf contayı bulur ve oradan çıkar. Sebebe bakmadan takılan yeni conta, aynı arızayı takvime bağlamaktır — bu araçta bir kez zaten olmuş."
+          },
+          {
+            "label": "Hiçbir şey; conta yorulmuştur, değiştirilir",
+            "verdict": "dogrudan-degistir",
+            "explain": "Bu araçta bir conta zaten tahminle değiştirilmiş ve sonuç alınamamış. Aynı yaklaşımı tekrarlamak aynı sonucu verir."
+          },
+          {
+            "label": "Yağ markası",
+            "verdict": "yag-markasi",
+            "explain": "Yağ markası conta sızdırmasının sebebi değildir; viskozite yanlışsa bile önce basınç ölçülür."
+          },
+          {
+            "label": "Kilometre",
+            "verdict": "kilometre",
+            "explain": "Kilometre bir olasılık verir ama ölçülebilir bir sebep dururken karar vermez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Karter basıncı normal çıktı. Conta değiştirildi, yüzey temizlendi.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "İşin bittiğini ne kanıtlar?",
+        "options": [
+          {
+            "label": "Motor tekrar temizlenir, araç aynı süre sürülür ve hem bölge hem seviye yeniden kontrol edilir",
+            "verdict": "tekrar-olc",
+            "correct": true,
+            "explain": "Onarımı doğrulayan şey, arızayı bulan testin tekrarıdır. Kaçak nasıl bulunduysa öyle kapandığı gösterilir: temiz yüzey, aynı süre, aynı ölçüm. Seviye artık düşmüyorsa iş bitmiştir. Bu adım atlanırsa araç müşteride test edilmiş olur ve geri gelen araç ustanın adıdır."
+          },
+          {
+            "label": "Conta değişti, iş bitmiştir",
+            "verdict": "conta-degisti",
+            "explain": "Parçanın değişmesi arızanın gittiğini kanıtlamaz; ikinci bir kaynak olabilir."
+          },
+          {
+            "label": "Müşteri birkaç gün deneyip haber versin",
+            "verdict": "musteri-denesin",
+            "explain": "Doğrulamayı müşteriye devretmek, işi yarım teslim etmektir."
+          },
+          {
+            "label": "Motor temizlendiği için artık leke görünmez",
+            "verdict": "temiz-oldu",
+            "explain": "Temizlik lekeyi gizler; kaçak sürüyorsa birkaç gün içinde yeniden görünür. Zaten testin amacı da budur."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 7,
+      "instruction": "Doğrulama yapıldı, seviye sabit. Araç teslime hazır.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "İş emrine ne yazılır?",
+        "options": [
+          {
+            "label": "Kaynağın nasıl bulunduğu (temizlik + UV), değişen conta, karter basıncının ölçülüp normal çıktığı ve doğrulama sonucu",
+            "verdict": "yontem-ve-dogrulama",
+            "correct": true,
+            "explain": "Bir sonraki usta bu kaydı okuduğunda neyin elendiğini de bilir: karter basıncı ölçülmüş ve normal çıkmış. Bu tek satır, aynı araç bir yıl sonra başka bir kaçakla geldiğinde yarım gün kazandırır. Kayıt yalnız yapılanı değil, elenenleri de içerir."
+          },
+          {
+            "label": "Yalnız değişen contanın adı",
+            "verdict": "yalniz-conta",
+            "explain": "Parça adı neyin değiştiğini söyler, neyin elendiğini söylemez."
+          },
+          {
+            "label": "Bir şey yazmaya gerek yok",
+            "verdict": "gerekmez",
+            "explain": "Yazılmayan iş yapılmamış sayılır ve bir sonraki gelişte sıfırdan başlanır."
+          },
+          {
+            "label": "Yalnız süre ve ücret",
+            "verdict": "sure-ucret",
+            "explain": "Muhasebe bilgisi teknik kaydın yerine geçmez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Geçen sefer de conta değişmişti, bu sefer neden tutacak?'",
+    "options": [
+      {
+        "label": "Geçen sefer tahminle değişmiş; biz önce motoru temizleyip üç gün izledik, sonra yağa boya katıp UV ile kaynağı kesin gördük. Ayrıca contayı iten bir karter basıncı var mı diye ölçtük, normal çıktı. Değişimden sonra aynı testi tekrarladık, seviye artık düşmüyor",
+        "verdict": "yontem-farki",
+        "correct": true,
+        "explain": "Müşterinin sorusu haklı ve cevabı 'bu sefer daha iyi conta taktık' olamaz. Fark yöntemde: kaynak görülerek bulundu, sebep ölçülerek elendi ve sonuç aynı testle doğrulandı. Bu üç cümle, aynı paraya neden farklı bir iş yapıldığını anlatır."
+      },
+      {
+        "label": "Bu sefer daha kaliteli conta kullandık",
+        "verdict": "kaliteli-conta",
+        "explain": "Geçen seferki sorun contanın kalitesi değil, kaynağın bilinmemesiydi. Aynı belirsizlikle takılan iyi conta da tutmayabilir."
+      },
+      {
+        "label": "Garanti veriyoruz, tutmazsa yine bakarız",
+        "verdict": "garanti",
+        "explain": "Güven vermez; müşteri zaten bir kez ödemiş ve sonuç alamamıştır. Ona yöntem anlatılır, söz değil."
+      },
+      {
+        "label": "Eski araç, bu yaşta kaçırır",
+        "verdict": "yasli-arac",
+        "explain": "Yaş bir sebep değil bir bağlamdır ve bu cevap yapılan işi değersizleştirir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Yağ kaçağı ararken neden en üstteki ıslak noktadan başlanır?",
+        "a": "asagi-akar",
+        "options": [
+          {
+            "verdict": "asagi-akar",
+            "label": "Yağ yerçekimiyle aşağı, hava akışıyla geriye gider; kaynak en yüksek ıslak noktadadır",
+            "explain": "Kaynağın altındaki ve arkasındaki her yer ıslanır ama hiçbiri suçlu değildir."
+          },
+          {
+            "verdict": "kolay",
+            "label": "Üstten bakmak daha kolaydır",
+            "explain": "Kolaylık değil, akış yönü belirler."
+          },
+          {
+            "verdict": "en-alt",
+            "label": "Başlanmaz; en alttan başlanır",
+            "explain": "En alt nokta toplanma yeridir, kaynak değil."
+          },
+          {
+            "verdict": "fark-etmez",
+            "label": "Fark etmez",
+            "explain": "Fark eder: yanlış uçtan başlamak yanlış contayı değiştirmeye götürür."
+          }
+        ]
+      },
+      {
+        "q": "Sızdıran bir contayı değiştirmeden önce hangi ölçüm yapılır?",
+        "a": "karter-basinci",
+        "options": [
+          {
+            "verdict": "karter-basinci",
+            "label": "Karter basıncı: contayı içeriden iten bir kuvvet var mı",
+            "explain": "Basınç sürdükçe yeni conta da aynı yolu izler."
+          },
+          {
+            "verdict": "kompresyon",
+            "label": "Kompresyon",
+            "explain": "Kompresyon silindir sızdırmazlığını ölçer; conta sızıntısında ilk sıradaki ölçüm değildir."
+          },
+          {
+            "verdict": "yag-basinci",
+            "label": "Yağ basıncı",
+            "explain": "Yağ basıncı yağlama sağlığını gösterir; contayı iten kuvveti göstermez."
+          },
+          {
+            "verdict": "hicbiri",
+            "label": "Ölçüm gerekmez",
+            "explain": "Bu araçta bir conta zaten ölçümsüz değişmiş ve sonuç alınamamıştır."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 4'teki 4,2 ve 3,9 litre senaryo okumalarıdır; öğrenciden istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir sızıntı miktarı, karter basıncı sınırı ve conta sıkma torkları bilinçle VERİLMEDİ; hepsi araca özgüdür. Kaçak boyasının yağa katılabilirliği de üreticinin ve boya üreticisinin belgesine bağlıdır.",
+    "kapsam": "UV altında parlayan izi ekranda göstermek dersi güçlendirir; bunun için sahnede emissive bir malzeme ve lamba etkileşimi gerekir.",
+    "reviewedByMechanic": false
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "id": "motor.karter-havalandirma",
+  "area": "motor-mekanik",
+  "stage": 5,
+  "title": "Karter Havalandırma ve Blow-by: Keçe Neden Fırlar",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 26,
+  "job": {
+    "vehicle": "Binek, sıra 4 turbo dizel, 240.000 km",
+    "complaint": "Arka keçe iki ay önce değişti, yine sızdırıyor. Bir de yağ çubuğu yerinden çıkıyor.",
+    "history": "Keçe başka bir yerde değişmiş. Fatura duruyor.",
+    "ustaNotu": "İki ayda giden keçe, kötü keçe değildir. Onu iten bir şey vardır; onu bul."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.yag-ve-filtre",
+    "motor.yag-basinci"
+  ],
+  "learningGoals": [
+    "Keçe sızıntısını sebep değil sonuç olarak okumak",
+    "Blow-by ile karter basıncı arasındaki bağı kurmak",
+    "Havalandırma tıkanıklığı ile segman aşınmasını birbirinden ayırmak"
+  ],
+  "safety": [
+    {
+      "rule": "Motor çalışırken karter havalandırma hortumu elle tutulmaz",
+      "why": "Hortumun ucundan çıkan gaz sıcaktır ve yağ buharı taşır; ayrıca el, çalışan motorda kayış ve fan bölgesine yakındır. Titreşimle yerinden çıkan bir hortum eli o bölgeye çeker.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.karter-basinc-olcer",
+      "label": "Karter basıncı ölçer (manometre / eğik tüp)",
+      "required": true
+    },
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Faturaya baktın: keçe gerçekten iki ay önce değişmiş.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.arka-kece",
+        "question": "İlk şüphen ne?",
+        "options": [
+          {
+            "label": "Karter basıncı: keçe suçlu değil, kurban olabilir",
+            "verdict": "karter-basinci",
+            "correct": true,
+            "explain": "Keçe bir contadır; yerinde durması, iki taraf arasındaki basınç farkının küçük kalmasına bağlıdır. Karter içinde basınç yükselirse keçe içeriden itilir ve en zayıf yerden yağ dışarı çıkar. Yeni keçe takmak bu itmeyi kaldırmaz; sadece saati sıfırlar. İki ayda giden bir keçe, keçenin değil karterin sorunudur."
+          },
+          {
+            "label": "Keçe ucuz çıkmıştır, kaliteli olanla değiştiririm",
+            "verdict": "kalitesiz-kece",
+            "explain": "Olabilir ama bu bir tahmindir ve sınanmadan yapılan değişim yine iki ay sürer. Ölçülebilecek bir şey varken markadan şüphelenmek en son yapılacak iştir."
+          },
+          {
+            "label": "Yanlış takılmıştır, sökülüp yeniden takılır",
+            "verdict": "yanlis-montaj",
+            "explain": "Yanlış montaj ilk günlerde sızdırır, iki ay beklemez. Zamanlama bilgi taşır: geç ortaya çıkan sızıntı, biriken bir sebebi işaret eder."
+          },
+          {
+            "label": "Bu kilometrede normaldir",
+            "verdict": "normal",
+            "explain": "Yağ çubuğunun yerinden çıkması normal değildir ve tek başına bir belirti olarak yeterlidir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yağ çubuğunu yerinden çıkaran şey ne olabilir?"
+    },
+    {
+      "id": 2,
+      "instruction": "Usta 'blow-by' dedi ve geçti.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Blow-by nedir, nereden gelir?",
+        "options": [
+          {
+            "label": "Yanma basıncının segmanların yanından kartere sızmasıdır; her motorda bir miktar olur, arttıkça karteri basınçlandırır",
+            "verdict": "segman-yanindan",
+            "correct": true,
+            "explain": "Segman sızdırmazlığı mutlak değildir; her ateşlemede bir miktar gaz aşağı kaçar. Motor bunu bekler ve karter havalandırmasıyla boşaltır. Segmanlar ya da gömlek aşındıkça kaçan gaz artar, havalandırmanın kapasitesini aşar ve karter basınç yapmaya başlar. Yani keçeden çıkan yağ, aslında silindirden gelen bir haberdir."
+          },
+          {
+            "label": "Yağın köpürmesidir",
+            "verdict": "kopurme",
+            "explain": "Köpürme ayrı bir olaydır (fazla yağ, krankın yağa çarpması) ve karter basıncını bu ölçüde yükseltmez."
+          },
+          {
+            "label": "Soğutma suyunun kartere karışmasıdır",
+            "verdict": "su-karismasi",
+            "explain": "O, kapak contası ya da çatlak sorunudur ve yağın süt rengine dönmesiyle kendini belli eder."
+          },
+          {
+            "label": "Turbo kaçağıdır",
+            "verdict": "turbo",
+            "explain": "Turbo yatak kaçağı yağın emme yoluna gitmesidir; karteri basınçlandırmaz. Ama turbolu motorda ikisi karışabilir, o yüzden ölçmek gerekir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Karter havalandırma hortumunu izledin: emme manifolduna gidiyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "Havalandırma sistemi ne yapar?",
+        "options": [
+          {
+            "label": "Karterdeki gazı emme tarafına geri gönderir ve karteri hafif vakumda tutar",
+            "verdict": "emmeye-gonderir",
+            "correct": true,
+            "explain": "İki iş birden: gazı dışarı atmak yerine yakılmak üzere emmeye göndermek (çevre) ve karteri hafif eksi basınçta tutmak (sızdırmazlık). İkinci iş çoğu zaman unutulur ama keçeleri yerinde tutan şey odur. Sistem tıkanınca karter artıya geçer ve yağ en zayıf yerden dışarı yol arar."
+          },
+          {
+            "label": "Karteri dış havaya açar, basınç eşitlenir",
+            "verdict": "disa-acar",
+            "explain": "Eski motorlarda böyleydi ve yağ buharı doğrudan atmosfere gidiyordu. Bugünkü sistemler gazı emmeye gönderir; bu hem yasal bir gereklilik hem de vakumun kaynağıdır."
+          },
+          {
+            "label": "Yağı soğutur",
+            "verdict": "sogutma",
+            "explain": "Yağ soğutması ayrı bir devredir; havalandırmanın işi gaz yönetimidir."
+          },
+          {
+            "label": "Yağ buharını yoğuşturup kartere geri damlatır",
+            "verdict": "yogusturur",
+            "explain": "Yağ ayırıcı bunu kısmen yapar ama sistemin asıl işi gazı tahliye etmektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 4,
+      "instruction": "İki motorda karter basıncını ölçtün: sağlam bir örnekte 4 mbar, bu motorda 31 mbar. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.karter",
+        "unit": "mbar",
+        "acceptRange": [
+          26,
+          28
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Bu motorun okumasından sağlam örneğin okumasını çıkar.",
+      "teachingNote": "Karter basıncı tek başına bir sayı olarak anlam taşımaz; karşılaştırıldığında taşır. Bu yüzden usta aynı motordan bir referansı aklında tutar. Buradaki 4 ve 31 mbar senaryo okumalarıdır; kabul edilebilir karter basıncı araca özgüdür ve üreticinin belgesinden okunur."
+    },
+    {
+      "id": 5,
+      "instruction": "Basınç yüksek çıktı. Havalandırma sisteminde tıkanıklık arıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Tıkalı bir havalandırma hangi belirtileri verir?",
+        "options": [
+          {
+            "label": "Yağ çubuğunun itilmesi, keçelerden sızıntı, yağ tüketimi ve emme yolunda yağ izi",
+            "verdict": "dort-belirti",
+            "correct": true,
+            "explain": "Dördü de aynı sebebin farklı yüzleridir: karter artı basınca geçince gaz ve yağ buharı en zayıf yerden çıkar. Yağ çubuğu tüpü bunların en zayıfıdır, o yüzden ilk o fırlar. Emme yolundaki yağ izi ise ayırıcının yükü kaldıramadığını gösterir. Bu dört belirtiden biri varsa diğerleri de aranır."
+          },
+          {
+            "label": "Motorun ısınması",
+            "verdict": "isinma",
+            "explain": "Isınma soğutma sisteminin işidir; karter havalandırmasıyla doğrudan bağı yoktur."
+          },
+          {
+            "label": "Marşta zorlanma",
+            "verdict": "mars",
+            "explain": "Marş zorlanması kompresyon, akü ya da marş motoru tarafındadır."
+          },
+          {
+            "label": "Egzozdan siyah duman",
+            "verdict": "siyah-duman",
+            "explain": "Siyah duman zengin karışım ya da hava kısıtıdır; karter basıncı bunu doğrudan yapmaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Yağ çubuğunu yerinden çıkar ve durumuna bak.",
+      "interaction": {
+        "type": "pull",
+        "target": "part.yag-cubugu",
+        "axis": "y",
+        "distance": 0.18
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Çubuğu düz yukarı çek. Çıkarken zorlanmıyorsa tüpteki lastik conta da yorulmuş olabilir.",
+      "teachingNote": "Yağ çubuğu iki şey söyler: seviye ve yağın kendisi. Süt rengi su karışmasını, siyah ve is kokusu geç değişimi, çubuğun kolay fırlaması karter basıncını gösterir."
+    },
+    {
+      "id": 7,
+      "instruction": "Havalandırma valfini ve ayırıcıyı temizledin, basıncı yeniden ölçtün: hâlâ yüksek.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.piston",
+        "question": "Bu ne demektir?",
+        "options": [
+          {
+            "label": "Blow-by fazladır: sistem tıkalı değil, kapasitesi aşılıyor. Sırada kompresyon ve silindir kaçak testi var",
+            "verdict": "blow-by-fazla",
+            "correct": true,
+            "explain": "Havalandırma açık ama basınç düşmüyorsa gelen gaz miktarı sistemin taşıyabileceğinden fazladır. Kaynak silindirdir: segman yapışması ya da kırılması, gömlek aşınması. Buradan sonrası ölçmektir — kompresyon toplu karar verir, silindir kaçak testi kaçağın nereden olduğunu söyler. Keçeyi üçüncü kez değiştirmek bu sorunun cevabı değildir."
+          },
+          {
+            "label": "Keçeyi daha kaliteli bir markayla değiştirmek gerekir",
+            "verdict": "kece-marka",
+            "explain": "Karter basıncı sürdükçe hangi keçe takılırsa takılsın itilecektir. Marka bu denklemi değiştirmez."
+          },
+          {
+            "label": "Yağı inceltmek gerekir",
+            "verdict": "ince-yag",
+            "explain": "İnce yağ segmanın yanından daha kolay geçer ve blow-by'ı azaltmaz; tüketimi artırabilir."
+          },
+          {
+            "label": "Motor hurdadır, bir şey yapılamaz",
+            "verdict": "hurda",
+            "explain": "Ölçüm yapılmadan verilen bir hükümdür. Segman yapışması temizlikle düzelebilir, gömlek aşınması yenileştirme işidir; ikisini ayıran şey ölçümdür."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Keçeyi bir daha mı değiştireceğiz?'",
+    "options": [
+      {
+        "label": "Keçe suçlu değil: karter içinde basınç var ve keçeyi dışarı itiyor. Havalandırmayı temizledik ama basınç düşmedi, yani gaz silindirden fazla geliyor. Şimdi kompresyon ve kaçak testi yapıp segman mı gömlek mi olduğunu ölçeceğiz",
+        "verdict": "sebep-anlatimi",
+        "correct": true,
+        "explain": "Müşteri en çok 'aynı işi ikinci kez ödemek' ister istemez. Bu cevap onu, yapılan işin neden farklı bir iş olduğuna ikna ediyor: keçe belirtiydi, sebep silindirde. Ve bir sonraki adımın da ölçüm olduğunu, yani yine tahmin edilmeyeceğini söylüyor."
+      },
+      {
+        "label": "Evet, bu sefer daha iyi keçe takarız",
+        "verdict": "daha-iyi-kece",
+        "explain": "Aynı işi ikinci kez yapmaktır ve karter basıncı sürdüğü sürece üçüncüsü de gelir."
+      },
+      {
+        "label": "Motorunuz bitmiş, komple yenileme gerekiyor",
+        "verdict": "komple-yenileme",
+        "explain": "Ölçüm yapılmadan verilen bir hükümdür ve müşteriyi haksız yere büyük bir masrafa hazırlar."
+      },
+      {
+        "label": "Sızıntı normaldir, arada yağ ekleyin",
+        "verdict": "normal-deyip-gonder",
+        "explain": "Karter basıncı yükselmiş bir motorda sızıntı normal değildir ve ekleyerek gidilen yol motoru daha hızlı bitirir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Yeni takılan bir arka keçe iki ayda sızdırdıysa ilk aranacak şey nedir?",
+        "a": "karter-basinci",
+        "options": [
+          {
+            "verdict": "karter-basinci",
+            "label": "Karter basıncı: keçeyi içeriden iten bir kuvvet olup olmadığı",
+            "explain": "Keçe bir conta gibi çalışır; iki taraf arasındaki fark büyürse itilir. Sebep kaldırılmadan takılan her keçe aynı yolu izler."
+          },
+          {
+            "verdict": "marka",
+            "label": "Keçenin markası",
+            "explain": "Sınanabilecek bir sebep dururken markadan şüphelenmek en son yapılacak iştir."
+          },
+          {
+            "verdict": "montaj",
+            "label": "Montaj hatası",
+            "explain": "Montaj hatası genellikle ilk günlerde sızdırır; iki ay beklemez."
+          },
+          {
+            "verdict": "normal",
+            "label": "Bu kilometrede normaldir",
+            "explain": "Yağ çubuğunun fırlaması tek başına anormaldir."
+          }
+        ]
+      },
+      {
+        "q": "Havalandırma temizlendiği hâlde karter basıncı düşmüyorsa bu ne gösterir?",
+        "a": "blow-by",
+        "options": [
+          {
+            "verdict": "blow-by",
+            "label": "Blow-by fazladır; kaynak silindirdedir, sırada kompresyon ve kaçak testi vardır",
+            "explain": "Sistem açık ama gelen gaz kapasiteyi aşıyorsa sebep segman ya da gömlektir."
+          },
+          {
+            "verdict": "olcum-hatasi",
+            "label": "Ölçüm yanlıştır, tekrar ölçülür",
+            "explain": "Tekrar ölçmek iyidir ama aynı sonuç geliyorsa açıklama gerekir."
+          },
+          {
+            "verdict": "yag",
+            "label": "Yağ markası uygun değildir",
+            "explain": "Yağ markası karter basıncını bu ölçüde belirlemez."
+          },
+          {
+            "verdict": "kece",
+            "label": "Keçe hâlâ kaçırıyordur",
+            "explain": "Keçe basıncın sonucudur, sebebi değil."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 4'teki 4 ve 31 mbar senaryo okumalarıdır; öğrenciden istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir karter basıncı, kompresyon alt sınırı ve silindir kaçak yüzdesi bilinçle VERİLMEDİ; hepsi motora özgüdür.",
+    "kapsam": "Karter basıncını ekranda bir eğik tüp ya da manometre üzerinde okutmak dersi güçlendirir; bunun için ölçü aleti modeli ve read-scale etkileşimi gerekir.",
+    "reviewedByMechanic": false
+  }
+}

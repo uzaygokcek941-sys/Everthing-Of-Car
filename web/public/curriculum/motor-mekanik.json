@@ -279,7 +279,7 @@
         {
           "id": "motor.yaglama-devresi",
           "title": "Yağ pompası, by-pass ve galeri",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "pompa",
             "by-pass",
@@ -290,7 +290,7 @@
         {
           "id": "motor.karter-havalandirma",
           "title": "Karter havalandırma (PCV) ve blow-by",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "pcv",
             "karter-basinci",
@@ -301,7 +301,7 @@
         {
           "id": "motor.yag-tuketimi",
           "title": "Yağ tüketimi: segman mı, supap keçesi mi",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "duman-zamani",
             "kacak-testi"
@@ -311,7 +311,7 @@
         {
           "id": "motor.yag-kacagi",
           "title": "Yağ kaçağının yerini bulmak",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "uv-boya",
             "temizle-calistir-izle"

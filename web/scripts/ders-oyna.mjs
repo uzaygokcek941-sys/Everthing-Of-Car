@@ -88,6 +88,8 @@ async function turuOyna(tur) {
       await page.getByRole("button", { name: "Ölçtüm" }).click();
     } else if (i.type === "rotate" || i.type === "unscrew") {
       await parmaklaCevir(i);
+    } else if (i.type === "pull" || i.type === "press-and-pull") {
+      await parmaklaCek();
     } else {
       throw new Error(`adım ${adim.id}: bu betik ${i.type} tipini sürmüyor`);
     }
@@ -107,6 +109,17 @@ const sonrakiFaz = (tur) => {
   if (!ders.customerReport) return "Bitiş testine geç";
   return ders.customerReport.soran ? "Hesabını ver" : "Müşteriye anlat";
 };
+
+/** Doğrusal çekme: 160 px'lik çekiş adımın gerektirdiği mesafeyi tamamlar. */
+async function parmaklaCek() {
+  const kutu = await page.locator("div.rounded-lg.cursor-grab").boundingBox();
+  const mx = kutu.x + kutu.width / 2;
+  const my = kutu.y + kutu.height / 2;
+  await page.mouse.move(mx, my);
+  await page.mouse.down();
+  for (let n = 1; n <= 10; n++) await page.mouse.move(mx, my - n * 20);
+  await page.mouse.up();
+}
 
 /** Rotary parmakla çevrilir; gereken turdan biraz fazlası döndürülür. */
 async function parmaklaCevir(i) {

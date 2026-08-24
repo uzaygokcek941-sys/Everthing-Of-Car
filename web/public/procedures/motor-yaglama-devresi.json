@@ -1,0 +1,354 @@
+{
+  "id": "motor.yaglama-devresi",
+  "area": "motor-mekanik",
+  "stage": 5,
+  "title": "Yağ Pompası, By-pass ve Galeri: Basınç Nereden Gelir, Nereden Kaçar",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 28,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 210.000 km",
+    "complaint": "Yağ lambası rölantide yanıp sönüyor, gaz verince sönüyor.",
+    "history": "Yağ ve filtre geçen ay değişmiş. Sahibi 'kalın yağ koyduk, geçer dediler' diyor.",
+    "ustaNotu": "Lamba bir ölçü aleti değildir; yalnızca bir eşiğin altına inildiğini söyler. Ne kadar indiğini söylemez."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.yag-basinci",
+    "motor.yag-ve-filtre"
+  ],
+  "learningGoals": [
+    "Yağ basıncını üreten ve düşüren şeyleri devre üzerinde sıralamak",
+    "Sıcak ve soğukta ölçülen basınç farkından boşluk mu viskozite mi olduğunu ayırmak",
+    "Basınç düşüklüğünde sebebi bulmadan parça değiştirmenin neden işe yaramadığını görmek"
+  ],
+  "safety": [
+    {
+      "rule": "Motor sıcakken yağ devresine dokunulmaz",
+      "why": "Basınç altındaki sıcak yağ, gevşetilen bir rakordan fışkırır ve deriye yapışarak yanık bırakır. Yağ suyun aksine buharlaşarak soğumaz, üstünde kalır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Araç sehpaya alınmadan altına girilmez",
+      "why": "Yağ devresi işi aracın altında yapılır ve süre alır. Yalnız krikoya güvenilen her iş, kriko kaçtığı anda ölümle biter.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.manometre",
+      "label": "Mekanik yağ basınç manometresi",
+      "required": true
+    },
+    {
+      "id": "tool.lokma-17",
+      "label": "17 mm lokma",
+      "required": true
+    },
+    {
+      "id": "tool.circir",
+      "label": "Cırcır kolu",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Araç geldi, lamba rölantide yanıyor. Kaputu açtın.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "İlk iş ne?",
+        "options": [
+          {
+            "label": "Seviyeyi ve yağın durumunu kontrol eder, sonra basıncı mekanik manometreyle ölçerim",
+            "verdict": "seviye-ve-manometre",
+            "correct": true,
+            "explain": "Lamba bir müşürden gelir ve müşür de bozulur; lambaya bakarak basınç hakkında konuşmak, termometreye bakmadan ateş hakkında konuşmaktır. Önce en ucuz iki şey: seviye ve yağın kendisi. Sonra gerçek sayı — mekanik manometre devreye bağlanır ve basınç rölantide, orta devirde, hem soğuk hem sıcak okunur. Bu dört okuma olmadan hiçbir parçaya dokunulmaz."
+          },
+          {
+            "label": "Müşürü değiştiririm, en olası sebep odur",
+            "verdict": "musur",
+            "explain": "Müşür bozuk olabilir ama bunu ancak manometre söyler. Müşür değiştirip lamba sönerse sorunun geçtiğini değil, uyarının sustuğunu görmüş olursun — ve motor bu sefer haber vermeden gider."
+          },
+          {
+            "label": "Daha kalın yağ koyarım, basınç yükselir",
+            "verdict": "kalin-yag",
+            "explain": "Kalın yağ basıncı yükseltir çünkü kaçtığı yerden daha zor kaçar; ama kaçtığı yeri kapatmaz. Üstelik soğukta galeriye geç ulaşır ve asıl aşınma çalıştırmanın ilk saniyelerinde olur. Basınç göstergesini memnun edip motoru daha hızlı bitirmiş olursun."
+          },
+          {
+            "label": "Karteri açar, yataklara bakarım",
+            "verdict": "karter-ac",
+            "explain": "Belki oraya gidecek, ama önce ölçülür. Karteri açmak yarım günlük iştir ve ölçüm yapılmadan açılan bir karter çoğu zaman kapatılıp yeniden açılır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Lamba kaç bar olduğunu söylüyor mu?",
+      "teachingNote": "Yağ basıncı bir 'miktar' değil, bir dirençtir: pompanın bastığı yağın devreden kaçmakta zorlanması. Kaçış kolaylaşırsa (boşluk büyür, yağ incelir) aynı pompa aynı yağı basar ama basınç düşer."
+    },
+    {
+      "id": 2,
+      "instruction": "Manometreyi bağladın, motor çalışma sıcaklığında. İki devirde okudun: rölantide 0,9 bar, 2000 d/d'de 3,4 bar. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.yag-basinc-manometresi",
+        "unit": "bar",
+        "acceptRange": [
+          2.4,
+          2.6
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yüksek devirdeki okumadan rölanti okumasını çıkar.",
+      "teachingNote": "Basıncın devirle yükselmesi pompanın çalıştığını gösterir: pompa krankla döner, devir arttıkça daha çok yağ basar. Yükselmiyorsa pompa ya da emiş tarafı vardır. Yükseliyor ama rölantide çok düşükse kaçış tarafı vardır — yani boşluklar. Buradaki 0,9 ve 3,4 senaryo okumalarıdır; aracın kabul sınırı üreticinin kılavuzundadır ve bu derste bilinçle verilmemiştir."
+    },
+    {
+      "id": 3,
+      "instruction": "Motor soğukken aynı ölçümü tekrar yaptın: soğukta basınç normal, ısındıkça düşüyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.ana-yatak",
+        "question": "Bu ne gösterir?",
+        "options": [
+          {
+            "label": "Kaçış tarafını: yağ ısınıp incelince boşluklardan daha kolay kaçıyor",
+            "verdict": "boshluk-ya-da-viskozite",
+            "correct": true,
+            "explain": "Soğuk yağ kalındır ve büyümüş bir boşluktan bile zor geçer; basınç normal görünür. Isınınca incelir, aynı boşluk artık onu tutamaz ve basınç düşer. Bu tarif iki şeyi işaret eder: ya yatak boşlukları büyümüştür ya da yağın viskozitesi araca uygun değildir veya bozulmuştur. Ayrımı yağın kendisi ve krank muylusu ölçüsü yapar."
+          },
+          {
+            "label": "Pompanın bittiğini",
+            "verdict": "pompa",
+            "explain": "Pompa bitse basınç soğukta da düşerdi; pompa yağın sıcaklığına göre çalışmaz. Sıcakta ortaya çıkan bir düşüş kaçış tarafını gösterir."
+          },
+          {
+            "label": "Termostatın açık kaldığını",
+            "verdict": "termostat",
+            "explain": "Termostat soğutma suyunu yönetir, yağ basıncını değil. Motorun geç ısınması yağ basıncını da geç düşürür ama sebep bu değildir."
+          },
+          {
+            "label": "Hiçbir şey; her motorda böyle olur",
+            "verdict": "normal",
+            "explain": "Her motorda sıcakta basınç bir miktar düşer, doğru. Ama düşüşün miktarı bilgi taşır ve kılavuzdaki sınırın altına inip inmediği ölçülerek anlaşılır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 4,
+      "instruction": "Yağ filtresine baktın. Kılavuzda filtrenin bir by-pass valfi olduğu yazıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-filtresi",
+        "question": "By-pass valfi ne işe yarar?",
+        "options": [
+          {
+            "label": "Filtre tıkandığında ya da yağ soğuk ve kalınken yağı filtreyi atlatarak geçirir",
+            "verdict": "filtreyi-atlatir",
+            "correct": true,
+            "explain": "Sistemin önceliği temiz yağ değil, yağ. Filtre tıkanırsa ve by-pass olmasaydı yataklar yağsız kalırdı; by-pass açılır ve kirli yağ dolaşır. Bu bir kusur değil, bilinçli bir tercihtir: kirli yağ aşındırır, yağsızlık öldürür. Ama sürekli açık kalan bir by-pass, filtrenin hiç iş görmediği anlamına gelir — ve bunu ancak filtreyi kesip içine bakan usta anlar."
+          },
+          {
+            "label": "Fazla basıncı kartere geri gönderir",
+            "verdict": "fazla-basinc",
+            "explain": "Onu basınç regülatörü (tahliye valfi) yapar ve genellikle pompanın üstündedir. By-pass'ın işi filtreyi devre dışı bırakmaktır."
+          },
+          {
+            "label": "Yağın geri kaçmasını önler",
+            "verdict": "geri-kacma",
+            "explain": "Onu drenaj (anti-drainback) valfi yapar: motor dururken filtredeki yağın kartere boşalmasını engeller. Üç ayrı valf, üç ayrı iş."
+          },
+          {
+            "label": "Filtreyi sökerken yağ akmasın diye vardır",
+            "verdict": "sokerken",
+            "explain": "Sökerken yağ zaten akar; valflerin hiçbiri bakım kolaylığı için konmamıştır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Karteri boşaltmadan önce ustaya sordun: 'Emiş süzgeci tıkalı olsa nasıl anlarım?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Tıkalı emiş süzgeci kendini nasıl belli eder?",
+        "options": [
+          {
+            "label": "Sıcakta ve devirde basınç düşer, pompa yer yer hava emer; karterde çamur vardır",
+            "verdict": "sicak-ve-devirde",
+            "correct": true,
+            "explain": "Süzgeç kısıtlıysa pompa istediği kadar yağı çekemez. Sıcak ve incelmiş yağda bu daha çok görülür, devir yükselince pompanın talebi arttığı için daha da belirginleşir. Asıl bilgi süzgecin kendisinde değil, üstündeki çamurdadır: o çamur yağın çok geç değiştirildiğini ya da motorun içinde bir şeylerin bozulduğunu söyler. Süzgeci temizleyip sebebi bırakmak, aynı arızayı takvime bağlamaktır."
+          },
+          {
+            "label": "Motor soğukken çalışmaz, ısınınca düzelir",
+            "verdict": "soguk",
+            "explain": "Tersi olur: soğuk kalın yağda kısıtlama daha da zorlaşır ama asıl belirti sıcakta çıkar, çünkü incelmiş yağda pompa hava emmeye başlar."
+          },
+          {
+            "label": "Yağ lambası hiç yanmaz, yalnız ses gelir",
+            "verdict": "ses",
+            "explain": "Basınç düşünce lamba da yanar. Ses ayrı bir belirtidir ve genellikle iş yatakların yenmesine varmıştır."
+          },
+          {
+            "label": "Egzozdan mavi duman gelir",
+            "verdict": "mavi-duman",
+            "explain": "Mavi duman yağın yanma odasına gitmesidir; emiş süzgeciyle ilgisi yoktur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Yağı boşaltacaksın. Karter tapasını sök.",
+      "interaction": {
+        "type": "unscrew",
+        "target": "part.karter-tapasi",
+        "count": 1,
+        "turns": 5,
+        "tool": "tool.lokma-17"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Tapayı sökerken kabı altına, elini yana al. Sıcak yağ ilk anda güçlü gelir.",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Karter tapası alüminyum ya da yumuşak çelik başlıdır ve yakın ölçüde bir lokma başını ilk hamlede yuvarlar. Yuvarlanmış tapa artık normal aletle sökülmez; karter inecek demektir.",
+        "agirlik": "pahali"
+      },
+      "teachingNote": "Boşalan yağ da bir belgedir: rengine, kokusuna, içinde talaş olup olmadığına bakılır. Kabın dibinde parlayan metal tozu varsa iş yağ değişimi değildir."
+    },
+    {
+      "id": 7,
+      "instruction": "Yağ boşaldı, kabın dibinde ince metal talaşı var. Basınç da düşük çıkmıştı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.ana-yatak",
+        "question": "Yalnız yatak değiştirmek işi bitirir mi?",
+        "options": [
+          {
+            "label": "Bitirmez: talaş yatak yenmesinin sonucudur, sebebi ayrıca bulunur ve krank muylusu ölçülür",
+            "verdict": "sebebi-bul",
+            "correct": true,
+            "explain": "Yatak kendi kendine yenmez. Ya yağ basıncı düşmüştür, ya yağ yolu tıkanmıştır, ya muylu aşınıp boşluk büyümüştür, ya da yağ zamanında değişmemiştir. Sebep dururken takılan yeni yatak, eskisiyle aynı yolu izler ve bu sefer müşteri 'siz yaptınız' der. Üstelik yenmiş yatağın karşısındaki krank muylusu da çizilmiştir; ölçülmeden yeni yatak takmak, düz olmayan bir zemine yeni fayans döşemektir."
+          },
+          {
+            "label": "Bitirir: yatak yenmiş, yenisi takılır",
+            "verdict": "yatak-degistir",
+            "explain": "Yatağı değiştirmek belirtiyi kaldırır, sebebi değil. Aynı arıza kısa sürede geri gelir."
+          },
+          {
+            "label": "Kalın yağla bir süre daha gider",
+            "verdict": "kalin-yag",
+            "explain": "Kalın yağ sesi ve basınç göstergesini bir süre örter. Örtülen şey aşınmanın kendisi değil, haberidir."
+          },
+          {
+            "label": "Katkı maddesi kullanılır",
+            "verdict": "katki",
+            "explain": "Katkı, ölçülmüş bir boşluğu kapatmaz. Ölçüm yapılmadan atılan her adım tahmindir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi geldi: 'Lamba niye yanıyordu, ne yaptınız?'",
+    "options": [
+      {
+        "label": "Basıncı manometreyle ölçtük: rölantide düşük, devirde yükseliyordu, yani pompa çalışıyor ama boşluklardan kaçıyor. Boşalan yağda talaş çıktı; bu yatakların yendiğini gösteriyor. Sebep bulunmadan yatak değiştirmek işe yaramaz, o yüzden krank ölçülecek",
+        "verdict": "olcum-ve-sebep",
+        "correct": true,
+        "explain": "Müşteriye söylenen şey ölçüme dayanıyor ve bir sonraki adımın neden gerekli olduğunu açıklıyor. 'Yatak yenmiş' demek yetmez; 'neden yendiğini bulmadan değiştirmek para kaybı' cümlesi müşteriyi de korur, seni de."
+      },
+      {
+        "label": "Yağ lambası müşürü arızalıydı, değiştirdik",
+        "verdict": "musur-hikayesi",
+        "explain": "Bu doğru olmadığı gibi tehlikelidir: uyarıyı susturup aracı yola göndermek, bir sonraki arızayı motorun tamamına büyütür."
+      },
+      {
+        "label": "Kalın yağ koyduk, lamba söndü",
+        "verdict": "kalin-yag",
+        "explain": "Lambanın sönmesi sorunun geçtiği anlamına gelmez. Müşteriye 'geçti' demek, üç ay sonra motorun ortasında kalmasına razı olmaktır."
+      },
+      {
+        "label": "Motor bitmiş, komple değişecek",
+        "verdict": "komple",
+        "explain": "Henüz ölçüm yapılmadan verilen bir hükümdür. Krank muylusu ölçülmeden ne yatak ne motor hakkında karar verilir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Yağ basıncı soğukken normal, sıcakken düşükse ilk düşünülecek nedir?",
+        "a": "kacis",
+        "options": [
+          {
+            "verdict": "kacis",
+            "label": "Kaçış tarafı: incelmiş yağın büyümüş boşluklardan kolay kaçması ya da uygun olmayan viskozite",
+            "explain": "Sıcaklıkla ortaya çıkan düşüş, yağın incelmesiyle görünür hâle gelen bir boşluğu gösterir."
+          },
+          {
+            "verdict": "pompa",
+            "label": "Pompanın bittiği",
+            "explain": "Pompa arızası sıcaklığa bağlı değildir; soğukta da düşerdi."
+          },
+          {
+            "verdict": "filtre",
+            "label": "Filtrenin tıkandığı",
+            "explain": "Tıkalı filtrede by-pass açılır ve basınç bu kadar seçici davranmaz."
+          },
+          {
+            "verdict": "musur",
+            "label": "Müşürün bozulduğu",
+            "explain": "Müşür bozuksa okuma sıcaklıkla düzenli değişmez; zaten ölçüm mekanik manometreyle yapılmıştır."
+          }
+        ]
+      },
+      {
+        "q": "Filtrenin by-pass valfi ne yapar?",
+        "a": "atlatir",
+        "options": [
+          {
+            "verdict": "atlatir",
+            "label": "Filtre tıkalıyken ya da yağ kalınken yağı filtreyi atlatarak geçirir",
+            "explain": "Sistemin önceliği temiz yağ değil, yağ: kirli yağ aşındırır, yağsızlık öldürür."
+          },
+          {
+            "verdict": "regulator",
+            "label": "Fazla basıncı kartere gönderir",
+            "explain": "O, basınç regülatörünün işidir."
+          },
+          {
+            "verdict": "drenaj",
+            "label": "Motor dururken filtredeki yağın boşalmasını önler",
+            "explain": "O, drenaj valfinin işidir."
+          },
+          {
+            "verdict": "bakim",
+            "label": "Filtre sökümünü kolaylaştırır",
+            "explain": "Valflerin hiçbiri bakım kolaylığı için konmamıştır."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 2'deki 0,9 ve 3,4 bar senaryo okumalarıdır; öğrenciden istenen üreticinin alt sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir yağ basıncı, yatak boşluğu limitleri, viskozite sınıfı ve karter yağ hacmi bilinçle VERİLMEDİ; hepsi araca ve motora özgüdür ve üreticinin kılavuzundan okunur.",
+    "kapsam": "Yağ devresinin akışı şıklarla anlatılıyor. Devreyi 3B kesitte akış yönüyle göstermek dersi çok güçlendirir; bunun için galeri ve pompa iç geometrisi olan bir model gerekir.",
+    "reviewedByMechanic": false
+  }
+}
