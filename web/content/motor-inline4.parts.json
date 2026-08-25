@@ -60,7 +60,15 @@
     "part.turbo-kompresor": "turbo_kompresor",
     "part.vnt-aktuator": "vnt_aktuator",
     "part.intercooler": "intercooler",
-    "part.intercooler-borusu": "intercooler_borusu"
+    "part.intercooler-borusu": "intercooler_borusu",
+    "part.egzoz-saplamasi": "egzoz_saplamasi",
+    "part.egzoz-borusu": "egzoz_borusu",
+    "part.lambda-on": "lambda_on",
+    "part.katalizor": "katalizor",
+    "part.lambda-arka": "lambda_arka",
+    "part.dpf": "dpf",
+    "part.egr-valfi": "egr_valfi",
+    "part.egr-borusu": "egr_borusu"
   },
   "_notes": {
     "file": "GLB public/ altındadır, buraya /models/... olarak yazılır. Boşsa uygulama yer tutucu motoru gösterir.",

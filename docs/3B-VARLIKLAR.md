@@ -67,6 +67,10 @@ intercooler ve intercooler borusu. Aynı gerekçe: sekizi de ders hedefi.
 Motor sahnesi 42 düğümden 55 düğüme çıktı, dosya 118 KB — hâlâ 15 MB
 hedefinin çok altında.
 
+**Aşama 8 (egzoz ve emisyon)** için sekiz parça daha: egzoz saplaması, egzoz
+borusu, ön ve arka lambda sensörleri, katalizör, DPF, EGR valfi ve EGR borusu.
+Motor sahnesi 63 düğüm, 136 KB.
+
 **Bu oturumda indirme denenmedi mi?** Denendi: `api.polyhaven.com`,
 `dl.polyhaven.org` ve `ambientcg.com` çalışma ortamının çıkış proxy'si
 tarafından kapalı (CONNECT'e 403). Bu yüzden yeni varlık indirilmedi ve

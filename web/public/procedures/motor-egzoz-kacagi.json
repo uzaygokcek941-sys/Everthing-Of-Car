@@ -1,0 +1,352 @@
+{
+  "id": "motor.egzoz-kacagi",
+  "area": "motor-mekanik",
+  "stage": 8,
+  "title": "Egzoz Kaçağı ve Kırık Saplama",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 26,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 172.000 km",
+    "complaint": "Soğukta motordan tıslama geliyor, ısınınca azalıyor. Motor lambası da yandı.",
+    "history": "Araç uzun süre kısa mesafede kullanılmış.",
+    "ustaNotu": "Soğukta çıkıp ısınınca azalan ses, genleşen bir metalin kapattığı bir aralıktır. Nerede olduğunu bul."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "temel.sikismis-civata",
+    "motor.manifolt"
+  ],
+  "learningGoals": [
+    "Egzoz kaçağının sesini ve zamanlamasını okuyup yerini daraltmak",
+    "Kaçağın oksijen sensörü okumasını neden bozduğunu görmek",
+    "Kırık saplamayı çıkarma sırasını bilmek ve kolay olandan zora doğru gitmek"
+  ],
+  "safety": [
+    {
+      "rule": "Egzoz bölgesine motor soğumadan dokunulmaz",
+      "why": "Manifold ve borular en sıcak yüzeylerdir ve motor durduktan sonra uzun süre öyle kalır. Kaçak ararken el bu bölgede dolaşır; temas anında derin yanık bırakır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Egzoz gazı kapalı alanda solunmaz",
+      "why": "Kaçak dinlemesi motor çalışırken yapılır ve kaçak gaz doğrudan motor bölmesine dolar. Karbonmonoksit renksiz ve kokusuzdur; baş dönmesi başladığında karar verme yeteneği çoktan gitmiştir.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri ve ayna",
+      "required": true
+    },
+    {
+      "id": "tool.pas-sokucu",
+      "label": "Pas sökücü ve ısıtıcı",
+      "required": true
+    },
+    {
+      "id": "tool.ekstraktor",
+      "label": "Ekstraktör takımı",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Motor soğukken çalıştırdın: manifold bölgesinden ritmik bir tıslama geliyor. Isınınca azalıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzoz-manifoldu",
+        "question": "Bu zamanlama ne söyler?",
+        "options": [
+          {
+            "label": "Metal soğukken aralık açıktır, genleşince kapanır: kaçak manifold ya da conta tarafındadır",
+            "verdict": "genlesme",
+            "correct": true,
+            "explain": "Egzoz kaçaklarının imzası budur. Soğuk metal büzülür, çatlak ya da conta aralığı açılır ve basınçlı gaz oradan ritmik tıslar — ritim ateşleme sırasıyla aynıdır. Motor ısındıkça metal genleşir, aralık daralır ve ses azalır ya da kaybolur. Bu yüzden egzoz kaçağı soğuk çalıştırmada aranır; ısınmış motorda arayan usta çoğu zaman hiçbir şey bulamaz ve şikâyeti 'yok' sanır."
+          },
+          {
+            "label": "Yağ eksikliğinden gelen mekanik sestir",
+            "verdict": "yag",
+            "explain": "Yağ kaynaklı sesler ısınınca genellikle ARTAR, çünkü yağ incelir ve boşluklar açılır. Zamanlama tersini gösteriyor."
+          },
+          {
+            "label": "Kayış sesidir",
+            "verdict": "kayis",
+            "explain": "Kayış sesi ritmik değil süreklidir ve genellikle gaza göre değişir, sıcaklığa göre değil."
+          },
+          {
+            "label": "Normaldir, her araç soğukken ses yapar",
+            "verdict": "normal",
+            "explain": "Bir miktar mekanik ses normaldir ama ateşleme ritmiyle gelen tıslama normal değildir ve motor lambası da yanmış."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Metal soğukken küçülür, sıcakken büyür. Bir aralık düşün."
+    },
+    {
+      "id": 2,
+      "instruction": "Motor lambası da yanmış. Teşhis cihazında karışım kodu var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.lambda-on",
+        "question": "Egzoz kaçağı oksijen sensörünü nasıl etkiler?",
+        "options": [
+          {
+            "label": "Kaçaktan içeri emilen temiz hava sensöre fazla oksijen gösterir; beyin karışımı fakir sanıp yakıtı artırır",
+            "verdict": "disaridan-hava",
+            "correct": true,
+            "explain": "Egzoz sürekli basınçlı değildir: ateşleme darbeleri arasında kısa emiş dalgaları olur ve kaçak deliğinden dışarıdan hava içeri çekilir. Sensör bu havayı yanmamış oksijen olarak okur ve 'karışım fakir' der. Beyin buna güvenip yakıtı artırır — yani gerçekte karışım zenginleşir. Sonuç: tüketim artar, katalizör yorulur ve şikâyet 'elektronik arıza' gibi görünür. Kod bu yüzden mekanik bir kaçağı işaret ediyor olabilir; kodun kendisi sebebi söylemez."
+          },
+          {
+            "label": "Sensörü ısıtır ve okuma bozulur",
+            "verdict": "isitir",
+            "explain": "Sensör zaten sıcak çalışır ve kendi ısıtıcısı vardır; sorun sıcaklık değil, ölçtüğü gazın bileşimidir."
+          },
+          {
+            "label": "Etkilemez, sensör yalnız yakıtı ölçer",
+            "verdict": "etkilemez",
+            "explain": "Sensör yakıtı değil, egzoz gazındaki oksijeni ölçer; dışarıdan giren hava doğrudan bu ölçüme karışır."
+          },
+          {
+            "label": "Sensörü kirletir",
+            "verdict": "kirletir",
+            "explain": "Kirlenme ayrı bir konudur ve daha yavaş gelişir; buradaki etki anlıktır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Kaçağı manifold-boru bağlantısında buldun. İki saplamadan biri kopmuş, diğeri gevşek. Gevşek olanın torkunu ölçtün: kılavuz değerine göre uygulanan tork 24 Nm, sökme torku 9 Nm çıktı. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.egzoz-saplamasi",
+        "unit": "Nm",
+        "acceptRange": [
+          14,
+          16
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Uygulanan torktan sökme torkunu çıkar.",
+      "teachingNote": "Bir bağlantının sökme torku, takılırken uygulanan torkun belirgin biçimde altındaysa o bağlantı gevşemiştir. Egzoz bağlantılarında bu sık görülür: ısı çevrimleri saplamayı gevşetir, gevşeyen bağlantı kaçırır, kaçak metali daha da yorar. Bu yüzden kaçak onarımında yalnız conta değil, saplamaların durumu da değerlendirilir. Buradaki 24 ve 9 Nm senaryo okumalarıdır; gerçek sıkma torku üreticinin kılavuzundadır ve bu derste bilinçle verilmemiştir."
+    },
+    {
+      "id": 4,
+      "instruction": "Kopan saplamayı çıkaracaksın. Gövde alüminyum, saplama çelik ve yıllarca ısınıp soğumuş.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzoz-saplamasi",
+        "question": "Sıra nasıl kurulur?",
+        "options": [
+          {
+            "label": "Kolaydan zora: pas sökücü ve bekleme, ısı çevrimi, dışarıda kalan kısım varsa somun kaynatma ya da pense, sonra sırasıyla matkap ve ekstraktör",
+            "verdict": "kolaydan-zora",
+            "correct": true,
+            "explain": "Her adım bir sonrakini zorlaştırır, bu yüzden sıra tersine çevrilmez. Pas sökücü zaman ister ve bedavadır. Isı çevrimi (ısıt-soğut) alüminyum ile çeliğin farklı genleşmesini kullanır ve bağı gevşetir. Dışarıda kalan bir kısım varsa oraya somun kaynatmak en yüksek başarı oranını verir. Matkap ve ekstraktör en sona kalır çünkü merkezden kaçan bir matkap gövdenin dişini bitirir ve iş helicoil'e, hatta kapak sökümüne döner. Sırayı atlayan usta, on dakikalık işi iki güne çevirir."
+          },
+          {
+            "label": "Doğrudan matkapla delinir, ekstraktör takılır",
+            "verdict": "once-matkap",
+            "explain": "En riskli adımı ilk yapmaktır. Merkezden kaçan matkap gövde dişini bitirir."
+          },
+          {
+            "label": "Kaynak yapılıp çekilir, tek yol budur",
+            "verdict": "kaynak-tek-yol",
+            "explain": "Somun kaynatma güçlü bir yöntemdir ama tek yol değildir ve sıranın ortasındadır; önce ucuz olanlar denenir."
+          },
+          {
+            "label": "Manifold komple değiştirilir",
+            "verdict": "manifold-degistir",
+            "explain": "Saplama gövdededir; manifoldu değiştirmek saplamayı çıkarmaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Isı çevrimi ve pas sökücü işe yaradı, saplamanın dışarıda kalan kısmı döndü. Şimdi sökeceksin.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.egzoz-saplamasi",
+        "direction": "ccw",
+        "turns": 5,
+        "tool": "tool.ekstraktor"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yavaş ve kesintisiz çevir. Zorlandığında geri sıkıp tekrar gevşetmek bağı yorar ve ilerletir.",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Sökmek saat yönünün tersidir. Ters yöne zorlamak yorulmuş saplamayı gövdenin içinde koparır ve elinde hiçbir tutamak kalmaz."
+      },
+      "teachingNote": "Çıkan saplamanın dişine bakılır: gövde dişi de gelmişse helicoil gerekir. Bu karar saplama elde iken verilir, yenisi takılmaya çalışılırken değil."
+    },
+    {
+      "id": 6,
+      "instruction": "Saplama temiz çıktı, gövde dişi sağlam. Yeni saplama ve conta takılacak.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzoz-manifoldu",
+        "question": "Montajda neye dikkat edilir?",
+        "options": [
+          {
+            "label": "Yüzeyler temizlenir, conta tek kullanımlıksa yenisi takılır, saplamalar kılavuzun sırası ve torkuyla kademeli sıkılır",
+            "verdict": "yuzey-sira-tork",
+            "correct": true,
+            "explain": "Egzoz contaları çoğu zaman tek kullanımlıktır: bir kez sıkıldığında oturur ve söküldükten sonra aynı sızdırmazlığı vermez. Yüzeydeki eski conta artığı bırakılırsa yeni conta düzgün oturmaz. Sıkma sırası ve kademeli tork ise flanşın bir taraftan yatmasını önler — egzozda bu daha kritiktir, çünkü ısı çevrimleri eşit olmayan baskıyı hızla kaçağa çevirir. Üç şeyden biri atlanırsa iş birkaç ay sonra geri gelir."
+          },
+          {
+            "label": "Eski conta temizse tekrar kullanılır",
+            "verdict": "eski-conta",
+            "explain": "Tek kullanımlık bir conta temiz görünse de oturmasını kaybetmiştir."
+          },
+          {
+            "label": "Saplamalar iyice sıkılır, egzoz sıcak çalışır",
+            "verdict": "iyice-sik",
+            "explain": "'İyice' diye bir tork yoktur ve fazla sıkma alüminyum gövdede dişi sıyırır."
+          },
+          {
+            "label": "Sızdırmazlık macunu yeterlidir",
+            "verdict": "macun",
+            "explain": "Macun contanın yerini tutmaz ve egzoz sıcaklığında çoğu ürün dayanmaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Montaj bitti.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.lambda-on",
+        "question": "Teslimden önce ne yapılır?",
+        "options": [
+          {
+            "label": "Motor SOĞUKKEN çalıştırılıp ses tekrar dinlenir, kod silinir ve yakıt düzeltme değerlerinin normale döndüğü canlı veriden görülür",
+            "verdict": "soguk-dinle-ve-veri",
+            "correct": true,
+            "explain": "Doğrulama arızanın çıktığı koşulda yapılır: bu kaçak soğukta duyuluyordu, o hâlde soğuk çalıştırmada dinlenir. İkinci kanıt elektroniktedir — kaçak varken beyin yakıtı artırmak zorunda kalıyordu; kaçak kapandıysa yakıt düzeltme değerleri normale döner. Ses gitmiş ama düzeltme hâlâ yüksekse ikinci bir kaçak ya da başka bir sebep var demektir. İki kanıt birbirini tamamlar."
+          },
+          {
+            "label": "Ses gitmişse iş bitmiştir",
+            "verdict": "ses-gitti",
+            "explain": "Ses küçük bir ikinci kaçakta duyulmayabilir; canlı veri onu yakalar."
+          },
+          {
+            "label": "Kod silinir ve teslim edilir",
+            "verdict": "kod-sil",
+            "explain": "Silinen kod koşul sürüyorsa geri gelir; silmek doğrulamanın parçasıdır, kendisi değil."
+          },
+          {
+            "label": "Motor ısıtılıp dinlenir",
+            "verdict": "sicakken-dinle",
+            "explain": "Bu kaçak sıcakken zaten kapanıyordu; ısınmış motorda dinlemek hiçbir şey kanıtlamaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Sadece bir ses vardı, motor lambası neden yanmıştı?'",
+    "options": [
+      {
+        "label": "İkisi aynı sebepten: egzozdaki kaçak deliğinden içeri hava çekiliyordu, oksijen sensörü bunu görüp karışımı fakir sanmış ve beyin yakıtı artırmış. Kaçağı kapattık, kopan saplamayı çıkarıp yenisini taktık. Soğuk çalıştırmada sesi tekrar dinledik ve yakıt düzeltme değerlerinin normale döndüğünü de gördük",
+        "verdict": "tek-sebep-iki-belirti",
+        "correct": true,
+        "explain": "Müşteri iki ayrı sorun sanıyordu; tek sebebin iki belirtisi olduğunu göstermek hem işi anlatıyor hem neden başka bir şeye dokunulmadığını açıklıyor. Doğrulamanın iki kanıtla yapıldığını söylemek de işi kapatıyor."
+      },
+      {
+        "label": "Lamba başka bir şeyden yanmıştı, onu da sildik",
+        "verdict": "baska-sey",
+        "explain": "Yanlış: kod kaçakla doğrudan ilgiliydi. Bu cevap müşteriye açıklanmamış bir arıza bırakıyor."
+      },
+      {
+        "label": "Elektronik arızalar böyledir",
+        "verdict": "elektronik-boyle",
+        "explain": "Bu bir elektronik arıza değildi; mekanik bir kaçağın elektroniğe yansımasıydı."
+      },
+      {
+        "label": "Sensör eskimiş, ileride değişir",
+        "verdict": "sensor-eskimis",
+        "explain": "Sensör hakkında ölçüme dayanmayan bir hüküm ve gereksiz bir masraf beklentisi yaratır."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Egzoz kaçağı neden soğuk motorda aranır?",
+        "a": "aralik-acik",
+        "options": [
+          {
+            "verdict": "aralik-acik",
+            "label": "Metal soğukken büzülür, aralık açıktır ve ses duyulur; genleşince kapanır",
+            "explain": "Isınmış motorda arayan usta çoğu zaman hiçbir şey bulamaz."
+          },
+          {
+            "verdict": "sessiz",
+            "label": "Motor soğukken daha sessiz olduğu için",
+            "explain": "Sebep ortam gürültüsü değil, metalin genleşmesidir."
+          },
+          {
+            "verdict": "guvenlik",
+            "label": "Yalnız güvenlik için",
+            "explain": "Güvenlik de bir sebeptir ama teşhis sebebi genleşmedir."
+          },
+          {
+            "verdict": "fark-etmez",
+            "label": "Fark etmez",
+            "explain": "Fark eder: sıcakken aralık kapanır ve belirti kaybolur."
+          }
+        ]
+      },
+      {
+        "q": "Egzoz kaçağı oksijen sensörü okumasını neden bozar?",
+        "a": "hava-emilir",
+        "options": [
+          {
+            "verdict": "hava-emilir",
+            "label": "Darbeler arasındaki emiş dalgalarında delikten içeri temiz hava çekilir ve sensör bunu fazla oksijen olarak okur",
+            "explain": "Beyin karışımı fakir sanıp yakıtı artırır; tüketim artar ve katalizör yorulur."
+          },
+          {
+            "verdict": "isi",
+            "label": "Sensörü fazla ısıttığı için",
+            "explain": "Sensör zaten sıcak çalışır; sorun gazın bileşimidir."
+          },
+          {
+            "verdict": "kirlilik",
+            "label": "Sensörü kirlettiği için",
+            "explain": "Kirlenme daha yavaş gelişen ayrı bir konudur."
+          },
+          {
+            "verdict": "etkilemez",
+            "label": "Etkilemez",
+            "explain": "Doğrudan etkiler ve karışım kodu üretir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 24 ve 9 Nm senaryo okumalarıdır; istenen üreticinin sıkma torku değil, iki okuma arasındaki farktır. Egzoz saplaması sıkma torku, sıkma sırası, conta tipi ve yakıt düzeltme kabul aralığı bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Somun kaynatma kaynak ekipmanı ve beceri ister; uygulama yöntemin sıradaki yerini ve gerekçesini öğretir, kaynağı öğretmez. Gövde dişi gittiğinde helicoil işi ayrı bir derstir.",
+    "reviewedByMechanic": false
+  }
+}

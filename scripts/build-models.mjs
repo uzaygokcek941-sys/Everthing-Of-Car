@@ -181,6 +181,18 @@ const MODELLER = {
     ["intercooler", box(0.56, 0.16, 0.05), [0, 0.20, 0.60], "hava"],
     ["intercooler_borusu", cyl(0.030, 0.40, 12), [0.34, 0.40, 0.36], "hortum", EKSEN_Z],
 
+    // Egzoz yolu ve emisyon kontrolü. Sıra manifolttan geriye doğru:
+    // saplama → boru → ön lambda → katalizör → arka lambda → DPF.
+    // EGR ayrı bir kol: egzozdan alır, emmeye geri verir.
+    ["egzoz_saplamasi", cyl(0.008, 0.045, 10), [0.05, 0.760, -0.300], "celik", EKSEN_Z],
+    ["egzoz_borusu", cyl(0.028, 0.44, 12), [0.05, 0.420, -0.520], "dokum", EKSEN_Z],
+    ["lambda_on", cyl(0.012, 0.050, 10), [0.05, 0.490, -0.600], "celik"],
+    ["katalizor", cyl(0.060, 0.200, 20), [0.05, 0.420, -0.720], "celik", EKSEN_Z],
+    ["lambda_arka", cyl(0.012, 0.050, 10), [0.05, 0.490, -0.840], "celik"],
+    ["dpf", cyl(0.075, 0.220, 20), [0.05, 0.420, -0.980], "celik", EKSEN_Z],
+    ["egr_valfi", box(0.090, 0.090, 0.080), [0.30, 0.780, -0.100], "kapak"],
+    ["egr_borusu", cyl(0.022, 0.28, 12), [0.18, 0.780, -0.100], "dokum", EKSEN_X],
+
     ["kaput", box(1.20, 0.04, 1.00), [0, 1.20, 0.20], "govde"],
   ],
 

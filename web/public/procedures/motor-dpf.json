@@ -1,0 +1,362 @@
+{
+  "id": "motor.dpf",
+  "area": "motor-mekanik",
+  "stage": 8,
+  "title": "DPF ve Rejenerasyon: Kurum Yükü mü, Kül mü",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 30,
+  "job": {
+    "vehicle": "Binek, sıra 4 turbo dizel, 224.000 km",
+    "complaint": "Göstergede 'partikül filtresi dolu' uyarısı var, araç güç kısıtlamasına girdi.",
+    "history": "Şehir içi kısa mesafe. Yağ seviyesi çubukta işaretin üstünde görünüyor ve yağ kokusu yakıt gibi.",
+    "ustaNotu": "Yağ seviyesinin yükselmiş olması tesadüf değil. Ona da bak, filtreden önce."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.egr",
+    "motor.yag-tuketimi"
+  ],
+  "learningGoals": [
+    "DPF'nin ne yaptığını ve rejenerasyonun nasıl çalıştığını bilmek",
+    "Kurum yükü ile kül yükünü ayırmak ve bunun kararı nasıl değiştirdiğini görmek",
+    "Yarıda kesilen rejenerasyonun motor yağını neden seyrelttiğini anlamak"
+  ],
+  "safety": [
+    {
+      "rule": "Zorlu rejenerasyon sırasında araç kapalı alanda ve yanıcı maddelerin yanında bırakılmaz",
+      "why": "Rejenerasyonda egzoz sıcaklığı normalin çok üstüne çıkar; araç altındaki kuru ot, kâğıt ya da dökülmüş yağ tutuşabilir ve egzoz gazı yoğun biçimde salınır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Yağ seviyesi yükselmiş bir motorda rejenerasyon başlatılmaz",
+      "why": "Yağa karışan yakıt yağlama gücünü düşürür; rejenerasyonun uzun ve yüksek yükü bu yağla birlikte yataklara zarar verir. Önce yağ değişir.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı (kurum/kül yükü ve rejenerasyon)",
+      "required": true
+    },
+    {
+      "id": "tool.fark-basinc-olcer",
+      "label": "Fark basıncı ölçer",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kılavuzdan sistemi öğreniyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "DPF ne yapar ve rejenerasyon nedir?",
+        "options": [
+          {
+            "label": "Egzozdaki kurum partiküllerini tutar; biriken kurum, egzoz sıcaklığı yükseltilerek yakılır — buna rejenerasyon denir",
+            "verdict": "tutar-ve-yakar",
+            "correct": true,
+            "explain": "DPF bir filtredir: gaz geçer, katı partikül tutulur. Ama filtre sonsuza kadar dolmaz, çünkü tutulan kurum yakılabilir. Sistem belirli aralıklarla egzoz sıcaklığını yükseltir — genellikle yanma sonrası ek yakıt vererek — ve biriken kurum yanıp gaz hâline geçer. Rejenerasyon bu yüzden bir arıza değil, normal işleyişin parçasıdır ve tamamlanabilmesi için aracın belirli bir süre yeterli hızda ve yükte gitmesi gerekir."
+          },
+          {
+            "label": "Egzoz gazını kimyasal olarak dönüştürür",
+            "verdict": "kimyasal",
+            "explain": "O katalizörün işidir; DPF fiziksel olarak partikül tutar."
+          },
+          {
+            "label": "Sesi azaltır",
+            "verdict": "susturucu",
+            "explain": "Susturucu ayrı bir parçadır."
+          },
+          {
+            "label": "Yakıt tüketimini düşürür",
+            "verdict": "tuketim",
+            "explain": "Tersine, rejenerasyon sırasında bir miktar ek yakıt harcanır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Filtre dolduğunda ne oluyor? Değişiyor mu, temizleniyor mu?"
+    },
+    {
+      "id": 2,
+      "instruction": "Araç şehir içinde kısa mesafe kullanılıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "Bu kullanım rejenerasyonu nasıl etkiler?",
+        "options": [
+          {
+            "label": "Rejenerasyon başlar ama tamamlanamadan araç durur; yarıda kesilen her deneme kurumu azaltmaz, üstelik yağa yakıt karıştırır",
+            "verdict": "yarida-kesilir",
+            "correct": true,
+            "explain": "Rejenerasyon dakikalar süren bir işlemdir ve araç o süre boyunca yeterli hız ve yükte gitmelidir. Kısa mesafede işlem başlar, sıcaklık yükselmeye çalışır ve araç park edilince kesilir. İki sonuç doğar: kurum yanmadığı için yük artmaya devam eder; ve rejenerasyon için verilen ek yakıtın bir kısmı silindir duvarından karterе iner, yağı seyreltir. Yağ seviyesinin çubukta yükselmiş görünmesi ve yakıt kokması bunun işaretidir. Yani DPF şikâyeti aynı anda bir yağlama sorunudur."
+          },
+          {
+            "label": "Hiç başlamaz, bu yüzden dolar",
+            "verdict": "hic-baslamaz",
+            "explain": "Başlar; sorun tamamlanamamasıdır ve bunun ayrı bir bedeli vardır."
+          },
+          {
+            "label": "Daha sık tamamlanır",
+            "verdict": "daha-sik",
+            "explain": "Sık başlar ama tamamlanamaz; bu ikisi aynı şey değildir."
+          },
+          {
+            "label": "Etkilemez, sistem kendini yönetir",
+            "verdict": "etkilemez",
+            "explain": "Sistem yönetmeye çalışır ama koşul sağlanmazsa yönetemez ve sonunda güç kısıtlamasına gider."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Fark basıncını ölçtün: rölantide 8 mbar, yüklü devirde 190 mbar. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.dpf",
+        "unit": "mbar",
+        "acceptRange": [
+          180,
+          184
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yüklü devirdeki okumadan rölanti okumasını çıkar.",
+      "teachingNote": "DPF'nin dolulukla ilgili tek göstergesi giriş ve çıkış arasındaki fark basıncıdır: filtre doldukça gaz geçmekte zorlanır ve fark büyür. Ama fark tek başına 'kurum mu kül mü' sorusunu cevaplamaz — ikisi de aynı yönde basınç yapar. Cevabı ayıran şey rejenerasyonun sonucudur: kurum yanar ve basınç düşer, kül yanmaz ve basınç yerinde kalır. Buradaki 8 ve 190 mbar senaryo okumalarıdır; kabul sınırı araca özgüdür."
+    },
+    {
+      "id": 4,
+      "instruction": "Cihaz iki ayrı değer gösteriyor: kurum yükü ve kül yükü.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "İkisi arasındaki fark kararı nasıl değiştirir?",
+        "options": [
+          {
+            "label": "Kurum yanabilir, rejenerasyonla temizlenir; kül yanmaz ve birikir — kül yüksekse filtre temizlik ya da değişim ister",
+            "verdict": "kurum-yanar-kul-yanmaz",
+            "correct": true,
+            "explain": "Kurum yanmamış karbondur ve sıcaklıkla gaz hâline geçer. Kül ise yağ katkılarından ve aşınmadan gelen metal oksitlerdir; yanmaz, sadece birikir ve filtrenin hacmini kalıcı olarak yer. Bu ayrım kararın kendisidir: kurum yüksek ve kül düşükse zorlu rejenerasyon çözer, işlem birkaç saattir ve parça değişmez. Kül yüksekse rejenerasyon ne kadar tekrarlanırsa tekrarlansın sonuç değişmez; filtre ya sökülüp yıkanır ya değişir. Cihazdaki bu iki satıra bakmadan yapılan her rejenerasyon denemesi, kül doluysa boşa harcanan zamandır."
+          },
+          {
+            "label": "Fark yoktur, ikisi de rejenerasyonla temizlenir",
+            "verdict": "fark-yok",
+            "explain": "Kül yanmaz; rejenerasyon onu azaltmaz."
+          },
+          {
+            "label": "Kül yüksekse rejenerasyon daha uzun sürer",
+            "verdict": "daha-uzun",
+            "explain": "Süre uzatmak külü yakmaz; kül yanabilir bir madde değildir."
+          },
+          {
+            "label": "Kurum yüksekse filtre değişir",
+            "verdict": "kurum-degisim",
+            "explain": "Kurum yüksekse önce rejenerasyon denenir; değişim kül için konuşulur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Kurum yükü yüksek, kül yükü kabul aralığında. Zorlu rejenerasyon yapılabilir. Ama yağ seviyesi yükselmiş.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "Sıra nasıl kurulur?",
+        "options": [
+          {
+            "label": "Önce yağ ve filtre değişir, sonra zorlu rejenerasyon yapılır",
+            "verdict": "once-yag",
+            "correct": true,
+            "explain": "Yağa karışmış yakıt yağlama gücünü düşürür. Zorlu rejenerasyon ise motoru uzun süre yüksek yükte ve yüksek sıcaklıkta çalıştırır — yani yağlamanın en çok gerektiği koşulda, en zayıf yağla. Sıra tersine çevrilirse rejenerasyon tamamlanır ama motor bunun bedelini yataklarından öder. Ayrıca rejenerasyon sırasında yağa biraz daha yakıt karışacaktır; işlem sonrası seviye tekrar kontrol edilir. Doğru sıra: yağ, rejenerasyon, seviye kontrolü."
+          },
+          {
+            "label": "Önce rejenerasyon, sonra yağ",
+            "verdict": "once-rejen",
+            "explain": "En riskli sıradır: en zayıf yağla en ağır yük."
+          },
+          {
+            "label": "Yağa dokunmaya gerek yok",
+            "verdict": "yag-gerekmez",
+            "explain": "Seviye yükselmiş ve yakıt kokuyor; bu bir uyarıdır ve kılavuzlar bu durumda yağ değişimini şart koşar."
+          },
+          {
+            "label": "Yalnız yağ değişir, rejenerasyon gerekmez",
+            "verdict": "yalniz-yag",
+            "explain": "Kurum yükü yüksek; yağ değişimi filtreyi temizlemez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Yağ değişti, zorlu rejenerasyon tamamlandı. Fark basıncı düştü.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "Müşteriye ne söylenir?",
+        "options": [
+          {
+            "label": "Filtrenin dolmasının sebebi kullanım biçimi; arada yeterli sürede ve hızda yol yapılmazsa aynı noktaya gelinir, ayrıca rejenerasyon uyarısı geldiğinde araç hemen park edilmemeli",
+            "verdict": "kullanim-bilgisi",
+            "correct": true,
+            "explain": "Bu ders müşteriye anlatılmadan iş bitmez, çünkü sebep atölyede değil kullanımda. İki somut bilgi verilir: düzenli olarak yeterli sürede yol yapmak, ve rejenerasyon uyarısı geldiğinde işlemin tamamlanmasına izin vermek. Bunlar söylenmezse araç birkaç ay içinde geri gelir ve müşteri 'yaptığınız iş tutmadı' der — oysa iş tutmuştur, koşul değişmemiştir."
+          },
+          {
+            "label": "Bir şey söylenmez, iş bitti",
+            "verdict": "soylenmez",
+            "explain": "Sebep kullanımda; söylenmezse arıza takvime bağlanmış olur."
+          },
+          {
+            "label": "Filtre ömrünü doldurmuş, yakında değişecek",
+            "verdict": "omru-dolmus",
+            "explain": "Kül yükü kabul aralığında ölçüldü; bu, ölçüme aykırı bir hükümdür."
+          },
+          {
+            "label": "Her ay servise gelin",
+            "verdict": "her-ay",
+            "explain": "Gereksiz bir bağımlılık yaratır; müşteriye çözümü kendi elinde olan bir bilgi verilir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Müşteri soruyor: 'Bir daha olmasın diye söktürsek olmaz mı?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "Cevap ne?",
+        "options": [
+          {
+            "label": "Sökülmez: emisyon donanımını devre dışı bırakmaktır, araç muayeneden geçemez ve tutulmayan partikül doğrudan solunan havaya karışır",
+            "verdict": "sokulmez",
+            "correct": true,
+            "explain": "DPF'nin tuttuğu şey görünmeyen ince partiküldür ve solunduğunda akciğerin derinine iner. Sökmek belirtiyi kaldırır, sorunu insanlara aktarır. Buna ek olarak araç muayeneden geçemez ve sistemin yazılımına müdahale gerekir — yani iş bir onarım olmaktan çıkıp bir manipülasyona döner. Bu bir tercih değil, sınırdır: usta bunu yapmaz ve neden yapmadığını söyler. Doğru cevap her zaman aynıdır — sebebi bul, sebebi onar, kullanım biçimini anlat."
+          },
+          {
+            "label": "Sökülebilir, yazılımı da ayarlanır",
+            "verdict": "sokulebilir",
+            "explain": "Bu bir onarım değil manipülasyondur ve kapsam dışıdır."
+          },
+          {
+            "label": "Müşteri isterse yapılır",
+            "verdict": "musteri-isterse",
+            "explain": "Talep sınırı kaldırmaz; sorumluluk işi yapanda kalır."
+          },
+          {
+            "label": "Yasak ama isteyene yapan çok",
+            "verdict": "yapan-cok",
+            "explain": "Başkasının yapıyor olması gerekçe değildir ve müşteriye yanlış bir kapı gösterir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Filtre neden doldu, benim suçum mu?'",
+    "options": [
+      {
+        "label": "Suç değil, kullanım biçimi: filtre kendini temizlemek için aracın belirli bir süre yeterli hızda gitmesine ihtiyaç duyuyor, kısa mesafede bu tamamlanamıyor. Üstelik yarıda kesilen her temizleme yağa biraz yakıt karıştırıyordu — o yüzden önce yağı değiştirdik, sonra filtreyi temizledik. Küllenme henüz sınırın altında, yani filtre sağlam. Arada uzun yol yaparsanız bu tekrarlanmaz",
+        "verdict": "suclamadan-anlat",
+        "correct": true,
+        "explain": "Müşteri suçlanma bekliyor; cevap suçlamıyor ama sebebi de gizlemiyor. Yağ değişiminin neden yapıldığını açıklaması önemli — aksi hâlde 'gereksiz kalem' gibi görünürdü. Son cümle çözümü müşterinin eline veriyor ve filtrenin sağlam olduğunu söylemek de onu rahatlatıyor."
+      },
+      {
+        "label": "Evet, kısa mesafe kullanmışsınız",
+        "verdict": "suclama",
+        "explain": "Doğru bilgiyi suçlama biçiminde vermek müşteriyi savunmaya iter ve öğrenmez."
+      },
+      {
+        "label": "Bu filtreler zaten dolar, yapacak bir şey yok",
+        "verdict": "yapacak-sey-yok",
+        "explain": "Yapılacak şey var ve yapıldı; bu cevap yapılan işi de değersizleştirir."
+      },
+      {
+        "label": "Filtreyi söktürseniz bir daha olmaz",
+        "verdict": "sok",
+        "explain": "Sınırın dışıdır ve müşteriye yanlış bir kapı gösterir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Kurum yükü ile kül yükü arasındaki fark kararı nasıl değiştirir?",
+        "a": "kul-yanmaz",
+        "options": [
+          {
+            "verdict": "kul-yanmaz",
+            "label": "Kurum rejenerasyonla yanar; kül yanmaz, yüksekse filtre temizlik ya da değişim ister",
+            "explain": "Kül yüksekken tekrarlanan her rejenerasyon boşa harcanan zamandır."
+          },
+          {
+            "verdict": "ayni",
+            "label": "Fark yoktur",
+            "explain": "Biri yanabilir, diğeri yanamaz; bu fark kararın kendisidir."
+          },
+          {
+            "verdict": "sure",
+            "label": "Yalnız rejenerasyon süresini değiştirir",
+            "explain": "Süre uzatmak külü yakmaz."
+          },
+          {
+            "verdict": "kurum-degisim",
+            "label": "Kurum yüksekse filtre değişir",
+            "explain": "Kurum için önce rejenerasyon denenir."
+          }
+        ]
+      },
+      {
+        "q": "Yarıda kesilen rejenerasyonun motor yağına etkisi nedir?",
+        "a": "yakit-karisir",
+        "options": [
+          {
+            "verdict": "yakit-karisir",
+            "label": "Rejenerasyon için verilen ek yakıtın bir kısmı kartere iner ve yağı seyreltir",
+            "explain": "Seviye yükselir, yağ yakıt kokar ve yağlama gücü düşer; bu yüzden rejenerasyondan önce yağ değişir."
+          },
+          {
+            "verdict": "etkisiz",
+            "label": "Etkisi yoktur",
+            "explain": "Doğrudan etkisi vardır ve göstergesi çubuktaki seviyedir."
+          },
+          {
+            "verdict": "yag-azalir",
+            "label": "Yağ azalır",
+            "explain": "Tersine, karışan yakıt yüzünden seviye yükselir."
+          },
+          {
+            "verdict": "kalinlasir",
+            "label": "Yağ kalınlaşır",
+            "explain": "Yakıt karışımı yağı inceltir, kalınlaştırmaz."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 8 ve 190 mbar senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir fark basıncı, kurum ve kül yükü sınırları, rejenerasyon koşulları ve yağ seyrelme eşiği bilinçle VERİLMEDİ; hepsi araca özgüdür ve üreticinin belgesinden okunur.",
+    "kapsam": "Zorlu rejenerasyon teşhis cihazı üzerinden ve üreticinin şartlarıyla yapılır; uygulama sırayı ve gerekçeyi öğretir, cihaz menüsünü öğretmez. Filtrenin sökülüp yıkanması ayrı bir tezgâh işidir. Emisyon donanımının iptali kapsam dışıdır.",
+    "reviewedByMechanic": false
+  }
+}

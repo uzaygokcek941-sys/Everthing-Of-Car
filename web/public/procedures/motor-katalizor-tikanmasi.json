@@ -1,0 +1,367 @@
+{
+  "id": "motor.katalizor-tikanmasi",
+  "area": "motor-mekanik",
+  "stage": 8,
+  "title": "Katalizör Tıkanması ve Egzoz Karşı Basıncı",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 28,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 198.000 km",
+    "complaint": "Araç yokuşta ve yüksek hızda boğuluyor, düz yolda idare ediyor. Kokusu da değişti.",
+    "history": "Bir süre önce tekleme şikâyeti varmış, buji değişince geçmiş.",
+    "ustaNotu": "Katalizör kendi kendine tıkanmaz. Tıkandıysa onu bir şey öldürmüştür ve o şey hâlâ orada olabilir."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.egzoz-kacagi",
+    "motor.kompresyon-testi"
+  ],
+  "learningGoals": [
+    "Yüksek devirde ortaya çıkan güç kaybını çıkış tarafındaki kısıtlamaya bağlamak",
+    "Egzoz karşı basıncını ölçerek tıkanmayı kanıtlamak",
+    "Katalizörü öldüren sebebi bulmadan değiştirmenin neden işe yaramadığını görmek"
+  ],
+  "safety": [
+    {
+      "rule": "Tıkalı katalizör aşırı ısınır; altına girilmeden önce soğuması beklenir",
+      "why": "Kısıtlanmış egzozda katalizör kırmızı görünecek kadar ısınabilir ve altındaki ısı kalkanı bunu tam örtmez. Aracın altındaki yalıtım ve zeminde biriken yağ tutuşabilir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Karşı basınç ölçümü için açılan bağlantı motor çalışırken gevşetilmez",
+      "why": "Basınçlı ve çok sıcak egzoz gazı doğrudan yüze gelir. Bağlantı motor durmuşken ve soğukken hazırlanır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.karsi-basinc-olcer",
+      "label": "Egzoz karşı basınç ölçer",
+      "required": true
+    },
+    {
+      "id": "tool.temassiz-termometre",
+      "label": "Temassız termometre",
+      "required": true
+    },
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Şikâyet: düz yolda idare ediyor, yokuşta ve yüksek hızda boğuluyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.katalizor",
+        "question": "Bu tarif neyi düşündürür?",
+        "options": [
+          {
+            "label": "Çıkış tarafında kısıtlama: motor yükte daha çok gaz atmak ister, tıkalı çıkış buna izin vermez",
+            "verdict": "cikis-kisiti",
+            "correct": true,
+            "explain": "Motor bir hava pompasıdır ve pompanın hem girişi hem çıkışı açık olmalıdır. Düşük yükte geçen gaz azdır, kısıtlama fark edilmez; yükte geçmesi gereken gaz artar ve tıkalı çıkış duvar gibi durur. Belirti bu yüzden yüke ve devre bağlıdır — 'düz yolda idare ediyor' cümlesi tam olarak bunu söyler. Aynı belirti girişte de olabilir (tıkalı hava filtresi), bu yüzden giriş de elenir; ama giriş bedava kontrol edilir, çıkış ölçülür."
+          },
+          {
+            "label": "Yakıt pompası zayıflamıştır",
+            "verdict": "yakit-pompasi",
+            "explain": "Zayıf yakıt pompası da yükte belirti verir ve elenmesi gerekir; ama koku değişikliği ve önceki tekleme geçmişi çıkış tarafını daha güçlü işaret ediyor."
+          },
+          {
+            "label": "Debriyaj kaçırıyordur",
+            "verdict": "debriyaj",
+            "explain": "Debriyaj kaçırmasında devir yükselir ama hız artmaz; burada tarif boğulmadır."
+          },
+          {
+            "label": "Bujiler yine bitmiştir",
+            "verdict": "buji",
+            "explain": "Bujiler yeni değişmiş ve tekleme geçmiş; bu tarif ateşleme değil solunum tarifidir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Motor nefes alıyor mu, veriyor mu? Hangisi yükte zorlanır?"
+    },
+    {
+      "id": 2,
+      "instruction": "Girişi bedava kontrol ettin: hava filtresi temiz. Şimdi çıkışı ölçeceksin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.lambda-on",
+        "question": "Karşı basınç nereden ve nasıl ölçülür?",
+        "options": [
+          {
+            "label": "Ön oksijen sensörünün yerinden, motor rölantide ve yüklü devirde ayrı ayrı okunarak",
+            "verdict": "sensor-yerinden",
+            "correct": true,
+            "explain": "Ölçüm noktası katalizörün ÖNÜNDE olmalıdır; arkasından ölçen kısıtlamayı göremez. Ön oksijen sensörünün yeri bu iş için hazır bir bağlantıdır. Okuma iki koşulda alınır: rölantide düşük olması beklenir, devir yükseltildiğinde bir miktar artması normaldir — anormal olan, yüklü devirde basıncın kabul sınırını aşmasıdır. Tek bir rölanti okuması tıkanmayı elemez, çünkü tıkalı bir egzoz bile rölantideki az gazı geçirebilir."
+          },
+          {
+            "label": "Egzoz çıkışından, susturucunun ucundan",
+            "verdict": "susturucu-ucu",
+            "explain": "Orası atmosfere açıktır; kısıtlamanın gerisindedir ve hiçbir şey göstermez."
+          },
+          {
+            "label": "Katalizörün arkasından",
+            "verdict": "arkasindan",
+            "explain": "Kısıtlamanın arkası düşük basınçtadır; ölçüm önünden alınır."
+          },
+          {
+            "label": "Ölçülmez, sökülüp bakılır",
+            "verdict": "sokup-bak",
+            "explain": "Sökmek saatlik iştir ve peteğin içi gözle her zaman anlaşılmaz; ölçüm hem hızlı hem kesindir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Ölçtün: rölantide 0,08 bar, yüklü devirde 0,62 bar okundu. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.katalizor",
+        "unit": "bar",
+        "acceptRange": [
+          0.52,
+          0.56
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yüklü devirdeki okumadan rölanti okumasını çıkar.",
+      "teachingNote": "Karşı basıncın devirle bir miktar artması normaldir; ölçüt artışın büyüklüğüdür. Sağlıklı bir egzozda yüklü devirde bile basınç düşük kalır. Bu kadar büyük bir artış, gazın geçemediğini söyler. Ölçüm ayrıca ucuzdur: katalizör pahalı bir parçadır ve onu değiştirme kararı bir sayıya dayanmalıdır, tahmine değil. Buradaki 0,08 ve 0,62 bar senaryo okumalarıdır; kabul edilebilir karşı basınç sınırı araca özgüdür ve üreticinin belgesinden okunur."
+    },
+    {
+      "id": 4,
+      "instruction": "Katalizörün giriş ve çıkış yüzey sıcaklıklarını ölçtün: giriş belirgin biçimde sıcak, çıkış soğuk kalmış.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.katalizor",
+        "question": "Bu ikinci bulgu ne katar?",
+        "options": [
+          {
+            "label": "Karşı basıncı bağımsız olarak doğrular: gaz içeriden geçemiyorsa ısı da çıkışa taşınmaz",
+            "verdict": "ikinci-kanit",
+            "correct": true,
+            "explain": "İki bağımsız yöntemin aynı sonucu vermesi teşhisi sağlamlaştırır. Sağlıklı bir katalizörde çıkış girişten daha sıcaktır, çünkü içeride kimyasal tepkime ısı üretir. Tıkalı bir katalizörde gaz geçemez; ısı içeride kalır, çıkış soğuk kalır. Termometre birkaç saniyelik bir kontroldür ve pahalı bir kararı ikinci bir ayağa oturtur. Tek bulguyla katalizör değiştiren usta, sayı yanlışsa parayı da itibarı da kaybeder."
+          },
+          {
+            "label": "Bir şey katmaz, karşı basınç yeterliydi",
+            "verdict": "katmaz",
+            "explain": "Yeterli olabilir ama pahalı kararlarda ikinci bağımsız kanıt aranır."
+          },
+          {
+            "label": "Katalizörün soğuk çalıştığını gösterir",
+            "verdict": "soguk-calisiyor",
+            "explain": "Sağlıklı bir katalizör soğuk çalışmaz; bu bulgu tıkanmayı gösteriyor."
+          },
+          {
+            "label": "Termostat arızasını gösterir",
+            "verdict": "termostat",
+            "explain": "Termostat soğutma suyunu yönetir; egzoz yüzey sıcaklığıyla ilgisi yoktur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Tıkanma kanıtlandı. Usta durdurdu: 'Değiştirmeden önce bir soru daha var.'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Katalizörü ne öldürmüş olabilir?",
+        "options": [
+          {
+            "label": "Yanmamış yakıt ya da yağ: uzun süren tekleme, zengin karışım veya yağ tüketimi katalizörü eritir ya da zehirler",
+            "verdict": "yanmamis-yakit",
+            "correct": true,
+            "explain": "Katalizör kimyasal tepkimeyle çalışır ve içeri gelen gazın bileşimine tahammülü sınırlıdır. Uzun süre tekleyen bir motor yanmamış yakıtı doğrudan katalizöre gönderir; orada yanar, iç sıcaklık aşırı yükselir ve petek erir. Yağ tüketen bir motor ise katalizörü kaplayıp zehirler. Bu araçta geçmişte tekleme var ve buji değişince 'geçmiş' — yani katalizör o dönemde zarar görmüş olabilir. Sebep hâlâ duruyorsa yeni katalizör de aynı yolu izler; bu yüzden kompresyon, yağ tüketimi ve karışım kontrol edilmeden yeni parça takılmaz."
+          },
+          {
+            "label": "Yaşlanmıştır, ömrünü doldurmuştur",
+            "verdict": "yaslanma",
+            "explain": "Katalizörlerin bir ömrü vardır ama erken tıkanma neredeyse her zaman dışarıdan bir sebeple olur."
+          },
+          {
+            "label": "Yakıt kalitesi düşüktür",
+            "verdict": "yakit-kalitesi",
+            "explain": "Katkı ve kükürt etkileri olabilir ama bu araçtaki tekleme geçmişi çok daha güçlü bir aday."
+          },
+          {
+            "label": "Bir şey öldürmemiştir, rastlantıdır",
+            "verdict": "rastlanti",
+            "explain": "Pahalı bir parçayı sebep aramadan değiştirmek, aynı masrafı ikinci kez göze almaktır."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    },
+    {
+      "id": 6,
+      "instruction": "Kompresyon ve yağ tüketimi kontrol edildi, ikisi de normal. Karışım değerleri de düzgün. Katalizör değişecek.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.katalizor",
+        "question": "Sınır nerede?",
+        "options": [
+          {
+            "label": "Katalizör çıkarılıp yerine boş boru takılmaz: bu emisyon donanımını devre dışı bırakmaktır ve yapılmaz",
+            "verdict": "iptal-yok",
+            "correct": true,
+            "explain": "Tıkalı katalizörü boş boruyla değiştirmek belirtiyi anında kaldırır ve ucuzdur — bu yüzden sık teklif edilir. Ama üç şey birden olur: araç emisyon muayenesinden geçemez, arka oksijen sensörü farkı görüp lambayı yakar ve en önemlisi zararlı gazlar filtresiz atmosfere gider. Bu işin teknik bir tartışması yoktur; bu bir sınırdır. Usta müşteriye bunu açıkça söyler ve yapmaz. Uygulamanın öğrettiği şey işin kendisi değil, sınırın nerede olduğu ve neden orada olduğudur."
+          },
+          {
+            "label": "Müşteri isterse boş boru takılabilir",
+            "verdict": "musteri-isterse",
+            "explain": "Müşterinin talebi bir sınırı kaldırmaz; yasal ve çevresel sorumluluk işi yapanda kalır."
+          },
+          {
+            "label": "Arka sensör aldatılırsa sorun kalmaz",
+            "verdict": "sensor-aldat",
+            "explain": "Uyarıyı susturmak arızayı gidermez ve emisyon yine kontrolsüz kalır."
+          },
+          {
+            "label": "Eski katalizör temizlenip takılabilir",
+            "verdict": "temizle-tak",
+            "explain": "Bazı hafif tıkanmalarda temizlik denenebilir ama erimiş bir petek geri gelmez; karar ölçümle verilir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Yeni katalizör takıldı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.katalizor",
+        "question": "Doğrulama nasıl yapılır?",
+        "options": [
+          {
+            "label": "Karşı basınç aynı iki koşulda yeniden ölçülür ve yol testinde yükte güç kaybının gittiği görülür",
+            "verdict": "ayni-olcum",
+            "correct": true,
+            "explain": "Arızayı bulan test, onarımı da doğrulayan testtir. Aynı iki koşulda (rölanti ve yüklü devir) ölçüm tekrarlanır; artış artık küçük kalmalıdır. Yol testi ise müşterinin şikâyetini kendi koşulunda sınar — yokuşta ve yüksek hızda. Sayı düzelmiş ama araç hâlâ boğuluyorsa ikinci bir kısıtlama vardır ve iş bitmemiştir."
+          },
+          {
+            "label": "Araç iyi gidiyorsa iş bitmiştir",
+            "verdict": "iyi-gidiyor",
+            "explain": "Hissetmek ölçmek değildir; üstelik ikinci bir kısıtlama küçük olabilir ve yalnız sayıda görünür."
+          },
+          {
+            "label": "Kod silinir",
+            "verdict": "kod-sil",
+            "explain": "Silmek doğrulamanın bir parçasıdır ama tek başına kanıt değildir."
+          },
+          {
+            "label": "Müşteri deneyip haber versin",
+            "verdict": "musteri",
+            "explain": "Doğrulamayı müşteriye devretmektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Bana boru taktırırsanız çok daha ucuz olur demişler.'",
+    "options": [
+      {
+        "label": "Ucuz olur ama biz yapmıyoruz: katalizörü çıkarmak emisyon donanımını devre dışı bırakmak demek — araç muayeneden geçemez, uyarı lambası yine yanar ve zararlı gazlar filtresiz dışarı çıkar. Biz tıkanmayı iki ayrı ölçümle kanıtladık, katalizörü öldürebilecek sebepleri de kontrol ettik; kompresyon ve yağ tüketimi normal çıktı, o yüzden yenisi güvenle takılabilir",
+        "verdict": "sinir-ve-gerekce",
+        "correct": true,
+        "explain": "Sınır net ve gerekçeli söyleniyor: yasal, teknik ve çevresel. Ama cevap orada bitmiyor — yapılan işin neden güvenli olduğunu da anlatıyor, çünkü sebep arandı ve elendi. Müşteriye 'olmaz' demek yetmez; neden olmadığını ve karşılığında ne aldığını da bilmeli."
+      },
+      {
+        "label": "Yapabiliriz ama sorumluluk sizde",
+        "verdict": "sorumluluk-sizde",
+        "explain": "Sorumluluk işi yapanda da kalır; bu bir sınırdır ve devredilemez."
+      },
+      {
+        "label": "Yasak, yapamayız",
+        "verdict": "kisa-yasak",
+        "explain": "Doğru ama eksik: müşteri neden yasak olduğunu ve alternatifin ne olduğunu bilmeli."
+      },
+      {
+        "label": "Onlar bilmiyor, biz doğrusunu yaparız",
+        "verdict": "onlar-bilmiyor",
+        "explain": "Meslektaşı küçümsemek gerekçe değildir; gerekçe teknik ve yasaldır."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Tıkalı katalizörde neden güç kaybı yalnız yükte hissedilir?",
+        "a": "gaz-miktari",
+        "options": [
+          {
+            "verdict": "gaz-miktari",
+            "label": "Düşük yükte geçmesi gereken gaz azdır, kısıtlama fark edilmez; yükte artınca duvar gibi durur",
+            "explain": "Motor bir hava pompasıdır; hem girişi hem çıkışı açık olmalıdır."
+          },
+          {
+            "verdict": "sicaklik",
+            "label": "Yükte katalizör ısındığı için",
+            "explain": "Isı da artar ama belirtinin sebebi geçen gaz miktarıdır."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Yükte yakıt yetmediği için",
+            "explain": "Yakıt tarafı ayrıca elenir; bu tarif çıkış kısıtını gösterir."
+          },
+          {
+            "verdict": "vites",
+            "label": "Vites oranı yüzünden",
+            "explain": "Aktarma organlarıyla ilgisi yoktur."
+          }
+        ]
+      },
+      {
+        "q": "Katalizör değiştirilmeden önce neden kompresyon ve yağ tüketimi kontrol edilir?",
+        "a": "sebep-durur",
+        "options": [
+          {
+            "verdict": "sebep-durur",
+            "label": "Katalizörü öldüren sebep hâlâ duruyorsa yeni parça da aynı yolu izler",
+            "explain": "Uzun tekleme ya da yağ tüketimi katalizörü eritir veya zehirler."
+          },
+          {
+            "verdict": "garanti",
+            "label": "Garanti şartı olduğu için",
+            "explain": "Garanti de isteyebilir ama gerekçe tekniktir."
+          },
+          {
+            "verdict": "fiyat",
+            "label": "Fiyat belirlemek için",
+            "explain": "Fiyat sonuçtur; kontrolün amacı sebebi elemektir."
+          },
+          {
+            "verdict": "gerekmez",
+            "label": "Gerekmez",
+            "explain": "Gerekir: aksi hâlde aynı masraf ikinci kez ödenir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 0,08 ve 0,62 bar senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir egzoz karşı basıncı, katalizör giriş/çıkış sıcaklık farkı ve kompresyon alt sınırı bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Emisyon donanımının iptali kapsam dışıdır ve derste sınır olarak öğretilir. Katalizör içi temizlik yöntemleri araca ve tıkanma tipine göre değişir; karar ölçümle verilir.",
+    "reviewedByMechanic": false
+  }
+}

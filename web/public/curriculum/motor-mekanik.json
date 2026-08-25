@@ -455,7 +455,7 @@
         {
           "id": "motor.egzoz-kacagi",
           "title": "Egzoz kaçağı ve kırık saplama",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "tislama",
             "saplama-cikarma"
@@ -465,7 +465,7 @@
         {
           "id": "motor.katalizor-tikanmasi",
           "title": "Katalizör tıkanması ve karşı basınç ölçümü",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "karsi-basinc",
             "sicaklik-farki"
@@ -475,7 +475,7 @@
         {
           "id": "motor.egr",
           "title": "EGR: sıkışma, kurum ve belirtileri",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "kumanda-konum",
             "kurum"
@@ -485,7 +485,7 @@
         {
           "id": "motor.dpf",
           "title": "DPF ve rejenerasyon",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "fark-basinci",
             "kul-yuku"
@@ -495,7 +495,7 @@
         {
           "id": "motor.emisyon-sinir",
           "title": "Sınır: DPF ve EGR iptali neden yapılmaz",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "kapsam-disi",
             "hukuk",

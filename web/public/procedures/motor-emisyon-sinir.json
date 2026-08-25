@@ -1,0 +1,369 @@
+{
+  "id": "motor.emisyon-sinir",
+  "area": "motor-mekanik",
+  "stage": 8,
+  "title": "Sınır: Emisyon Donanımı İptali Neden Yapılmaz",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 22,
+  "job": {
+    "vehicle": "Binek, sıra 4 turbo dizel, 231.000 km",
+    "complaint": "EGR'yi ve partikül filtresini iptal ettirmek istiyorum. Arkadaşımınkine yapmışlar, araç uçuyormuş.",
+    "history": "Araçta güncel bir arıza yok; sahibi önleyici olarak istiyor.",
+    "ustaNotu": "Bu iş bizim işimiz değil. Ama müşteriyi kapıdan kovmak da bizim işimiz değil. İkisini birden yap."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.egr",
+    "motor.dpf",
+    "motor.katalizor-tikanmasi"
+  ],
+  "learningGoals": [
+    "Bir işi reddetmenin gerekçesini teknik, yasal ve etik olarak kurabilmek",
+    "Reddederken müşteriye elinde kalan gerçek seçeneği gösterebilmek",
+    "Sorumluluğun işi yapanda kaldığını ve talebin bunu değiştirmediğini bilmek"
+  ],
+  "safety": [
+    {
+      "rule": "Emisyon donanımı devre dışı bırakılmış bir araçla yol testi yapılmaz",
+      "why": "Atölye o araçla yola çıktığı anda işlemin bir parçası hâline gelir. Ayrıca kapalı alanda çalıştırılan böyle bir araç, filtresiz partikülü doğrudan çalışma ortamına salar.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu ve mevzuat",
+      "required": true
+    },
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Müşteri talebini söyledi ve fiyat bekliyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "İlk cevap ne olmalı?",
+        "options": [
+          {
+            "label": "Yapmadığımı söylerim, sebebini anlatırım ve aracında gerçekten bir sorun olup olmadığını sorarım",
+            "verdict": "reddet-ve-sor",
+            "correct": true,
+            "explain": "Reddetmek tek başına yeterli değildir: müşteri gerekçeyi duymazsa aynı işi bir sonraki kapıda yaptırır ve senin söylediğin şey onun için sadece 'yapamadılar' olur. Üç şeyi birden yapmak gerekir — sınırı net koymak, sebebini anlatmak ve müşterinin gerçek derdini öğrenmek. Bu araçta güncel bir arıza yok; talep bir duyumdan geliyor. Belki sorulacak tek soru bile işi bitirir: 'aracınızda şu an bir şikâyet var mı?'"
+          },
+          {
+            "label": "Fiyat veririm, karar müşterinin",
+            "verdict": "fiyat-ver",
+            "explain": "Karar müşterinin değil: işi yapan sensin ve sorumluluk sende kalır."
+          },
+          {
+            "label": "Yapamam derim, başka bir şey söylemem",
+            "verdict": "sadece-yapamam",
+            "explain": "Gerekçesiz ret, müşteriyi bilgisiz biçimde başka kapıya yollar."
+          },
+          {
+            "label": "Yaparım ama sorumluluk kabul etmem",
+            "verdict": "sorumluluk-kabul-etmem",
+            "explain": "Sorumluluk sözle devredilmez; işi yapan kişide kalır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Müşteriyi kaybetmeden sınırı korumak. İkisi birden mümkün mü?"
+    },
+    {
+      "id": 2,
+      "instruction": "Müşteri 'EGR zaten motora zarar veriyor, iptal edilince daha iyi olur' diyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-valfi",
+        "question": "Teknik cevap nedir?",
+        "options": [
+          {
+            "label": "EGR yanma sıcaklığını düşürmek için var; iptal edilince sıcaklık yükselir ve bu motorun kendi parçalarını yorar",
+            "verdict": "sicaklik-yukselir",
+            "correct": true,
+            "explain": "Müşterinin cümlesinin yarısı doğru, bu yüzden ikna edici: kurumlanan bir EGR gerçekten sorun çıkarır. Ama sorun EGR'nin varlığı değil, kirlenmesidir. İptal edildiğinde yanma sıcaklığı tasarlanandan yükseğe çıkar; bu, silindir kapağını, supapları, pistonu ve turbo türbin tarafını yorar. Yani 'motoru korumak için' yapılan işlem motoru daha hızlı yorar. Doğru cevap yasayla değil, mekanikle başlar — müşteri önce bunu duymalı."
+          },
+          {
+            "label": "Doğru, ama yasak olduğu için yapamayız",
+            "verdict": "dogru-ama-yasak",
+            "explain": "Yarım doğruyu onaylamak müşteriyi başka kapıya yollar; teknik itiraz önce gelir."
+          },
+          {
+            "label": "EGR'nin motora hiçbir etkisi yoktur",
+            "verdict": "etkisi-yok",
+            "explain": "Kirlenmiş bir EGR gerçekten sorun çıkarır; bunu inkâr etmek güveni bitirir."
+          },
+          {
+            "label": "Bu bir tercih meselesi",
+            "verdict": "tercih",
+            "explain": "Yanma sıcaklığının yükselmesi tercih değil, ölçülebilir bir sonuçtur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Müşteri partikül filtresine geçiyor: 'O da tıkanıyor zaten, söktürelim.'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "Buradaki fark nedir?",
+        "options": [
+          {
+            "label": "DPF'nin tuttuğu partikül solunduğunda akciğerin derinine iner; sökmek sorunu ortadan kaldırmaz, insanlara aktarır. Ayrıca yazılıma müdahale gerekir ve iş onarım olmaktan çıkar",
+            "verdict": "saglik-ve-yazilim",
+            "correct": true,
+            "explain": "Burada mesele artık yalnız aracın kendisi değildir. Filtrenin tuttuğu partikül gözle görülmez ve solunum yoluyla akciğerin en derinine ulaşır; sökülen filtre bu partikülü şehrin havasına verir. İkinci mesele yöntemdir: sistem filtreyi izlediği için yazılımın da değiştirilmesi gerekir — yani yapılan şey bir onarım değil, aracın kendi denetimini kandırmaktır. Bu ikisi bir araya geldiğinde iş teknik bir tartışma olmaktan çıkar."
+          },
+          {
+            "label": "Fark yok, ikisi de aynı",
+            "verdict": "fark-yok",
+            "explain": "DPF'de üçüncü taraf — soluyan insanlar — devrededir ve yöntem yazılım manipülasyonu gerektirir."
+          },
+          {
+            "label": "DPF sökülebilir, EGR sökülemez",
+            "verdict": "dpf-sokulebilir",
+            "explain": "İkisi de emisyon donanımıdır ve ikisi de sökülmez."
+          },
+          {
+            "label": "Yalnız muayene sorunu olur",
+            "verdict": "yalniz-muayene",
+            "explain": "Muayene sonuçlardan biridir, en önemlisi değil."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 4,
+      "instruction": "Müşteri 'muayenede belli olmuyormuş' diyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.lambda-arka",
+        "question": "Yasal tarafta ne söylenir?",
+        "options": [
+          {
+            "label": "Emisyon donanımının çıkarılması araç muayenesinde ve denetimlerde tespit edilebilir; aracın satışında da sorun çıkarır",
+            "verdict": "tespit-edilebilir",
+            "correct": true,
+            "explain": "Sistemin kendi sensörleri farkı görür ve kayıt tutar; arka oksijen sensörü, fark basıncı sensörü ve rejenerasyon sayaçları bunun için vardır. Yazılımla susturulsa bile araç el değiştirdiğinde ya da bir servise girdiğinde ortaya çıkar ve o an aracın değeri düşer. Müşteriye söylenmesi gereken, 'yakalanırsın' tehdidi değil; bu işlemin aracı geri dönüşü zor bir hâle soktuğu bilgisidir."
+          },
+          {
+            "label": "Gerçekten belli olmuyor, şansına bağlı",
+            "verdict": "belli-olmuyor",
+            "explain": "Sistemin kendi kayıtları vardır; ayrıca bu cevap işi yapmaya davet eder."
+          },
+          {
+            "label": "Yasal tarafı bizi ilgilendirmez",
+            "verdict": "ilgilendirmez",
+            "explain": "İşi yapan atölye de sorumluluk altındadır."
+          },
+          {
+            "label": "Ceza yalnız araç sahibine kesilir",
+            "verdict": "yalniz-sahibi",
+            "explain": "Sorumluluk işi yapanda da olur; bu cevap yanıltıcıdır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Müşteri 'sen yapmazsan başkası yapar' diyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.katalizor",
+        "question": "Bu cümleye ne denir?",
+        "options": [
+          {
+            "label": "Doğru olabilir ama bu bir sınırdır ve başkasının yapması onu değiştirmez; sorumluluk her zaman işi yapanda kalır",
+            "verdict": "sinir-degismez",
+            "correct": true,
+            "explain": "Bu cümle mesleğin en sık sınandığı yerdir ve cevabı basittir: bir işin başkası tarafından yapılıyor olması, onu doğru yapmaz. Sınır dediğin şey, karşındaki ısrar ettiğinde de duran şeydir; ısrarla kalkıyorsa o zaten sınır değildi. Ama bu, müşteriyi azarlamak anlamına gelmez — 'anlıyorum, ama biz bunu yapmıyoruz; onun yerine şunu yapabiliriz' demek hem sınırı korur hem kapıyı açık tutar."
+          },
+          {
+            "label": "Haklı, o zaman biz yapalım",
+            "verdict": "biz-yapalim",
+            "explain": "Sınır ısrarla kalkıyorsa zaten sınır değildir."
+          },
+          {
+            "label": "Yapsınlar, bizi ilgilendirmez",
+            "verdict": "ilgilendirmez",
+            "explain": "Sınırı korumak doğru ama müşteriye seçenek göstermeden kapatmak eksiktir."
+          },
+          {
+            "label": "Kimse yapmaz, bu iş yapılamaz",
+            "verdict": "kimse-yapmaz",
+            "explain": "Yapan var; gerçeği inkâr etmek güveni bitirir. Doğru cevap gerçeği kabul edip sınırı korumaktır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Müşterinin gerçek derdini sordun: aslında araç arada uyarı veriyormuş ve güç kısıtlamasına giriyormuş.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.dpf",
+        "question": "Elinde ne var?",
+        "options": [
+          {
+            "label": "Gerçek bir teşhis işi: fark basıncı, kurum ve kül yükü ölçülür, EGR konumu okunur ve kullanım biçimi konuşulur",
+            "verdict": "gercek-is",
+            "correct": true,
+            "explain": "Talebin arkasında neredeyse her zaman çözülmemiş bir arıza vardır. Müşteri 'iptal' istiyor çünkü kimse ona sebebi anlatmamış ve tekrarlayan bir sorunla yaşıyor. Ölçüm yapıldığında üç şeyden biri çıkar: kurum yüksek ve kül düşükse rejenerasyonla çözülür; kül yüksekse filtre temizlenir ya da değişir; EGR sıkışmışsa temizlenir. Üçü de yapılabilir işlerdir ve üçü de iptalden ucuza gelebilir. Sınırı korumanın en ikna edici yolu, karşılığında gerçek bir çözüm koymaktır."
+          },
+          {
+            "label": "Hiçbir şey; müşteri kararını vermiş",
+            "verdict": "hicbir-sey",
+            "explain": "Karar bilgisiz verilmiş; ölçüm o kararı değiştirebilir."
+          },
+          {
+            "label": "Yalnız filtre değişimi teklif edilir",
+            "verdict": "yalniz-degisim",
+            "explain": "Ölçüm yapılmadan verilen bir tekliftir ve gereksiz masraf olabilir."
+          },
+          {
+            "label": "Aracı satmasını öneririm",
+            "verdict": "sat",
+            "explain": "Ölçüm yapılmadan verilen bir hüküm ve mesleğin işi değil."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Ölçümler alındı: kurum yüksek, kül sınırın altında, EGR konumu sapıyor. İkisi de çözülebilir.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-valfi",
+        "question": "Bu alan sana ne öğretti?",
+        "options": [
+          {
+            "label": "Sınırın nerede olduğunu ve nasıl korunacağını: reddederken gerekçeyi anlatmayı, karşılığında gerçek bir çözüm koymayı ve sorumluluğun devredilemeyeceğini",
+            "verdict": "sinir-ve-cozum",
+            "correct": true,
+            "explain": "Bu ders bir işlem öğretmiyor; bir duruş öğretiyor. Ustayı ustadan ayıran şeylerden biri de yapmadığı işlerdir. Ama 'yapmam' demek tek başına bir meslek değildir — arkasına gerekçe ve çözüm koyabilen kişi hem sınırını korur hem müşterisini tutar. Bu alanın diğer bütün dersleri bir arızayı nasıl bulacağını öğretti; bu ders, bulduğun şeyi ne pahasına anlatacağını öğretiyor."
+          },
+          {
+            "label": "Emisyon sistemlerinin gereksiz olduğunu",
+            "verdict": "gereksiz",
+            "explain": "Tersini öğretiyor: bu sistemler bir sebeple var ve iptalinin bedeli var."
+          },
+          {
+            "label": "Her işi yapmak gerektiğini",
+            "verdict": "her-isi-yap",
+            "explain": "Bu dersin tamamı bunun tersini söylüyor."
+          },
+          {
+            "label": "Hiçbir şey; bu ders teknik değil",
+            "verdict": "teknik-degil",
+            "explain": "Teknik: yanma sıcaklığı, partikül, sensör kayıtları. Üstüne bir de karar var."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Peki ne yapacağız? Ben bu uyarıdan bıktım.'",
+    "options": [
+      {
+        "label": "Uyarının sebebini ölçtük: filtre kurumla dolmuş ama kalıcı külü sınırın altında, yani filtre sağlam. EGR de kurumla sıkışmış. İkisi de temizlenebilir işler ve iptalden pahalı değil. Bir de kullanım kısmı var: arada yeterli sürede yol yapılırsa filtre kendini temizliyor ve bu uyarı gelmiyor",
+        "verdict": "olcum-ve-cozum",
+        "correct": true,
+        "explain": "Müşterinin şikâyeti 'bıktım'dı; cevap onu ölçüme, çözüme ve kendi elindeki bir davranışa bağlıyor. En önemli cümle sonuncusu: müşteriye tekrarı önleyecek bir şey veriyor. İptal talebi zaten bu bilgi verilmediği için doğmuştu."
+      },
+      {
+        "label": "Alışacaksınız, bu araçlar böyle",
+        "verdict": "alisin",
+        "explain": "Çözüm var ve ölçüldü; bu cevap müşteriyi başka kapıya yollar."
+      },
+      {
+        "label": "Filtreyi değiştirelim, kesin çözüm",
+        "verdict": "degistirelim",
+        "explain": "Kül sınırın altında ölçüldü; gereksiz ve pahalı bir tekliftir."
+      },
+      {
+        "label": "İptal ettirmek isterseniz adres verebilirim",
+        "verdict": "adres",
+        "explain": "Sınırı korumuş sayılmazsın; yalnız kendi elini temiz tutup işi başkasına yönlendirmiş olursun."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "EGR iptal edilirse motorda ne olur?",
+        "a": "sicaklik",
+        "options": [
+          {
+            "verdict": "sicaklik",
+            "label": "Yanma sıcaklığı tasarlanandan yükseğe çıkar ve motorun kendi parçalarını yorar",
+            "explain": "'Motoru korumak için' yapılan işlem motoru daha hızlı yorar."
+          },
+          {
+            "verdict": "hicbir",
+            "label": "Hiçbir şey olmaz",
+            "explain": "Yanma sıcaklığının yükselmesi ölçülebilir bir sonuçtur."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Yalnız yakıt tüketimi değişir",
+            "explain": "Tüketim de değişebilir ama asıl sonuç sıcaklıktır."
+          },
+          {
+            "verdict": "guc",
+            "label": "Yalnız güç artar",
+            "explain": "Bir miktar artabilir; bedeli motorun ömrüdür."
+          }
+        ]
+      },
+      {
+        "q": "'Sen yapmazsan başkası yapar' cümlesine doğru karşılık nedir?",
+        "a": "sinir-durur",
+        "options": [
+          {
+            "verdict": "sinir-durur",
+            "label": "Doğru olabilir ama sınır ısrarla kalkmaz; sorumluluk işi yapanda kalır",
+            "explain": "Israrla kalkan şey zaten sınır değildir. Sınır korunurken müşteriye çözüm de gösterilir."
+          },
+          {
+            "verdict": "yapalim",
+            "label": "O zaman biz yapalım",
+            "explain": "Başkasının yapması bir işi doğru yapmaz."
+          },
+          {
+            "verdict": "kimse",
+            "label": "Kimse yapmaz demek",
+            "explain": "Gerçeği inkâr etmek güveni bitirir."
+          },
+          {
+            "verdict": "adres",
+            "label": "Yapan bir yer önermek",
+            "explain": "Sınırı korumuş sayılmazsın."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Bu derste hiçbir sayısal değer kullanılmadı ve kullanılmayacak: konu ölçüm değil, karar. Emisyon mevzuatının ayrıntısı, ceza tutarları ve muayene ölçütleri bilinçle VERİLMEDİ; bunlar ülkeye ve yıla göre değişir ve güncel mevzuattan okunur.",
+    "kapsam": "Ders bir işlemi değil bir duruşu öğretiyor. Emisyon donanımının iptali ve buna eşlik eden yazılım müdahalesi uygulamanın kapsamı dışındadır; öğretilen şey sınırın nerede olduğu ve nasıl korunacağıdır.",
+    "reviewedByMechanic": false
+  }
+}

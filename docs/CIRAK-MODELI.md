@@ -279,11 +279,15 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    - **Aşama 7 (Emme ve turbo) tamam**: `motor.emme-yalanci-hava`,
      `motor.gaz-kelebegi`, `motor.turbo`, `motor.vnt-basinc`,
      `motor.gdi-supap-kurumu`
+   - **Aşama 8 (Egzoz ve emisyon) tamam**: `motor.egzoz-kacagi`,
+     `motor.katalizor-tikanmasi`, `motor.egr`, `motor.dpf` ve alanın
+     sınır dersi `motor.emisyon-sinir`
    Her ders yazıldıktan sonra `web/scripts/ders-oyna.mjs` ile tarayıcıda
    baştan sona oynanıyor. Soğutma dersleri için sahneye beş yeni parça
    üretildi (su pompası, kasnak, alt hortum, fan, fan müşürü) ve radyatör
    nihayet `part.radyator` olarak eşlendi — ayrıntı `docs/3B-VARLIKLAR.md`.
-   Sıradaki blok: aşama 8 (Egzoz ve emisyon)
+   `MOTOR-MUFREDAT.md` §9'daki ana blok (aşama 5-8) böylece kapandı.
+   Sıradaki: aşama 3-4'ün eksikleri, sonra 9-15
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

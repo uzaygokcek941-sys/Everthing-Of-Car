@@ -1,0 +1,353 @@
+{
+  "id": "motor.egr",
+  "area": "motor-mekanik",
+  "stage": 8,
+  "title": "EGR: Sıkışma, Kurum ve Belirtileri",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 26,
+  "job": {
+    "vehicle": "Binek, sıra 4 turbo dizel, 176.000 km",
+    "complaint": "Rölanti düzensiz, ışıkta arada stop ediyor. Kalkışta siyah duman var.",
+    "history": "Şehir içi kısa mesafe kullanılıyor. Hata kodu okunmuş, 'EGR' denmiş.",
+    "ustaNotu": "Kod EGR diyor olabilir ama EGR açık mı sıkışmış kapalı mı sıkışmış, ikisi zıt belirti verir. Hangisi olduğunu söyle."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.gaz-kelebegi",
+    "motor.emme-yalanci-hava"
+  ],
+  "learningGoals": [
+    "EGR'nin ne için var olduğunu ve neyi geri verdiğini bilmek",
+    "Açık ve kapalı sıkışmanın zıt belirtilerini ayırmak",
+    "Hedef ile geri bildirim arasındaki farkı okuyup mekanizmanın gerçekte nerede durduğunu görmek"
+  ],
+  "safety": [
+    {
+      "rule": "EGR bölgesi soğumadan sökülmez",
+      "why": "EGR egzoz tarafına bağlıdır ve gövdesi motorun en sıcak bölgelerinden birindedir; motor durduktan sonra da uzun süre öyle kalır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Kurum tozu solunmaz, gözlük ve maske takılır",
+      "why": "EGR ve emme yolundan çıkan kuru kurum çok ince taneli ve is kaynaklıdır; solunması akciğere gider, göze kaçması tahriş eder.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı (canlı veri)",
+      "required": true
+    },
+    {
+      "id": "tool.lokma-10",
+      "label": "10 mm lokma",
+      "required": true
+    },
+    {
+      "id": "tool.temizleyici",
+      "label": "Kurum temizleyici ve fırça",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kılavuzdan sistemi öğreniyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-valfi",
+        "question": "EGR ne yapar ve niçin vardır?",
+        "options": [
+          {
+            "label": "Yanmış gazın bir kısmını emmeye geri verir; böylece yanma sıcaklığı düşer ve azot oksit oluşumu azalır",
+            "verdict": "nox-dusurur",
+            "correct": true,
+            "explain": "Azot oksit yüksek yanma sıcaklığında oluşur. Yanmış gaz oksijen taşımaz, dolayısıyla emmeye karıştığında yanmaya katılmaz — yalnız ortamda durur ve ısıyı emer. Sıcaklık düşünce azot oksit de düşer. Yani EGR bir performans parçası değil, bir emisyon parçasıdır ve motorun gücünü bir miktar azaltması tasarımın kabul ettiği bedeldir. Bunu bilmek önemli, çünkü 'iptal edersek daha iyi çeker' cümlesi teknik olarak kısmen doğrudur ve tam da bu yüzden sınır konuşulmadan geçilemez."
+          },
+          {
+            "label": "Egzoz gazını temizler",
+            "verdict": "temizler",
+            "explain": "Temizleme işi katalizör ve DPF'nindir; EGR gazı temizlemez, geri döndürür."
+          },
+          {
+            "label": "Motoru soğutur",
+            "verdict": "sogutur",
+            "explain": "Yanma sıcaklığını düşürür ama motorun soğutma sistemi ayrıdır; EGR bir soğutma parçası değildir."
+          },
+          {
+            "label": "Gücü artırır",
+            "verdict": "guc",
+            "explain": "Tersine, bir miktar azaltır; varlık sebebi emisyondur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Geri verilen gazda oksijen var mı?"
+    },
+    {
+      "id": 2,
+      "instruction": "Kod EGR diyor. Ama hangi yönde sıkıştığını bilmiyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-valfi",
+        "question": "Açık ve kapalı sıkışma hangi belirtileri verir?",
+        "options": [
+          {
+            "label": "Açık kalırsa rölanti düzensizleşir ve stop eder; kapalı kalırsa azot oksit ve kurum artar, güç normale yakın kalır",
+            "verdict": "zit-belirti",
+            "correct": true,
+            "explain": "Açık sıkışmış bir EGR rölantide sürekli yanmış gaz gönderir; rölantide toplam hava zaten azdır ve karışım bozulur, motor titrer ve stop eder. Kapalı sıkışmış bir EGR ise rölantide hiç belirti vermez — araç iyi çalışır, hatta biraz daha iyi çeker; sorun yalnız emisyonda ve uzun vadede kurumdadır. Bu araçtaki şikâyet rölanti düzensizliği ve stop; yani belirti açık sıkışmayı gösteriyor. Kod tek başına yönü söylemez, belirti söyler."
+          },
+          {
+            "label": "İkisi de aynı belirtiyi verir",
+            "verdict": "ayni",
+            "explain": "Zıt belirtiler verirler ve onarım kararını da bu ayrım belirler."
+          },
+          {
+            "label": "Açık kalırsa güç artar",
+            "verdict": "acik-guc",
+            "explain": "Açık kalan EGR rölantide ve düşük yükte motoru boğar; güç artmaz."
+          },
+          {
+            "label": "Kapalı kalırsa motor stop eder",
+            "verdict": "kapali-stop",
+            "explain": "Tersi: kapalı EGR rölantide belirti vermez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Canlı veriye baktın: beyin valfin %20 açık olmasını istiyor, konum geri bildirimi %62 gösteriyor. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.egr-valfi",
+        "unit": "%",
+        "acceptRange": [
+          41,
+          43
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Geri bildirimden hedefi çıkar.",
+      "teachingNote": "Hedef ile geri bildirim arasındaki fark, mekanizmanın istenen yerde durmadığını söyler ve farkın YÖNÜ hangi yönde sıkıştığını verir: geri bildirim hedeften büyükse valf olması gerekenden açıktır. Bu iki sayı olmadan 'EGR arızalı' cümlesi bir tahmindir; iki sayıyla birlikte bir teşhistir. Buradaki %20 ve %62 senaryo okumalarıdır; kabul edilebilir sapma araca özgüdür."
+    },
+    {
+      "id": 4,
+      "instruction": "Valfi sökeceksin. Gövde cıvatalarını sök.",
+      "interaction": {
+        "type": "unscrew",
+        "target": "part.egr-valfi",
+        "count": 3,
+        "turns": 4,
+        "tool": "tool.lokma-10"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Soketi önce ayır. Cıvatalar ısı çevrimi görmüş olabilir; zorlanırsa pas sökücü ve bekleme.",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Bu cıvatalar 10 mm ve ısıyla yorulmuştur; yakın ölçüde bir lokma başını ilk hamlede yuvarlar. Yuvarlanmış bir EGR cıvatası, egzoz tarafında ekstraktör işine döner.",
+        "agirlik": "pahali"
+      },
+      "teachingNote": "Sökülen valfin ve borusunun içindeki kurum miktarı, kullanım biçimini ve blow-by durumunu ele verir. Kalın, yağlı bir tabaka karter havalandırmasının da yük attığını gösterir."
+    },
+    {
+      "id": 5,
+      "instruction": "Valfin oturma yüzeyinde kalın kurum var; mekanizma elle zor hareket ediyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-borusu",
+        "question": "Kurumun bu kadar birikmesinin sebebi ne?",
+        "options": [
+          {
+            "label": "Kısa mesafe kullanım: egzoz sıcaklığı yükselmez, kurum yanmaz ve mekanizmada birikir",
+            "verdict": "kisa-mesafe",
+            "correct": true,
+            "explain": "Kurum sıcaklıkla yanar. Motorun ve egzoz yolunun tam sıcaklığa ulaşamadığı kısa yolculuklarda kurum birikmeye devam eder ve hareketli mekanizmaları — EGR'yi, VNT kanatlarını, DPF'yi — yavaş yavaş kilitler. Bu, arızanın teknik sebebi kadar kullanım sebebidir ve müşteriye söylenmesi gerekir: temizlenen valf aynı kullanımda yeniden kilitlenir. Usta yalnız parçayı değil, arızanın koşulunu da teslim eder."
+          },
+          {
+            "label": "Yakıt kalitesi düşüktür",
+            "verdict": "yakit",
+            "explain": "Etkisi olabilir ama kullanım profili çok daha belirleyicidir."
+          },
+          {
+            "label": "EGR zaten böyle çalışır, birikme normaldir",
+            "verdict": "normal",
+            "explain": "Bir miktar birikme beklenir; mekanizmayı kilitleyecek kadarı normal değildir."
+          },
+          {
+            "label": "Hava filtresi tıkalıdır",
+            "verdict": "filtre",
+            "explain": "Filtre tıkanması zengin karışım yapabilir ama buradaki tabaka egzoz kurumudur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Karar verilecek: temizlik mi, değişim mi?",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-valfi",
+        "question": "Karar neye göre verilir?",
+        "options": [
+          {
+            "label": "Mekanizma ve oturma yüzeyi sağlamsa temizlik, yüzey aşınmış ya da elektrik tarafı arızalıysa değişim; kılavuz ne diyorsa o da hesaba katılır",
+            "verdict": "olcuye-gore",
+            "correct": true,
+            "explain": "Temizlik ucuzdur ve kurumla sıkışmış sağlam bir valfi gerçekten kurtarır. Ama oturma yüzeyi kurum altında aşınmışsa valf temizlendikten sonra da tam kapanmaz ve aynı belirti sürer; elektrik tarafı (motor, konum sensörü) arızalıysa temizlik hiçbir şey değiştirmez. Bazı üreticiler valfin sökülüp temizlenmesini de tarif etmez ve komple değişim ister; kılavuz bu yüzden okunur. Karar bir alışkanlık değil, bir muayene sonucudur."
+          },
+          {
+            "label": "Her zaman temizlik yeterlidir",
+            "verdict": "hep-temizlik",
+            "explain": "Aşınmış yüzey ya da arızalı elektrik tarafında temizlik işe yaramaz."
+          },
+          {
+            "label": "Her zaman değiştirilir",
+            "verdict": "hep-degisim",
+            "explain": "Kurumla sıkışmış sağlam bir valfte temizlik gerçek ve çok daha ucuz bir seçenektir."
+          },
+          {
+            "label": "Müşterinin bütçesine göre",
+            "verdict": "butce",
+            "explain": "Bütçe seçimi etkiler ama kararı muayene kurar ve seçenekler müşteriye gerekçesiyle sunulur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Valf temizlendi ve takıldı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egr-valfi",
+        "question": "Teslimden önce ne yapılır?",
+        "options": [
+          {
+            "label": "Varsa öğrenme/başlangıç konumu yaptırılır, kod silinir ve canlı veride hedef ile geri bildirimin örtüştüğü görülür",
+            "verdict": "ogrenme-ve-veri",
+            "correct": true,
+            "explain": "Teşhis hangi sayıyla yapıldıysa doğrulama da o sayıyla yapılır: hedef %20 istendiğinde geri bildirim de ona yakın okunmalıdır. Birçok sistemde valfin sökülüp takılmasından sonra başlangıç konumunun öğretilmesi gerekir; atlanırsa beyin yanlış referansla çalışır. Kod silmek bunların sonuncusudur, ilki değil."
+          },
+          {
+            "label": "Rölanti düzeldiyse iş bitmiştir",
+            "verdict": "rolanti",
+            "explain": "Rölanti düzelmiş görünebilir ama geri bildirim hâlâ sapıyorsa arıza kısa sürede geri gelir."
+          },
+          {
+            "label": "Kod silinip teslim edilir",
+            "verdict": "kod",
+            "explain": "Silinen kod, koşul sürüyorsa geri gelir."
+          },
+          {
+            "label": "Müşteri birkaç gün denesin",
+            "verdict": "musteri",
+            "explain": "Doğrulamayı müşteriye devretmektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'EGR'yi iptal ettirsem olmaz mı? Herkes yaptırıyor.'",
+    "options": [
+      {
+        "label": "Yapmıyoruz ve sebebini söyleyeyim: EGR yanma sıcaklığını düşürmek için var, iptal edilince sıcaklık yükselir ve motorun kendi parçaları bundan zarar görür; ayrıca araç emisyon muayenesinden geçemez. Sizin valfiniz bozuk değildi, kurumla sıkışmıştı — temizledik ve çalışıyor. Asıl mesele kullanım: kısa mesafede kurum yanmıyor, arada uzun yol yapmak bunu geciktirir",
+        "verdict": "sinir-ve-kullanim",
+        "correct": true,
+        "explain": "Sınır gerekçeleriyle söyleniyor ve hemen ardından çözümün ne olduğu geliyor: parça bozuk değildi, temizlendi. Üçüncü cümle en değerlisi — müşteriye arızanın tekrarını geciktirecek bir şey öğretiyor. 'Herkes yaptırıyor' cümlesine 'biz yapmıyoruz, çünkü' diye cevap vermek, mesleğin sınırını da anlatıyor."
+      },
+      {
+        "label": "İptal edilebilir ama sonra sorun çıkarsa bizden bilmeyin",
+        "verdict": "sorumsuz",
+        "explain": "Sorumluluk işi yapanda kalır; bu bir sınırdır ve müşteriye devredilemez."
+      },
+      {
+        "label": "Yasak",
+        "verdict": "tek-kelime",
+        "explain": "Doğru ama eksik: müşteri neden yasak olduğunu ve elindeki çözümün ne olduğunu bilmeli."
+      },
+      {
+        "label": "İptal edilirse motor daha iyi çeker, ama biz yapmayız",
+        "verdict": "celiskili",
+        "explain": "Yarım doğruyu söyleyip sınırı koymak, müşteriyi başka kapıya yollamaktır. Zararı anlatmadan avantajı söylemek yanıltıcıdır."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Açık sıkışmış bir EGR hangi belirtiyi verir?",
+        "a": "rolanti-bozuk",
+        "options": [
+          {
+            "verdict": "rolanti-bozuk",
+            "label": "Rölanti düzensizleşir ve motor stop edebilir",
+            "explain": "Rölantide toplam hava azdır; sürekli gelen yanmış gaz karışımı bozar."
+          },
+          {
+            "verdict": "guc-artar",
+            "label": "Güç artar",
+            "explain": "Açık kalan EGR düşük yükte motoru boğar."
+          },
+          {
+            "verdict": "belirtisiz",
+            "label": "Belirti vermez",
+            "explain": "Belirti vermeyen, KAPALI sıkışmadır."
+          },
+          {
+            "verdict": "isinma",
+            "label": "Motor ısınır",
+            "explain": "Soğutma sistemiyle doğrudan ilgisi yoktur."
+          }
+        ]
+      },
+      {
+        "q": "Hedef %20 iken konum geri bildirimi %62 okunuyorsa ne anlaşılır?",
+        "a": "acik-sikismis",
+        "options": [
+          {
+            "verdict": "acik-sikismis",
+            "label": "Valf olması gerekenden açıktır; farkın yönü sıkışmanın yönünü verir",
+            "explain": "İki sayı olmadan 'EGR arızalı' bir tahmindir; iki sayıyla teşhistir."
+          },
+          {
+            "verdict": "kapali-sikismis",
+            "label": "Valf kapalı sıkışmıştır",
+            "explain": "Kapalı sıkışmada geri bildirim hedefin altında kalırdı."
+          },
+          {
+            "verdict": "sensor",
+            "label": "Yalnız sensör arızalıdır",
+            "explain": "Mümkündür ve elenir, ama mekanizmanın elle kontrolü bunu ayırır."
+          },
+          {
+            "verdict": "normal",
+            "label": "Normaldir",
+            "explain": "Bu büyüklükte bir sapma normal değildir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki %20 ve %62 senaryo okumalarıdır; istenen üreticinin kabul sapması değil, iki okuma arasındaki farktır. Kabul edilebilir konum sapması, EGR cıvatası torku, öğrenme usulü ve temizlik periyodu bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Emisyon donanımının iptali kapsam dışıdır ve ayrı bir derste sınır olarak işlenir. Bazı üreticiler valfin sökülüp temizlenmesini tarif etmez; karar kılavuzla birlikte verilir.",
+    "reviewedByMechanic": false
+  }
+}
