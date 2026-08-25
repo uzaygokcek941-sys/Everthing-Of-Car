@@ -1,0 +1,353 @@
+{
+  "id": "motor.gaz-kelebegi",
+  "area": "motor-mekanik",
+  "stage": 7,
+  "title": "Gaz Kelebeği, Kurum ve Öğrenme",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 24,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 132.000 km",
+    "complaint": "Rölanti düşük, ışıkta arada stop ediyor. Kalkışta bir boşluk var.",
+    "history": "İki hafta önce kelebek temizlenmiş, düzelmemiş; hatta biraz kötüleşmiş.",
+    "ustaNotu": "Temizlik yapılmış ama iş bitmemiş. Temizlikten sonra yapılması gereken bir şey daha var."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.karter-havalandirma",
+    "motor.hava-filtresi"
+  ],
+  "learningGoals": [
+    "Kelebek gövdesindeki kurumun nereden geldiğini ve sebebini bulmak",
+    "Temizliğin ardından öğrenme/adaptasyon adımının neden zorunlu olduğunu görmek",
+    "Temizlikten sonra düzelmeyen bir şikâyette sebebi yukarı doğru aramak"
+  ],
+  "safety": [
+    {
+      "rule": "Akü eksi kutbu sökülmeden elektronik kelebek gövdesine dokunulmaz",
+      "why": "Elektronik kelebeğin motoru kontak kapalıyken de konum alabilir. Gövdenin içindeyken kapanan bir kelebek parmağı sıkıştırır ve mekanizmayı bozar.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Temizleyici sprey göze ve cilde temas ettirilmez",
+      "why": "Karbon temizleyiciler çözücüdür; göze sıçraması kalıcı hasar bırakabilir, cildi yağsız bırakıp tahriş eder. Gözlük ve eldiven takılır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.lokma-8",
+      "label": "8 mm lokma",
+      "required": true
+    },
+    {
+      "id": "tool.temizleyici",
+      "label": "Kelebek gövdesi temizleyicisi ve bez",
+      "required": true
+    },
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı (öğrenme için)",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kelebek gövdesini açtın: kenarlarda ve kelebek plakasının çevresinde siyah, yağlı bir tabaka var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gaz-kelebegi",
+        "question": "Bu kurum nereden geliyor?",
+        "options": [
+          {
+            "label": "Karter havalandırmasından gelen yağ buharı ve varsa EGR'den gelen kurum, emme yolunda birleşip kelebeğe yapışır",
+            "verdict": "karter-ve-egr",
+            "correct": true,
+            "explain": "Kelebek gövdesi kendi kendine kirlenmez; ona gelen iki akış vardır. Karter havalandırması yağ buharını emmeye gönderir, EGR ise yanmış gazı. İkisi emme yolunda buluşup soğuk yüzeye yapışır ve zamanla kelebeğin çevresindeki hava aralığını daraltır. Bu yüzden kirlenme hızı bir bilgidir: iki haftada geri gelen kurum, karter havalandırmasında ya da blow-by'da bir sorun olduğunu söyler. Temizlik belirtiyi alır, sebebi almaz."
+          },
+          {
+            "label": "Hava filtresi geçirdiği için",
+            "verdict": "filtre",
+            "explain": "Filtreden geçen toz kurum yapmaz; kurum yağ ve yanma artığıdır."
+          },
+          {
+            "label": "Yakıttan geliyor",
+            "verdict": "yakit",
+            "explain": "Portlu enjeksiyonda yakıt kelebeğin arkasına püskürtülür ve genellikle yüzeyi yıkar; kurumun kaynağı yakıt değildir."
+          },
+          {
+            "label": "Normaldir, her motorda olur",
+            "verdict": "normal",
+            "explain": "Bir miktar birikme olur ama iki haftada geri gelen tabaka normal değildir ve sebebi aranır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Emme yoluna dışarıdan başka ne bağlanıyor?"
+    },
+    {
+      "id": 2,
+      "instruction": "Temizleyeceksin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gaz-kelebegi",
+        "question": "Nasıl temizlenir?",
+        "options": [
+          {
+            "label": "Uygun temizleyici ve yumuşak bezle, kelebek plakası zorlanmadan; gövdenin iç kaplaması ve konum sensörü korunur",
+            "verdict": "kaplamayi-koru",
+            "correct": true,
+            "explain": "Kelebek gövdesinin içinde çoğu zaman ince bir kaplama vardır ve rölanti havası o yüzeyin geometrisine göre hesaplanır. Sert fırça ya da agresif çözücü bu kaplamayı alır; gövde 'temiz' görünür ama hava aralığı değişmiştir. Aynı şekilde elektronik kelebeğin plakasını elle zorlayarak açmak dişli takımına ve konum sensörüne zarar verir. Bu araçtaki 'temizlikten sonra kötüleşti' şikâyeti tam olarak buradan gelir."
+          },
+          {
+            "label": "Sert fırça ve bol çözücüyle, iyice kazınarak",
+            "verdict": "kazi",
+            "explain": "Kaplamayı alır ve hava aralığını değiştirir; temizlik arızaya dönüşür."
+          },
+          {
+            "label": "Sökmeden, spreyi emme yoluna sıkarak",
+            "verdict": "sokmeden",
+            "explain": "Gövdenin arkasına ve kelebeğin çevresine ulaşmaz; ayrıca çözücü aşağı inip katalizöre gider."
+          },
+          {
+            "label": "Basınçlı hava ile üflenerek",
+            "verdict": "basincli-hava",
+            "explain": "Yağlı kurumu üflemek dağıtır, almaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Gövdeyi sökeceksin. Bağlantı cıvatalarını sök.",
+      "interaction": {
+        "type": "unscrew",
+        "target": "part.gaz-kelebegi",
+        "count": 4,
+        "turns": 4,
+        "tool": "tool.lokma-8"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Soketi önce ayır. Cıvataları kademeli gevşet; gövde alüminyumdur ve conta yüzeyi hassastır.",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Bu cıvatalar küçük ve düşük torkludur; yakın ölçüde bir lokma başını hemen yuvarlar. Alüminyum gövdeye gömülü yuvarlanmış bir cıvata, gövdenin komple değişmesi demektir.",
+        "agirlik": "pahali"
+      },
+      "teachingNote": "Sökülen gövdenin arkasına da bakılır: oradaki yağ birikintisinin miktarı, karter havalandırmasının ne kadar yük attığını gösterir."
+    },
+    {
+      "id": 4,
+      "instruction": "Temizlik bitti, gövde takıldı. Rölanti devrini önce ve sonra ölçtün: temizlik öncesi 1150 d/d, sonrası 780 d/d. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.gaz-kelebegi",
+        "unit": "d/d",
+        "acceptRange": [
+          360,
+          380
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Önceki devirden sonrakini çıkar.",
+      "teachingNote": "Rölanti devrinin temizlikten sonra DÜŞMESİ beklenen bir şeydir ve tek başına iyi haber değildir: beyin, kirli gövdenin daraltmış olduğu aralığa göre bir öğrenme yapmıştı ve o öğrenme artık geçersizdir. Düzeltilmezse motor düşük rölantide kalır ve stop eder. Buradaki 1150 ve 780 d/d senaryo okumalarıdır; hedef rölanti devri araca özgüdür."
+    },
+    {
+      "id": 5,
+      "instruction": "Rölanti düşük kaldı ve motor arada stop ediyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gaz-kelebegi",
+        "question": "Ne yapılır?",
+        "options": [
+          {
+            "label": "Kelebek öğrenmesi (adaptasyon) üreticinin tarif ettiği usulle sıfırlanır ve yeniden yaptırılır",
+            "verdict": "ogrenme",
+            "correct": true,
+            "explain": "Beyin, kelebeğin kapalı konumunu ve rölanti için gereken açıklığı zaman içinde öğrenir. Gövde temizlenince aynı açıklık artık daha fazla hava geçiriyordur; eski öğrenme yanlış hâle gelir ve beyin bunu kendiliğinden düzeltmek için uzun zaman ister — bu araçta iki hafta yetmemiş. Doğrusu, öğrenmeyi sıfırlayıp üreticinin usulüyle (kontak sırası, bekleme, ısınma) yeniden yaptırmaktır. Bu adım atlanınca temizlik şikâyeti çözmek yerine büyütür."
+          },
+          {
+            "label": "Rölanti ayar vidasından devir yükseltilir",
+            "verdict": "ayar-vidasi",
+            "explain": "Elektronik kelebekte böyle bir ayar vidası yoktur; varsa da mekanik durdurma vidasıdır ve oynatılmaz."
+          },
+          {
+            "label": "Gövde tekrar sökülüp biraz kurum bırakılır",
+            "verdict": "kurum-birak",
+            "explain": "Arızayı geri koymaktır."
+          },
+          {
+            "label": "Beyin kendiliğinden öğrenir, beklenir",
+            "verdict": "kendiliginden",
+            "explain": "Bir kısmını öğrenir ama araç bu sürede stop ederek gider; üstelik bu araçta iki hafta beklenmiş ve düzelmemiş."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Öğrenme yapıldı, rölanti oturdu. Ama sen bir adım daha atacaksın.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Kurumun geri gelmemesi için ne kontrol edilir?",
+        "options": [
+          {
+            "label": "Karter havalandırması ve varsa EGR: kuruma kaynağı olan iki akış sınanır",
+            "verdict": "kaynagi-kontrol",
+            "correct": true,
+            "explain": "Temizlik bir bakım işidir; iki haftada geri gelen kurum ise bir arıza belirtisidir. Karter havalandırması tıkalıysa ya da blow-by fazlaysa emme yoluna giden yağ buharı artar ve kelebek hızla yeniden kirlenir. EGR sıkışmış hâlde açık kalıyorsa aynı sonucu kurum tarafından üretir. Bunlara bakmadan yapılan temizlik, müşteriyi altı ay sonra aynı kapıya getirir — ve o zaman iş 'yaptığınız temizlik tutmadı' diye anılır."
+          },
+          {
+            "label": "Hiçbir şey; kurum zamanla yine gelir, normaldir",
+            "verdict": "normal",
+            "explain": "Bir miktar gelir ama hızı bilgi taşır. İki hafta normal değildir."
+          },
+          {
+            "label": "Yakıt katkısı önerilir",
+            "verdict": "katki",
+            "explain": "Katkı emme supabının arkasındaki ya da kelebekteki yağ kaynaklı kuruma etki etmez."
+          },
+          {
+            "label": "Daha sık temizlik önerilir",
+            "verdict": "sik-temizlik",
+            "explain": "Sebebi bırakıp belirtiyi takvime bağlamaktır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Karter havalandırmasında kısıtlama bulundu ve giderildi.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gaz-kelebegi",
+        "question": "İş emrine ne yazılır?",
+        "options": [
+          {
+            "label": "Gövdenin temizlendiği, öğrenmenin yaptırıldığı ve kurumun kaynağı olarak karter havalandırmasının bulunup giderildiği",
+            "verdict": "uc-satir",
+            "correct": true,
+            "explain": "Üç satır, üç ayrı iş: belirti (kurum), atlanan adım (öğrenme) ve sebep (havalandırma). Bir sonraki gelişte kelebek yine kirliyse bu kayıt yeni bir soru sordurur — çünkü havalandırmanın elendiği yazılıdır. Kayıt yalnız yapılanı değil, elenenleri de taşır."
+          },
+          {
+            "label": "Yalnız 'kelebek temizlendi'",
+            "verdict": "yalniz-temizlik",
+            "explain": "Bu araç zaten bir kez öyle teslim edilmiş ve geri gelmiş."
+          },
+          {
+            "label": "Yalnız değişen parça listesi",
+            "verdict": "parca-listesi",
+            "explain": "Bu işte değişen parça neredeyse yok; değer yapılan işlemde ve bulunan sebepte."
+          },
+          {
+            "label": "Bir şey yazmaya gerek yok",
+            "verdict": "gerekmez",
+            "explain": "Yazılmayan iş yapılmamış sayılır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'İki hafta önce de temizlemişlerdi, ne değişti?'",
+    "options": [
+      {
+        "label": "Temizlik doğruydu ama iki adım eksikti: temizlikten sonra kelebeğin öğrenmesi sıfırlanıp yeniden yaptırılmalıydı — yapılmadığı için rölanti düşük kalmış ve stop etmiş. Bir de kurumun kaynağını aradık: karter havalandırması kısıtlıydı, onu da giderdik, yoksa kurum kısa sürede geri gelirdi",
+        "verdict": "iki-eksik-adim",
+        "correct": true,
+        "explain": "Cevap geçen seferki işi tümden reddetmiyor — temizliğin doğru olduğunu söylüyor, eksiğini gösteriyor. İki eksik adımın ikisi de somut ve sonucu anlatılabilir: biri bugünkü şikâyeti açıklıyor, diğeri gelecekteki tekrarı önlüyor."
+      },
+      {
+        "label": "Onlar iyi temizleyememiş",
+        "verdict": "kotu-temizlik",
+        "explain": "Muhtemelen doğru değil ve meslektaşı suçlamak müşteriye bilgi vermez."
+      },
+      {
+        "label": "Bu sefer daha iyi temizleyici kullandık",
+        "verdict": "daha-iyi-urun",
+        "explain": "Farkı ürün yaratmadı; öğrenme adımı ve kaynağın bulunması yarattı."
+      },
+      {
+        "label": "Kelebek gövdesi ömrünü doldurmuş, değişmeli",
+        "verdict": "degissin",
+        "explain": "Gövde çalışıyor; ölçüm ve öğrenme sonrası rölanti oturdu. Gereksiz masraf önerisidir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Kelebek gövdesi temizlendikten sonra neden öğrenme yaptırılır?",
+        "a": "eski-ogrenme",
+        "options": [
+          {
+            "verdict": "eski-ogrenme",
+            "label": "Beynin kirli gövdeye göre yaptığı öğrenme artık yanlıştır; aynı açıklık daha fazla hava geçirir",
+            "explain": "Düzeltilmezse rölanti düşük kalır ve motor stop eder."
+          },
+          {
+            "verdict": "kod",
+            "label": "Hata kodlarını silmek için",
+            "explain": "Kod silmek ayrı bir işlemdir; öğrenme kelebeğin konum referansıdır."
+          },
+          {
+            "verdict": "gerekmez",
+            "label": "Gerekmez, beyin kendiliğinden öğrenir",
+            "explain": "Bir kısmını öğrenir ama araç bu sürede stop ederek gider."
+          },
+          {
+            "verdict": "garanti",
+            "label": "Üretici garantisi için",
+            "explain": "Gerekçe teknik: hava aralığı değişmiştir."
+          }
+        ]
+      },
+      {
+        "q": "Kelebekteki kurum iki haftada geri geliyorsa bu ne demektir?",
+        "a": "kaynak-var",
+        "options": [
+          {
+            "verdict": "kaynak-var",
+            "label": "Emme yoluna yağ buharı ya da kurum gönderen bir sorun vardır: karter havalandırması veya EGR",
+            "explain": "Temizlik belirtiyi alır; hız bilgisi sebebi işaret eder."
+          },
+          {
+            "verdict": "normal",
+            "label": "Normaldir",
+            "explain": "Bir miktar birikme normaldir, iki hafta değildir."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Yakıt kalitesi düşüktür",
+            "explain": "Kelebekteki kurum yağ ve yanma artığı kaynaklıdır."
+          },
+          {
+            "verdict": "filtre",
+            "label": "Hava filtresi kalitesizdir",
+            "explain": "Filtreden geçen toz bu tür yağlı tabaka yapmaz."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 4'teki 1150 ve 780 d/d senaryo okumalarıdır; istenen üreticinin hedef devri değil, iki okuma arasındaki farktır. Hedef rölanti devri, kelebek açıklık yüzdesi, cıvata sıkma torku ve öğrenme usulü bilinçle VERİLMEDİ; hepsi araca özgüdür ve kılavuzdan okunur.",
+    "kapsam": "Öğrenme işlemi teşhis cihazı üzerinden yapılır; uygulama adımın gerekçesini ve sırasını öğretir, cihazın menüsünü öğretmez.",
+    "reviewedByMechanic": false
+  }
+}

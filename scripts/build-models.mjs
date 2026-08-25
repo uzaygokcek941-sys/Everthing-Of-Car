@@ -166,6 +166,21 @@ const MODELLER = {
     ["hava_filtre_kutusu", box(0.26, 0.16, 0.24), [0.34, 1.02, 0.06], "hava"],
     ["hava_filtresi", box(0.22, 0.040, 0.20), [0.34, 1.02, 0.06], "plastik"],
 
+    // Emme yolu: filtre → debimetre → boru → gaz kelebeği → manifold.
+    // Sıra önemli, çünkü yalancı hava kelebeğin HANGİ tarafından girdiğine
+    // göre başka şey anlatır: öncesi ölçülmemiş hava, sonrası ölçülmüş.
+    ["debimetre", box(0.070, 0.050, 0.070), [0.34, 0.935, 0.06], "kapak"],
+    ["emme_borusu", cyl(0.035, 0.30, 12), [0.20, 0.900, 0.06], "hortum", EKSEN_X],
+    ["gaz_kelebegi", cyl(0.045, 0.060, 16), [0.05, 0.870, 0.20], "celik", EKSEN_Z],
+
+    // Aşırı doldurma. Türbin egzoz tarafında, kompresör emme tarafında;
+    // ikisi aynı şaftta. VNT kumandası gövdenin üstünde.
+    ["turbo_turbin", cyl(0.070, 0.090, 20), [0.24, 0.60, -0.28], "dokum", EKSEN_X],
+    ["turbo_kompresor", cyl(0.060, 0.080, 20), [0.36, 0.60, -0.28], "celik", EKSEN_X],
+    ["vnt_aktuator", cyl(0.030, 0.075, 12), [0.30, 0.70, -0.28], "kapak", EKSEN_X],
+    ["intercooler", box(0.56, 0.16, 0.05), [0, 0.20, 0.60], "hava"],
+    ["intercooler_borusu", cyl(0.030, 0.40, 12), [0.34, 0.40, 0.36], "hortum", EKSEN_Z],
+
     ["kaput", box(1.20, 0.04, 1.00), [0, 1.20, 0.20], "govde"],
   ],
 

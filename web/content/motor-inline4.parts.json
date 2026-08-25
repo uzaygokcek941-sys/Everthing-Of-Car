@@ -52,7 +52,15 @@
     "part.su-pompasi": "su_pompasi",
     "part.alt-hortum": "alt_hortum",
     "part.fan": "fan",
-    "part.fan-musuru": "fan_musuru"
+    "part.fan-musuru": "fan_musuru",
+    "part.debimetre": "debimetre",
+    "part.emme-borusu": "emme_borusu",
+    "part.gaz-kelebegi": "gaz_kelebegi",
+    "part.turbo": "turbo_turbin",
+    "part.turbo-kompresor": "turbo_kompresor",
+    "part.vnt-aktuator": "vnt_aktuator",
+    "part.intercooler": "intercooler",
+    "part.intercooler-borusu": "intercooler_borusu"
   },
   "_notes": {
     "file": "GLB public/ altındadır, buraya /models/... olarak yazılır. Boşsa uygulama yer tutucu motoru gösterir.",

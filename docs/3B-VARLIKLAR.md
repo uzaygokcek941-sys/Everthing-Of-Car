@@ -49,7 +49,7 @@ yalan söylerdi.
   adı çıkmaz, yani bu proje için ölü uç. Lisans sorunu değil, yapı sorunu.
 - Lisansı varlık başına doğrulanmamış hiçbir dosya `vendor/` altına girmez.
 
-## 4. Soğutma sistemi parçaları (2026-08, aşama 6)
+## 4. Sahneye eklenen parçalar (2026-08, aşama 6 ve 7)
 
 Soğutma dersleri için gereken beş parça **indirilmedi, üretildi**: su pompası,
 pompa kasnağı, alt hortum, fan ve fan müşürü — `scripts/build-models.mjs`
@@ -60,6 +60,12 @@ Gerekçe: beşi de ders hedefi. İndirilen bir radyatör modelinde mesh adı
 `Cube.003` olurdu ve `part.fan-musuru` gibi küçük bir parçayı ayrı mesh olarak
 bulmak mümkün olmazdı. Şematik ama adı doğru bir geometri, gerçekçi ama
 adsız bir geometriden bu uygulama için daha değerlidir.
+
+**Aşama 7 (emme ve turbo)** için sekiz parça daha üretildi: debimetre, emme
+borusu, gaz kelebeği, turbo türbini, turbo kompresörü, VNT aktüatörü,
+intercooler ve intercooler borusu. Aynı gerekçe: sekizi de ders hedefi.
+Motor sahnesi 42 düğümden 55 düğüme çıktı, dosya 118 KB — hâlâ 15 MB
+hedefinin çok altında.
 
 **Bu oturumda indirme denenmedi mi?** Denendi: `api.polyhaven.com`,
 `dl.polyhaven.org` ve `ambientcg.com` çalışma ortamının çıkış proxy'si

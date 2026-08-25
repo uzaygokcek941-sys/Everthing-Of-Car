@@ -1,0 +1,347 @@
+{
+  "id": "motor.emme-yalanci-hava",
+  "area": "motor-mekanik",
+  "stage": 7,
+  "title": "Emme Manifoldu ve Yalancı Hava",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 28,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 148.000 km",
+    "complaint": "Rölanti dalgalanıyor, bazen yüksekte kalıyor. Motor lambası da yandı.",
+    "history": "Başka bir yerde rölanti motoru değişmiş, düzelmemiş.",
+    "ustaNotu": "Motor bir hava pompasıdır. Ölçülmemiş her hava, karışımı bozar. Nereden girdiğini bul."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.terimler-ve-cevrim",
+    "motor.hava-filtresi"
+  ],
+  "learningGoals": [
+    "Ölçülmüş hava ile ölçülmemiş havayı ayırmak ve sınırın nerede olduğunu bilmek",
+    "Vakum okumasını karşılaştırarak kaçağın varlığını sayıya bağlamak",
+    "Hata kodunu bir devre işareti olarak okumak, teşhis olarak değil"
+  ],
+  "safety": [
+    {
+      "rule": "Duman makinesi çalışırken motor çalıştırılmaz",
+      "why": "Sistem düşük basınçla doldurulur; çalışan motor dumanı emer ve kaçağı göremezsin. Ayrıca sıcak egzoza yakın çalışan bir el, dönen kayış bölgesindedir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Sıcak emme ve egzoz bölgesine çıplak elle dokunulmaz",
+      "why": "Emme manifoldu egzoza komşudur ve turbolu motorlarda bu bölge kısa sürede yanık bırakacak sıcaklığa çıkar.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.duman-makinesi",
+      "label": "Duman makinesi",
+      "required": true
+    },
+    {
+      "id": "tool.vakum-olcer",
+      "label": "Vakum ölçer",
+      "required": true
+    },
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı",
+      "required": false
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Motor rölantide çalışıyor, devir dalgalanıyor. Usta 'yalancı hava' dedi.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "Yalancı hava nedir?",
+        "options": [
+          {
+            "label": "Gaz kelebeğinden SONRA sisteme giren, ölçülmemiş havadır",
+            "verdict": "kelebekten-sonra",
+            "correct": true,
+            "explain": "Motorun beynine giren hava iki kapıdan geçer: debimetre onu ölçer, gaz kelebeği miktarını ayarlar. Kelebekten sonra bir çatlaktan giren hava bu iki kapıya da uğramamıştır — beyin onu bilmez, yakıtı ona göre ayarlamaz. Sonuç fakir karışımdır ve motor bunu rölantide, yani hava miktarının en küçük olduğu yerde en çok hisseder: kaçak oran olarak orada en büyüktür. Yüksek devirde aynı kaçak toplam havanın yanında küçük kalır ve şikâyet kaybolur."
+          },
+          {
+            "label": "Hava filtresinden geçmeyen kirli havadır",
+            "verdict": "kirli-hava",
+            "explain": "Filtrelenmemiş hava aşınma sorunudur; yalancı hava ise ölçüm sorunudur. İkisi ayrı."
+          },
+          {
+            "label": "Egzozdan emmeye geri dönen havadır",
+            "verdict": "egzozdan-geri",
+            "explain": "O EGR'dir ve kasıtlıdır; beyin onu hesaba katar."
+          },
+          {
+            "label": "Turbonun bastığı fazla havadır",
+            "verdict": "turbo-fazla",
+            "explain": "Turbonun bastığı hava da ölçülür ve kontrol edilir; yalancı değildir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Beyin havayı nereden biliyor? O noktadan sonra giren hava ne olur?"
+    },
+    {
+      "id": 2,
+      "instruction": "Kaçağı arayacaksın.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-borusu",
+        "question": "En kesin yöntem hangisi?",
+        "options": [
+          {
+            "label": "Duman makinesi: emme yolu kapatılıp düşük basınçlı dumanla doldurulur, duman nereden çıkıyorsa kaçak oradadır",
+            "verdict": "duman-makinesi",
+            "correct": true,
+            "explain": "Duman kaçağı gözle görünür kılar ve çatlağın yerini tarif etmez, gösterir. Gözle bulunamayan yerler — manifold contasının altı, körük içindeki bir yarık, ısıyla sertleşmiş bir vakum hortumu — duman altında kendini ele verir. Alternatif yöntemler (kontrollü sprey, propan) çalışır ama hem yanıcıdır hem yerini yaklaşık verir. Duman makinesi bu işin standardıdır ve sökme gerektirmez."
+          },
+          {
+            "label": "Contalar sırayla değiştirilir",
+            "verdict": "conta-degistir",
+            "explain": "Sırayla parça değiştirmek teşhis değildir; hangi contanın kaçırdığı bilinmeden yapılan her söküm boşa gidebilir."
+          },
+          {
+            "label": "Hata kodu okunur, kod yeri söyler",
+            "verdict": "kod-yeri-soyler",
+            "explain": "Kod fakir karışım der, kaçağın yerini demez. Kod bir devrenin ne gördüğünü söyler, sebebini değil."
+          },
+          {
+            "label": "Elle hortumlar sıkılır, ses değişiyorsa oradadır",
+            "verdict": "elle-sik",
+            "explain": "Kaba bir fikir verir ama erişilemeyen yerleri kapsamaz ve çalışan motorda el o bölgede olmamalıdır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Vakum ölçtün. Sağlam bir örnekte rölantide 62 kPa okunuyor; bu motorda 44 kPa. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.emme-manifoldu",
+        "unit": "kPa",
+        "acceptRange": [
+          17,
+          19
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Sağlam örnekten bu motorun okumasını çıkar.",
+      "teachingNote": "Emme vakumu motorun solunum sağlığının tek sayıya inmiş hâlidir: silindirler emer, kelebek kısar, aradaki fark vakumu yapar. Kaçak varsa kısılan yerin arkasına hava dolar ve vakum düşer. Düşük ve KARARLI bir vakum kaçağı ya da geç zamanlamayı, düşük ve SALINAN bir vakum ise kaçak supabı düşündürür — yani sayının kendisi kadar davranışı da bilgi taşır. Buradaki 62 ve 44 kPa senaryo okumalarıdır; kabul aralığı motora ve rakıma göre değişir."
+    },
+    {
+      "id": 4,
+      "instruction": "Duman kelebeğin GİRİŞ tarafındaki bir boru çatlağından çıkıyor — yani debimetre ile kelebek arasından.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.debimetre",
+        "question": "Bu konum ne değiştirir?",
+        "options": [
+          {
+            "label": "Hava debimetreden sonra girdiği için ölçülmemiştir; turbolu motorda ayrıca basınç kaybı yapar",
+            "verdict": "olculmemis",
+            "correct": true,
+            "explain": "Debimetre ile kelebek arasına giren hava da ölçülmemiştir — yani klasik yalancı havanın aynısıdır, yalnız yeri farklıdır. Ama bu konumun ikinci bir sonucu vardır: turbolu bir motorda burası basınçlı taraftır ve çatlak yükte havayı DIŞARI kaçırır. O zaman belirti rölantide değil, gaz verildiğinde güç kaybı ve 'puf' sesi olur. Aynı çatlak, motorun tipine göre iki farklı şikâyet üretir; bu yüzden yerin kendisi kadar sistemin tipi de sorulur."
+          },
+          {
+            "label": "Hiçbir şey; kaçak kaçaktır",
+            "verdict": "fark-etmez",
+            "explain": "Kelebeğin öncesi ve sonrası farklı basınç bölgeleridir ve belirtileri de farklıdır."
+          },
+          {
+            "label": "Bu kaçak zararsızdır, filtreden sonrası temizdir",
+            "verdict": "zararsiz",
+            "explain": "Temizlik ayrı, ölçüm ayrı. Temiz ama ölçülmemiş hava da karışımı bozar."
+          },
+          {
+            "label": "Debimetre arızalıdır",
+            "verdict": "debimetre-arizali",
+            "explain": "Debimetre kendisine gelen havayı doğru ölçüyor olabilir; sorun ondan sonra eklenen havadır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Teşhis cihazında fakir karışım kodu duruyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "Bu kod ne söyler, ne söylemez?",
+        "options": [
+          {
+            "label": "Beynin karışımı fakir gördüğünü ve düzeltmeye çalıştığını söyler; sebebini söylemez",
+            "verdict": "kod-belirti",
+            "correct": true,
+            "explain": "Kod bir ölçümün sonucudur, bir teşhis değil. 'Fakir' demek, oksijen sensörünün gördüğü karışımın beklenenden zayıf olduğu ve beynin yakıtı artırarak telafi ettiği anlamına gelir. Sebebi üç ayrı yerde olabilir: fazla hava (kaçak), az yakıt (basınç, enjektör, filtre) veya yanlış ölçüm (debimetre, sensör). Koda göre parça değiştiren usta, üç ihtimalden birini rastgele seçmiş olur. Bu araçta zaten öyle yapılmış: rölanti motoru değişmiş, düzelmemiş."
+          },
+          {
+            "label": "Rölanti motorunun arızalı olduğunu söyler",
+            "verdict": "rolanti-motoru",
+            "explain": "Bu araçta o değişmiş ve düzelmemiş. Kod hiçbir zaman tek bir parçayı işaret etmez."
+          },
+          {
+            "label": "Sensörün arızalı olduğunu söyler",
+            "verdict": "sensor",
+            "explain": "Sensör arızası ihtimallerden yalnız biridir."
+          },
+          {
+            "label": "Kod silinirse sorun geçer",
+            "verdict": "sil",
+            "explain": "Kod silinir, koşul sürüyorsa geri gelir. Silmek teşhisin sonunda yapılır, başında değil."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Çatlak boruyu sökeceksin. Boruyu yerinden çek.",
+      "interaction": {
+        "type": "pull",
+        "target": "part.emme-borusu",
+        "axis": "x",
+        "distance": 0.16
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Kelepçeyi gevşetmeden çekme; zorlanan boru ucundan yırtılır ve yeni kaçak açar.",
+      "teachingNote": "Sökülen borunun içine de bakılır: yağ izi varsa karter havalandırması ya da turbo yatağı tarafında ayrı bir sorun var demektir. Bir parçayı sökmek, o parçanın söylediklerini dinleme fırsatıdır."
+    },
+    {
+      "id": 7,
+      "instruction": "Boru değişti, kelepçeler sıkıldı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "İşin bittiğini ne kanıtlar?",
+        "options": [
+          {
+            "label": "Duman testi tekrarlanır, vakum yeniden ölçülür ve kod silinip motor yeniden ısıtılarak geri gelmediği görülür",
+            "verdict": "uc-dogrulama",
+            "correct": true,
+            "explain": "Üç doğrulama üç ayrı şeyi kanıtlar: duman testi kaçağın kapandığını, vakum okuması solunumun düzeldiğini, kodun geri gelmemesi beynin de aynı fikirde olduğunu. Biri eksik kalırsa iş yarım teslim edilmiş olur — özellikle kod silinmeden teslim edilen araç, müşteriye lamba yanık gider ve bütün işi tartışmalı hâle getirir."
+          },
+          {
+            "label": "Rölanti düzeldiyse iş bitmiştir",
+            "verdict": "rolanti-duzeldi",
+            "explain": "Rölanti düzelebilir ama ikinci bir küçük kaçak durup yakıt düzeltmesini zorlamaya devam ediyor olabilir. Ölçüm bunu gösterir, kulak göstermez."
+          },
+          {
+            "label": "Kod silinir ve teslim edilir",
+            "verdict": "kod-sil",
+            "explain": "Silinen kod, koşul sürüyorsa geri gelir. Silmek doğrulamanın parçasıdır ama tek başına doğrulama değildir."
+          },
+          {
+            "label": "Müşteri birkaç gün denesin",
+            "verdict": "musteri-denesin",
+            "explain": "Doğrulamayı müşteriye devretmektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Geçen sefer rölanti motoru değişti, para gitti. Bu sefer ne farklı?'",
+    "options": [
+      {
+        "label": "Geçen sefer hata koduna göre parça değişmiş; kod ise yalnız karışımın fakir olduğunu söyler, sebebini söylemez. Biz kaçağı duman makinesiyle gözle bulduk: kelebeğin girişindeki boru çatlamıştı. Değiştirdikten sonra duman testini ve vakum ölçümünü tekrarladık, kodu silip motoru yeniden ısıttık — geri gelmedi",
+        "verdict": "kod-degil-kacak",
+        "correct": true,
+        "explain": "Müşterinin sorusu para hakkında ama cevabı yöntem hakkında olmalı: kod bir belirti, kaçak bir sebep. Aradaki farkı anlatmak hem geçen seferki işi haksız çıkarmadan açıklıyor hem bu seferkinin neden farklı olduğunu gösteriyor. Üç doğrulamanın sayılması da işi kapatıyor."
+      },
+      {
+        "label": "Bu sefer doğru parçayı bulduk",
+        "verdict": "dogru-parca",
+        "explain": "Şans gibi duruyor. Farkı yaratan parça değil, kaçağı görerek bulmak."
+      },
+      {
+        "label": "Geçen seferki usta yanlış yapmış",
+        "verdict": "suclama",
+        "explain": "Meslektaşı suçlamak müşteriye güven vermez ve yapılan işi anlatmaz."
+      },
+      {
+        "label": "Elektronik işler böyledir, deneme yanılma",
+        "verdict": "deneme-yanilma",
+        "explain": "Bu cümle mesleği küçültür ve bir dahaki arızada müşterinin sana güvenmemesini sağlar."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Yalancı hava kaçağı neden en çok rölantide hissedilir?",
+        "a": "oran",
+        "options": [
+          {
+            "verdict": "oran",
+            "label": "Rölantide toplam hava az olduğu için kaçağın oranı en büyüktür",
+            "explain": "Yüksek devirde aynı kaçak toplamın yanında küçük kalır ve şikâyet kaybolur."
+          },
+          {
+            "verdict": "sicaklik",
+            "label": "Motor rölantide daha soğuk olduğu için",
+            "explain": "Sıcaklık belirleyici değildir; belirleyici olan kaçağın toplam havaya oranıdır."
+          },
+          {
+            "verdict": "vakum-yok",
+            "label": "Rölantide vakum olmadığı için",
+            "explain": "Tersi: vakum rölantide en yüksektir, kaçak da bu yüzden en çok orada içeri girer."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Rölantide yakıt basıncı düşük olduğu için",
+            "explain": "Yakıt basıncı ayrı bir konudur."
+          }
+        ]
+      },
+      {
+        "q": "Fakir karışım kodu ne söyler?",
+        "a": "belirti",
+        "options": [
+          {
+            "verdict": "belirti",
+            "label": "Beynin karışımı fakir gördüğünü; sebebi fazla hava, az yakıt ya da yanlış ölçüm olabilir",
+            "explain": "Kod bir ölçümün sonucudur; sebebi üç ayrı yerde olabilir ve ölçerek ayrılır."
+          },
+          {
+            "verdict": "kacak",
+            "label": "Kesinlikle hava kaçağı olduğunu",
+            "explain": "Kaçak ihtimallerden yalnız biridir."
+          },
+          {
+            "verdict": "sensor",
+            "label": "Oksijen sensörünün bozuk olduğunu",
+            "explain": "Sensör de ihtimallerden biridir, tek başına işaret edilmez."
+          },
+          {
+            "verdict": "enjektor",
+            "label": "Enjektörlerin tıkalı olduğunu",
+            "explain": "Az yakıt ihtimalinin alt başlıklarından biridir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 62 ve 44 kPa senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir rölanti vakumu, yakıt düzeltme yüzdesi sınırı ve rölanti devri bilinçle VERİLMEDİ; hepsi motora, rakıma ve sıcaklığa bağlıdır.",
+    "kapsam": "Dumanın kaçaktan çıkışını ekranda göstermek dersi çok güçlendirir; bunun için sahnede parçacık efekti gerekir.",
+    "reviewedByMechanic": false
+  }
+}

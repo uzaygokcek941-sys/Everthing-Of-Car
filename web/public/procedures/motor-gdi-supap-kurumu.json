@@ -1,0 +1,367 @@
+{
+  "id": "motor.gdi-supap-kurumu",
+  "area": "motor-mekanik",
+  "stage": 7,
+  "title": "GDI: Emme Supabının Arkasındaki Kurum",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 28,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli doğrudan enjeksiyon, 118.000 km",
+    "complaint": "Soğukta tekliyor, rölanti düzensiz. Isınınca biraz düzeliyor.",
+    "history": "Bujiler ve bobinler yeni değişmiş, düzelmemiş.",
+    "ustaNotu": "Bu motorda yakıt supabın arkasına değil, doğrudan silindire gidiyor. Bunun bir bedeli var."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.karter-havalandirma",
+    "motor.buji-degisimi"
+  ],
+  "learningGoals": [
+    "Doğrudan enjeksiyonun emme supabı temizliği üzerindeki yan etkisini görmek",
+    "Kurum kaynağını karter havalandırması ve EGR üzerinden takip etmek",
+    "Temizlik yöntemlerini kapsam ve risk açısından ayırmak"
+  ],
+  "safety": [
+    {
+      "rule": "Yüksek basınçlı yakıt hattına motor çalışırken ve hemen sonrasında dokunulmaz",
+      "why": "Doğrudan enjeksiyonda rail basıncı çok yüksektir ve motor durduktan sonra da bir süre korunur. Gevşetilen bir rakordan çıkan ince jet deriyi keser ve dokuya yakıt enjekte eder; bu acil cerrahi bir yaralanmadır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Ceviz kabuğu ile temizlikte gözlük ve toz maskesi takılır",
+      "why": "Püskürtülen granül ve sökülen kurum toz hâlinde havalanır; göze kaçan granül kornea çizer, solunan toz akciğere gider.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.endoskop",
+      "label": "Endoskop kamera",
+      "required": true
+    },
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı (tekleme sayacı)",
+      "required": true
+    },
+    {
+      "id": "tool.lokma-10",
+      "label": "10 mm lokma",
+      "required": false
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Bujiler ve bobinler yeni ama tekleme sürüyor. Kılavuzda motorun doğrudan enjeksiyonlu olduğu yazıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap",
+        "question": "Doğrudan enjeksiyonun emme supabı için sonucu nedir?",
+        "options": [
+          {
+            "label": "Yakıt supabın arkasına püskürtülmediği için o yüzey artık yıkanmaz; oraya gelen yağ buharı ve kurum birikip pişer",
+            "verdict": "yikanmiyor",
+            "correct": true,
+            "explain": "Portlu enjeksiyonda yakıt emme kanalına, supabın hemen arkasına püskürtülür ve o yüzeyi sürekli yıkar — benzin iyi bir çözücüdür. Doğrudan enjeksiyonda yakıt silindirin içine gider ve supabın arkası kuru kalır. Oraya gelen tek şey karter havalandırmasından ve EGR'den gelen yağ buharı ile kurumdur; sıcak supap yüzeyinde bu karışım pişer ve sertleşir. Zamanla kanalın kesitini daraltır, hava akışını bozar ve özellikle soğukta tekleme yapar. Bu bir imalat hatası değil, tasarımın bilinen bedelidir."
+          },
+          {
+            "label": "Hiçbir sonucu yoktur, supap aynı kalır",
+            "verdict": "sonuc-yok",
+            "explain": "Aksine, en bilinen yan etkilerinden biridir ve üreticiler bunun için ayrı bakım kalemleri tanımlar."
+          },
+          {
+            "label": "Supap daha temiz kalır",
+            "verdict": "daha-temiz",
+            "explain": "Tersi olur: yıkayan akış ortadan kalkar."
+          },
+          {
+            "label": "Yakıt kalitesi bu birikmeyi önler",
+            "verdict": "yakit-kalitesi",
+            "explain": "Katkılı yakıt silindir içini etkileyebilir ama supabın arkasına hiç uğramaz; ulaşamadığı yeri temizleyemez."
+          }
+        ]
+      },
+      "camera": "engine-top",
+      "hint": "Portlu enjeksiyonda yakıt nereye püskürüyordu? Burada nereye gidiyor?"
+    },
+    {
+      "id": 2,
+      "instruction": "Kurumun kaynağını arıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "Supabın arkasına ne geliyor?",
+        "options": [
+          {
+            "label": "Karter havalandırmasından yağ buharı, varsa EGR'den yanmış gaz; ikisi emme yolunda birleşip sıcak yüzeyde pişer",
+            "verdict": "havalandirma-ve-egr",
+            "correct": true,
+            "explain": "Emme yoluna dışarıdan bağlanan iki hat vardır ve ikisi de temiz hava taşımaz. Karter havalandırması blow-by gazını ve içindeki yağ buharını gönderir; EGR yanmış gazı ve kurumunu. Bu ikisi birleşip supabın sıcak arkasına çarptığında pişer. Yani supaptaki kurum, aslında motorun başka iki sisteminin çıktısıdır — ve blow-by fazlaysa birikme hızlanır. Temizlik yapmadan önce bu iki hattın durumuna bakmak, işin ne kadar dayanacağını belirler."
+          },
+          {
+            "label": "Hava filtresinden geçen toz",
+            "verdict": "toz",
+            "explain": "Toz kuru ve dağınıktır; supaba yapışıp pişen tabakayı yapan yağ ve yanma artığıdır."
+          },
+          {
+            "label": "Yakıttan gelen artık",
+            "verdict": "yakit-artigi",
+            "explain": "Yakıt bu motorda supabın arkasına hiç uğramaz."
+          },
+          {
+            "label": "Soğutma suyu buharı",
+            "verdict": "su-buhari",
+            "explain": "Soğutma suyu emme yoluna karışıyorsa bu ayrı ve ciddi bir arızadır; normal işleyişte oraya gitmez."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 3,
+      "instruction": "Endoskopu emme kanalından soktun. Bazı supapların arkasında kalın, sert bir tabaka var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap",
+        "question": "Görüntü teşhisi nasıl tamamlar?",
+        "options": [
+          {
+            "label": "Hangi silindirlerin ne kadar etkilendiğini gösterir; tekleme sayılarıyla eşleşiyorsa teşhis doğrulanmış olur",
+            "verdict": "gorsel-ve-sayi",
+            "correct": true,
+            "explain": "Endoskop, sökmeden bakabilmenin adıdır. Ama görüntü tek başına yeterli değildir: bir miktar birikme bu motorlarda beklenir ve her birikme tekleme yapmaz. Değerli olan eşleşmedir — en kurumlu silindirler, teşhis cihazının en çok tekleme saydığı silindirlerse teşhis iki bağımsız kaynaktan doğrulanmış olur. Eşleşmiyorsa başka bir sebep aranır ve emme manifoldu boşuna sökülmemiş olur."
+          },
+          {
+            "label": "Görüntü tek başına yeterlidir, manifold sökülür",
+            "verdict": "gorsel-yeter",
+            "explain": "Bir miktar birikme beklenir; hangi seviyenin şikâyeti açıkladığını sayılar söyler."
+          },
+          {
+            "label": "Endoskop güvenilmez, doğrudan sökülür",
+            "verdict": "sok",
+            "explain": "Manifold sökümü saatlik bir iştir; bakarak karar verebilecekken sökmek en son yoldur."
+          },
+          {
+            "label": "Kompresyon ölçmek daha doğrudur",
+            "verdict": "kompresyon",
+            "explain": "Kompresyon da ölçülür ama supabın arkasındaki kurumu göstermez; o akış kısıtıdır, sızdırmazlık sorunu değil."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 4,
+      "instruction": "Teşhis cihazında silindir başına tekleme sayıları var: birinci silindirde 240, üçüncü silindirde 15. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.silindir-1",
+        "unit": "tekleme",
+        "acceptRange": [
+          220,
+          230
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Büyük sayıdan küçüğü çıkar. Fark, sorunun tek bir silindirde toplandığını gösteriyor mu?",
+      "teachingNote": "Tekleme sayıları mutlak değer olarak değil, silindirler arası dağılım olarak okunur. Tek bir silindirde toplanmış tekleme o silindire ait bir şeyi (buji, bobin, enjektör, kompresyon, supap kurumu) işaret eder; hepsine dağılmış tekleme ise ortak bir sebebi (yakıt, hava, zamanlama) gösterir. Bujiler yeni olduğu için bu araçta liste zaten kısalmıştır. Buradaki 240 ve 15 senaryo okumalarıdır."
+    },
+    {
+      "id": 5,
+      "instruction": "Teşhis doğrulandı: en kurumlu silindir, en çok tekleyen silindir. Temizlik yöntemini seçeceksin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap",
+        "question": "Yöntemler arasındaki fark nedir?",
+        "options": [
+          {
+            "label": "Ceviz kabuğu püskürtme sert tabakayı fiziksel olarak alır ama manifold sökümü ve tam toplama ister; kimyasal yöntemler hafif birikmede işe yarar, sertleşmiş tabakada yetersiz kalır",
+            "verdict": "yontem-farki",
+            "correct": true,
+            "explain": "Yöntem seçimi tabakanın durumuna bağlıdır. Sertleşmiş, kalın bir tabaka kimyasalla çözülmez; fiziksel olarak alınması gerekir ve bunun standardı ceviz kabuğu püskürtmedir — yumuşak granül supabı çizmez ama kurumu söker. Bedeli emme manifoldunun sökülmesi ve granülün eksiksiz toplanmasıdır: silindire kaçan granül, bir sonraki çalıştırmada gömleği çizer. Hafif birikmede kimyasal ya da elle temizlik yeterli olabilir ve çok daha ucuzdur. Yöntemi seçen şey görüntüdür, alışkanlık değil."
+          },
+          {
+            "label": "Fark yok, hepsi aynı sonucu verir",
+            "verdict": "fark-yok",
+            "explain": "Sertleşmiş tabakada kimyasal yetersiz kalır; yöntem tabakaya göre seçilir."
+          },
+          {
+            "label": "Kimyasal her zaman yeterlidir",
+            "verdict": "kimyasal-yeter",
+            "explain": "Hafif birikmede evet; sertleşmiş tabakada hayır."
+          },
+          {
+            "label": "Ceviz kabuğu supabı aşındırır, kullanılmaz",
+            "verdict": "asindirir",
+            "explain": "Granül yumuşaktır ve bu iş için seçilmiştir; risk aşındırma değil, granülün silindire kaçmasıdır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 6,
+      "instruction": "Temizlik yapıldı, tekleme durdu.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Kurumun geri gelmesini ne yavaşlatır?",
+        "options": [
+          {
+            "label": "Karter havalandırmasının sağlıklı olması, üreticinin istediği yağ sınıfının kullanılması ve motorun düzenli olarak tam sıcaklığa ulaşması",
+            "verdict": "uc-onlem",
+            "correct": true,
+            "explain": "Üçü de kurumun kaynağına dokunur. Havalandırma tıkalıysa ya da blow-by fazlaysa emmeye giden yağ buharı artar. Yanlış ya da düşük kaliteli yağ daha çok buharlaşır ve daha çok artık bırakır — üreticinin istediği sınıf bu yüzden bir tercih değil, bir gerekliliktir. Kısa mesafe kullanım ise supabı ve emme yolunu hiç tam ısıtmaz. Bunlar birikmeyi durdurmaz — tasarımın bedeli devam eder — ama hızını belirgin biçimde düşürür ve müşteriye söylenmesi gerekir."
+          },
+          {
+            "label": "Hiçbir şey; birikme kaçınılmazdır",
+            "verdict": "kacinilmaz",
+            "explain": "Tamamen önlenemez ama hızı yönetilebilir ve bu bilgi müşterinin hakkıdır."
+          },
+          {
+            "label": "Katkılı yakıt kullanmak",
+            "verdict": "katkili-yakit",
+            "explain": "Yakıt supabın arkasına uğramaz; oradaki tabakaya etki etmez."
+          },
+          {
+            "label": "Daha sık buji değişimi",
+            "verdict": "buji",
+            "explain": "Buji tekleme belirtisini bir süre örtebilir ama kurumla ilgisi yoktur; bu araçta zaten yeni takılmış ve düzelmemiş."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 7,
+      "instruction": "Araç teslim edilecek.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.emme-manifoldu",
+        "question": "İş emrine ne yazılır?",
+        "options": [
+          {
+            "label": "Endoskop bulgusu, tekleme dağılımı, uygulanan temizlik yöntemi ve karter havalandırmasının kontrol edildiği; ayrıca birikmenin bu motor tipinde tekrarlayacağı notu",
+            "verdict": "bulgular-ve-not",
+            "correct": true,
+            "explain": "Kayıt hem yapılanı hem beklenen geleceği taşıyor. Bu motor tipinde birikme tekrarlayacaktır; bunu bugün yazmak, iki yıl sonra aynı şikâyetle gelen müşteriye 'yine mi' dedirtmez. Endoskop bulgusu ile tekleme dağılımının birlikte yazılması da teşhisin iki kaynaktan doğrulandığını gösterir — aynı araç başka bir ustaya gittiğinde o da nereden başlayacağını bilir."
+          },
+          {
+            "label": "Yalnız 'emme supapları temizlendi'",
+            "verdict": "yalniz-temizlik",
+            "explain": "Neyin ne kadar bulunduğunu ve neyin elendiğini taşımaz."
+          },
+          {
+            "label": "Yalnız değişen parçalar",
+            "verdict": "parcalar",
+            "explain": "Bu işte değişen parça yok denecek kadar az; değer bulguda ve yöntemdedir."
+          },
+          {
+            "label": "Bir şey yazmaya gerek yok",
+            "verdict": "gerekmez",
+            "explain": "Yazılmayan iş yapılmamış sayılır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Bujiyi yeni değiştirmiştim, boşuna mı gitti?'",
+    "options": [
+      {
+        "label": "Buji değişimi mantıklı bir ilk adımdı ama sorun ateşlemede değilmiş. Endoskopla baktık: emme supaplarının arkasında sertleşmiş kurum vardı ve en kurumlu silindir, cihazın en çok tekleme saydığı silindirdi. Bu motor tipinde yakıt supabın arkasını yıkamadığı için birikme bilinen bir durum; temizledik. Karter havalandırmasını da kontrol ettik. Zamanla tekrar birikir, kısa mesafe kullanım bunu hızlandırıyor",
+        "verdict": "ilk-adim-mantikli",
+        "correct": true,
+        "explain": "Müşteriyi ya da önceki işi haksız çıkarmadan başlıyor — buji değişimi gerçekten makul bir ilk adımdı. Sonra teşhisin iki kaynaktan doğrulandığını gösteriyor ve en önemlisi, geleceği söylüyor: bu tekrarlayacak. Bunu bugün söylemek, iki yıl sonraki tartışmayı bugünden bitirir."
+      },
+      {
+        "label": "Boşuna gitti, buji değildi",
+        "verdict": "bosuna",
+        "explain": "Gereksiz yere suçlayıcı ve yanlış: buji ateşleme şüphesini elemek için makul bir adımdı."
+      },
+      {
+        "label": "Bu motorlar böyle, yapacak bir şey yok",
+        "verdict": "yapacak-sey-yok",
+        "explain": "Yapılacak şey var ve yapıldı; bu cevap yapılan işi de değersizleştirir."
+      },
+      {
+        "label": "Bir daha olmaz, garanti",
+        "verdict": "garanti",
+        "explain": "Veremeyeceğin bir garantidir: birikme bu motor tipinde tekrarlar."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Doğrudan enjeksiyonlu motorda emme supabının arkası neden kurumlanır?",
+        "a": "yikanmiyor",
+        "options": [
+          {
+            "verdict": "yikanmiyor",
+            "label": "Yakıt oraya püskürtülmediği için yüzey yıkanmaz; gelen yağ buharı ve kurum sıcak yüzeyde pişer",
+            "explain": "Portlu enjeksiyonda benzin o yüzeyi sürekli yıkardı; burada yakıt doğrudan silindire gider."
+          },
+          {
+            "verdict": "toz",
+            "label": "Hava filtresinden geçen toz yüzünden",
+            "explain": "Toz kuru ve dağınıktır; pişen tabakayı yağ ve yanma artığı yapar."
+          },
+          {
+            "verdict": "yakit-kotu",
+            "label": "Yakıt kalitesi düşük olduğu için",
+            "explain": "Yakıt supabın arkasına hiç uğramaz."
+          },
+          {
+            "verdict": "sicaklik",
+            "label": "Supap çok soğuk kaldığı için",
+            "explain": "Tersine, yüzey sıcaktır ve karışım orada pişer."
+          }
+        ]
+      },
+      {
+        "q": "Tekleme sayıları tek bir silindirde toplanmışsa bu ne gösterir?",
+        "a": "tek-silindir",
+        "options": [
+          {
+            "verdict": "tek-silindir",
+            "label": "O silindire ait bir sebebi: buji, bobin, enjektör, kompresyon ya da supap kurumu",
+            "explain": "Hepsine dağılmış tekleme ise ortak bir sebebi (yakıt, hava, zamanlama) gösterir."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Yakıt kalitesini",
+            "explain": "Yakıt sorunu genellikle bütün silindirleri etkiler."
+          },
+          {
+            "verdict": "hava",
+            "label": "Hava kaçağını",
+            "explain": "Manifold geneline giren kaçak da dağınık tekleme yapar."
+          },
+          {
+            "verdict": "sensor",
+            "label": "Sensör arızasını",
+            "explain": "Sensör arızası tek silindirde toplanmaz."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 4'teki 240 ve 15 tekleme senaryo okumalarıdır; istenen üreticinin eşiği değil, iki okuma arasındaki farktır. Kabul edilebilir tekleme sayısı, yağ sınıfı, temizlik periyodu ve rail basıncı bilinçle VERİLMEDİ; hepsi araca özgüdür ve üreticinin belgesinden okunur.",
+    "kapsam": "Ceviz kabuğu püskürtme özel ekipman ister; uygulama yöntemin gerekçesini ve riskini öğretir, ekipmanın kullanımını öğretemez. Enjektör sökümü ve yüksek basınç hattı bu dersin kapsamı dışındadır.",
+    "reviewedByMechanic": false
+  }
+}

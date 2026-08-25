@@ -1,0 +1,348 @@
+{
+  "id": "motor.turbo",
+  "area": "motor-mekanik",
+  "stage": 7,
+  "title": "Turbo: Çalışma, Yatak Aşınması ve Yağ Kaçağı",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 30,
+  "job": {
+    "vehicle": "Binek, sıra 4 turbo dizel, 216.000 km",
+    "complaint": "Gaz verince ıslık geliyor, arkadan mavi duman çıkıyor. Yağ da eksiliyor.",
+    "history": "Bir yerde 'turbo gitmiş' denmiş, fiyat verilmiş.",
+    "ustaNotu": "Turbo pahalı bir parçadır ve çoğu turbo kendi hatasından ölmez. Değiştirmeden önce onu ne öldürdüğünü bul."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.yaglama-devresi",
+    "motor.karter-havalandirma",
+    "motor.yag-tuketimi"
+  ],
+  "learningGoals": [
+    "Turbonun iki tarafını (türbin ve kompresör) ve aralarındaki şaftı devre üzerinde görmek",
+    "Emme yolundaki yağın kaynağını turbo ile karter havalandırması arasında ayırmak",
+    "Turbo değişiminden önce yağ besleme ve dönüş hattını sınamanın neden zorunlu olduğunu bilmek"
+  ],
+  "safety": [
+    {
+      "rule": "Turbo bölgesine motor soğumadan dokunulmaz",
+      "why": "Türbin gövdesi egzoz gazıyla beslenir ve motor durduktan sonra uzun süre yüksek sıcaklıkta kalır. Bu bölge atölyedeki en sıcak yüzeydir ve teması derin yanık bırakır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Emme yolu açıkken motor çalıştırılmaz",
+      "why": "Kompresör çarkı çok yüksek devirde döner ve açık bir ağızdan içeri giren küçük bir cisim çarkı anında bitirir; ayrıca aynı ağız el için tehlikelidir.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri",
+      "required": true
+    },
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı (basınç okuma)",
+      "required": true
+    },
+    {
+      "id": "tool.endoskop",
+      "label": "Endoskop kamera",
+      "required": false
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Turboyu ilk kez yakından görüyorsun: bir tarafı egzoz manifolduna, diğer tarafı emme borusuna bağlı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.turbo",
+        "question": "Turbo nasıl çalışır?",
+        "options": [
+          {
+            "label": "Egzoz gazı türbini döndürür, aynı şaftın öbür ucundaki kompresör emme havasını basar",
+            "verdict": "turbin-kompresor",
+            "correct": true,
+            "explain": "Turbo, atılacak enerjiyi geri toplayan bir makinedir: egzoz gazının hızı türbin çarkını döndürür, çark aynı şaftla kompresöre bağlıdır ve kompresör emme havasını sıkıştırıp motora daha çok oksijen gönderir. Aradaki şaft çok yüksek devirde döner ve yağ filmi üzerinde yüzer — bu yüzden turbonun ömrü, kendi kalitesinden çok yağın kalitesine ve dolaşımına bağlıdır. Bunu bilmek, 'turbo gitmiş' cümlesini 'turboyu ne öldürdü' sorusuna çevirir."
+          },
+          {
+            "label": "Elektrik motoruyla döner",
+            "verdict": "elektrikli",
+            "explain": "Elektrikli üfleyiciler vardır ama klasik turbo egzoz enerjisiyle döner; bu motorda da öyledir."
+          },
+          {
+            "label": "Krank kayışıyla döner",
+            "verdict": "kayisla",
+            "explain": "Kayışla dönen üniteye kompresör (supercharger) denir ve ayrı bir sistemdir."
+          },
+          {
+            "label": "Emme vakumuyla döner",
+            "verdict": "vakumla",
+            "explain": "Vakum turboyu döndürmez; onu döndüren egzoz gazının enerjisidir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "İki çark, tek şaft. Biri egzozda, diğeri emmede."
+    },
+    {
+      "id": 2,
+      "instruction": "Emme borusunu söktün, kompresör çarkı görünüyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.turbo-kompresor",
+        "question": "Şaft nasıl kontrol edilir?",
+        "options": [
+          {
+            "label": "Çark elle tutulup eksenel ve radyal boşluk hissedilir; kanatların gövdeye değip değmediğine bakılır",
+            "verdict": "eksenel-radyal",
+            "correct": true,
+            "explain": "İki boşluk iki ayrı şey söyler. Eksenel boşluk (ileri-geri) itme yatağının durumunu, radyal boşluk (yukarı-aşağı) ana yatakların durumunu gösterir. Radyal boşluk bir miktar normaldir çünkü şaft yağ filmi üzerinde yüzer; ama kanat gövdeye değiyorsa iş bitmiştir ve çarkın ucundaki izler bunu ele verir. Kesin karar kılavuzdaki ölçü limitiyle verilir; elle hissedilen 'çok var' ifadesi tek başına yeterli değildir ama sökmeden önce iyi bir eleme yapar."
+          },
+          {
+            "label": "Çark elle çevrilir, dönüyorsa sağlamdır",
+            "verdict": "donuyorsa-saglam",
+            "explain": "Dönmesi şaftın sıkışmadığını gösterir; yatak boşluğunu göstermez. Aşınmış bir turbo da rahat döner."
+          },
+          {
+            "label": "Kontrol edilmez, doğrudan değiştirilir",
+            "verdict": "degistir",
+            "explain": "Turbo pahalı bir parçadır ve boşluk kontrolü birkaç dakikadır."
+          },
+          {
+            "label": "Sadece ıslık sesine bakılır",
+            "verdict": "islik",
+            "explain": "Islık bir işarettir ama kaçak ve kısıtlama da ıslık yapar; ses tek başına turboyu suçlamaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Teşhis cihazında yükte doldurma basıncını okudun: beyin 1,35 bar hedefliyor, gerçekleşen 0,95 bar. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.turbo",
+        "unit": "bar",
+        "acceptRange": [
+          0.38,
+          0.42
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Hedeften gerçekleşeni çıkar.",
+      "teachingNote": "Hedef ile gerçekleşen arasındaki fark, sistemin istediğini yapamadığını söyler ama nedenini söylemez: kaçak (boru, intercooler, kelepçe), kısıtlama (tıkalı filtre ya da egzoz), turbonun kendisi ya da kumanda tarafı olabilir. Bu yüzden bu sayı bir teşhis değil, teşhisin başlangıcıdır. Buradaki 1,35 ve 0,95 bar senaryo okumalarıdır; hedef basınç motora ve yüke göre değişir ve üreticinin verisidir."
+    },
+    {
+      "id": 4,
+      "instruction": "Emme borusunun içinde yağ birikmesi var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.intercooler",
+        "question": "Bu yağ nereden gelmiş olabilir?",
+        "options": [
+          {
+            "label": "İki kaynak var: turbo yatak keçeleri ya da karter havalandırması; ayrım yağın hangi noktadan itibaren göründüğüne bakılarak yapılır",
+            "verdict": "iki-kaynak",
+            "correct": true,
+            "explain": "Emme yolundaki yağ otomatik olarak turbo demek değildir. Karter havalandırması gazı emmeye gönderir ve blow-by fazlaysa o gaz yağ buharı taşır — yağ, havalandırmanın bağlandığı noktadan sonra görülür. Turbo yatağı kaçırıyorsa yağ kompresör çıkışından itibaren vardır ve çarkın arkasında iz bırakır. Yolu baştan sona izlemek bu iki ihtimali ayırır. Ayrım yapılmadan değiştirilen turbo, sebep havalandırmaysa aynı yolu izler."
+          },
+          {
+            "label": "Kesinlikle turbodur",
+            "verdict": "kesinlikle-turbo",
+            "explain": "Bu araçta karter basıncı ölçülmeden turbo suçlanamaz; havalandırma da aynı görüntüyü verir."
+          },
+          {
+            "label": "Kesinlikle karter havalandırmasıdır",
+            "verdict": "kesinlikle-havalandirma",
+            "explain": "O da tek başına iddia edilemez; yolun izlenmesi gerekir."
+          },
+          {
+            "label": "Normaldir, her turboda bir miktar olur",
+            "verdict": "normal",
+            "explain": "Bir miktar film olabilir; birikme normal değildir ve kaynağı aranır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Intercooler borusunu sökeceksin. Boruyu yerinden çek.",
+      "interaction": {
+        "type": "pull",
+        "target": "part.intercooler-borusu",
+        "axis": "z",
+        "distance": 0.14
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Kelepçeyi gevşet, sonra düz çek. Zorlanan boru ucundan yırtılır ve yeni bir basınç kaçağı açar.",
+      "teachingNote": "Intercooler'ın alt kısmında biriken yağ, uzun süredir devam eden bir kaçağı gösterir. Turbo değişecekse intercooler de temizlenir; içindeki yağ yeni turboya geri döner ve yanarak mavi duman yapmaya devam eder."
+    },
+    {
+      "id": 6,
+      "instruction": "Şaft boşluğu limitin üstünde, karter basıncı normal. Turbo değişecek.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.turbo",
+        "question": "Yeni turbo takılmadan önce ne yapılır?",
+        "options": [
+          {
+            "label": "Yağ besleme ve dönüş hatları sökülüp temizliği ve akışı sınanır; yağ ve filtre yenilenir, intercooler temizlenir",
+            "verdict": "besleme-ve-donus",
+            "correct": true,
+            "explain": "Turboların büyük kısmı yağ yüzünden ölür. Besleme hattı kısıtlıysa şaft yeterli yağ filmi bulamaz; DÖNÜŞ hattı tıkalıysa yağ gövdede birikir, basınç yapar ve keçelerden emmeye kaçar — yani yeni turbo da aynı gün yağ atmaya başlar. Eski turbonun kalıntıları yağ devresinde de dolaşmıştır; yağ ve filtre değişmezse o kalıntı yeni yatağa gider. Bu üç kontrol yapılmadan takılan turbo, garantisi de geçersiz bir masraftır."
+          },
+          {
+            "label": "Hiçbir şey; yeni turbo takılır",
+            "verdict": "dogrudan-tak",
+            "explain": "Bu, turboyu ikinci kez ödemenin en kısa yoludur."
+          },
+          {
+            "label": "Yalnız yağ değiştirilir",
+            "verdict": "yalniz-yag",
+            "explain": "İyi ama yetmez: dönüş hattı tıkalıysa yeni yağ da birikir."
+          },
+          {
+            "label": "Yalnız intercooler temizlenir",
+            "verdict": "yalniz-intercooler",
+            "explain": "Gerekli ama sebep yağ devresindeyse tek başına işe yaramaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Turbo takıldı, hatlar temizlendi, yağ yenilendi.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.turbo",
+        "question": "İlk çalıştırma nasıl yapılır?",
+        "options": [
+          {
+            "label": "Turbo gövdesi yağla doldurulur, motor yakıt kesilerek marşla döndürülüp yağ basıncı kurulur, sonra çalıştırılıp rölantide bekletilir",
+            "verdict": "yag-once",
+            "correct": true,
+            "explain": "Yeni turbonun yatağı kuru gelir. Motor çalıştırıldığı anda şaft yağ gelmeden dönmeye başlarsa ilk saniyeler yatağın ömrünü yer. Bu yüzden gövde montajdan önce yağla doldurulur ve yağ basıncı, motor ateşlemeden marşla kurulur. Çalıştıktan sonra da hemen gaz verilmez: rölantide beklemek hem yağın dolaşmasını hem hava kalmadığını garanti eder. Aynı nezaket kapatırken de geçerlidir — yüklü bir seyirden sonra motor hemen susturulmaz."
+          },
+          {
+            "label": "Normal çalıştırılır, sistem kendini yağlar",
+            "verdict": "normal-calistir",
+            "explain": "İlk saniyeler kuru geçer ve yatak orada zarar görür."
+          },
+          {
+            "label": "Yüksek devirde çalıştırılıp yağ hızla dolaştırılır",
+            "verdict": "yuksek-devir",
+            "explain": "En kötüsü budur: kuru yatağı en yüksek yükte döndürmektir."
+          },
+          {
+            "label": "Bir gece bekletilir",
+            "verdict": "bekletilir",
+            "explain": "Beklemek yağı gövdeye getirmez; gövde elle doldurulur ve basınç marşla kurulur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Bana sadece turbo değişecek demişlerdi, siz başka şeyler de yapmışsınız.'",
+    "options": [
+      {
+        "label": "Turbo gerçekten değişti ama turboyu öldüren şeye de bakmak zorundaydık: yağ besleme ve dönüş hatlarını sınadık, yağ ve filtreyi yeniledik, intercooler'da biriken yağı temizledik. Bunlar yapılmasaydı yeni turbo da kısa sürede aynı hâle gelirdi — üstelik çoğu turbo garantisi bu kontroller yapılmadıysa geçersiz sayılır",
+        "verdict": "sebebe-bakmak",
+        "correct": true,
+        "explain": "Müşteri ek kalemleri görüyor ve haklı olarak soruyor. Cevap her kalemi turbonun ömrüne bağlıyor: bu bir liste değil, bir zincir. Garanti şartına değinmek de gerçek ve ikna edici bir dayanak."
+      },
+      {
+        "label": "Standart uygulama böyle",
+        "verdict": "standart",
+        "explain": "Kural gibi sunulan gerekçe, gerekçe değildir."
+      },
+      {
+        "label": "Zaten hepsi eskiydi",
+        "verdict": "hepsi-eskiydi",
+        "explain": "Ölçülmemiş bir gerekçedir ve yapılan işi rastgele gösterir."
+      },
+      {
+        "label": "İsterseniz sadece turboyu takabilirdik",
+        "verdict": "isterseniz",
+        "explain": "Müşteriye bilmediği bir riski seçtirmektir; usta riski anlatır, sonra seçim sunar."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Turbonun yağ DÖNÜŞ hattı tıkalıysa ne olur?",
+        "a": "kececden-kacar",
+        "options": [
+          {
+            "verdict": "kececden-kacar",
+            "label": "Yağ gövdede birikir, basınç yapar ve keçelerden emmeye kaçar",
+            "explain": "Yeni turbo da aynı gün yağ atmaya başlar; dönüş hattı bu yüzden değişimden önce sınanır."
+          },
+          {
+            "verdict": "kurur",
+            "label": "Yatak kurur ve sıkışır",
+            "explain": "O, besleme hattı kısıtlandığında olur; dönüş tıkanmasında sorun fazlalıktır."
+          },
+          {
+            "verdict": "etkisiz",
+            "label": "Bir şey olmaz",
+            "explain": "Dönüş hattı devrenin parçasıdır ve tıkanması doğrudan yağ kaçağı yapar."
+          },
+          {
+            "verdict": "basinc-artar",
+            "label": "Doldurma basıncı artar",
+            "explain": "Doldurma basıncı emme tarafındadır; yağ dönüşüyle doğrudan ilgisi yoktur."
+          }
+        ]
+      },
+      {
+        "q": "Emme yolunda yağ görüldüğünde neden hemen turbo suçlanmaz?",
+        "a": "iki-kaynak",
+        "options": [
+          {
+            "verdict": "iki-kaynak",
+            "label": "Karter havalandırması da emmeye yağ buharı gönderir; ayrım yolun izlenmesiyle yapılır",
+            "explain": "Ayrım yapılmadan değiştirilen turbo, sebep havalandırmaysa aynı yolu izler."
+          },
+          {
+            "verdict": "normal",
+            "label": "Emme yolunda yağ normaldir",
+            "explain": "Birikme normal değildir."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Yakıttan gelmiş olabilir",
+            "explain": "Yakıt emme yoluna yağ birikintisi bırakmaz."
+          },
+          {
+            "verdict": "filtre",
+            "label": "Hava filtresinden gelmiş olabilir",
+            "explain": "Filtre yağ kaynağı değildir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 1,35 ve 0,95 bar senaryo okumalarıdır; istenen üreticinin hedefi değil, iki okuma arasındaki farktır. Hedef doldurma basıncı, şaft eksenel/radyal boşluk limitleri, yağ besleme basıncı ve turbo cıvatası torkları bilinçle VERİLMEDİ; hepsi araca ve turbo tipine özgüdür.",
+    "kapsam": "Şaft boşluğunu hissetmek el işidir; uygulama neyin niçin kontrol edildiğini öğretir, hissi öğretemez. Turbo revizyonu (balans, kartuş değişimi) tezgâh işidir ve bu dersin kapsamı dışındadır.",
+    "reviewedByMechanic": false
+  }
+}

@@ -394,7 +394,7 @@
         {
           "id": "motor.emme-yalanci-hava",
           "title": "Emme manifoldu ve yalancı hava",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "vakum-kacagi",
             "duman-makinesi"
@@ -404,7 +404,7 @@
         {
           "id": "motor.gaz-kelebegi",
           "title": "Gaz kelebeği, kurum ve adaptasyon",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "kurum",
             "ogrenme"
@@ -414,7 +414,7 @@
         {
           "id": "motor.turbo",
           "title": "Turbo: çalışma, yatak aşınması ve yağ kaçağı",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "saft-boslugu",
             "yag-besleme"
@@ -424,7 +424,7 @@
         {
           "id": "motor.vnt-basinc",
           "title": "VNT kanatları ve basınç kontrolü",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "degisken-kanat",
             "hedef-gercek-basinc"
@@ -434,7 +434,7 @@
         {
           "id": "motor.gdi-supap-kurumu",
           "title": "GDI: emme supabı kurumu",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "endoskop",
             "ceviz-kabugu"

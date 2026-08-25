@@ -1,0 +1,367 @@
+{
+  "id": "motor.vnt-basinc",
+  "area": "motor-mekanik",
+  "stage": 7,
+  "title": "VNT Kanatları ve Doldurma Basıncının Kontrolü",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 30,
+  "job": {
+    "vehicle": "Binek, sıra 4 turbo dizel, 189.000 km",
+    "complaint": "Bazen çekiyor, bazen çekmiyor. Arıza lambası yanıp sönüyor, bir süre sonra kendiliğinden geçiyor.",
+    "history": "Yakıt filtresi yeni değişmiş. Şehir içi kısa mesafe kullanılıyor.",
+    "ustaNotu": "Değişken bir şikâyet, değişken bir sebep arar. Sabit bozuk olan bir parça, bazen çalışmaz."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.turbo",
+    "motor.emme-yalanci-hava"
+  ],
+  "learningGoals": [
+    "Değişken kanatlı turbonun ne yaptığını ve kumanda zincirini görmek",
+    "Hedef ile gerçekleşen basınç arasındaki farkı yön olarak okumak (az mı fazla mı)",
+    "Kurumla sıkışan bir mekanizmanın neden değişken belirti verdiğini anlamak"
+  ],
+  "safety": [
+    {
+      "rule": "Aktüatör kolu motor çalışırken elle tutulmaz",
+      "why": "Kumanda kolu beyin tarafından hareket ettirilir ve hareketi güçlüdür; parmak mekanizmanın arasında kalabilir. Ayrıca bölge sıcaktır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Yol testi trafiğe uygun ve yasal hızda yapılır",
+      "why": "Doldurma basıncı yükte okunur ve bu bir yol testi gerektirir. Cihaza bakan bir sürücü yolu görmez; okuma ikinci kişiye yaptırılır ya da kayıt alınıp sonra incelenir.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.teshis-cihazi",
+      "label": "Teşhis cihazı (canlı veri ve kayıt)",
+      "required": true
+    },
+    {
+      "id": "tool.vakum-pompasi",
+      "label": "Elle vakum pompası",
+      "required": true
+    },
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Şikâyet değişken: bazen çekiyor, bazen çekmiyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vnt-aktuator",
+        "question": "Nereden başlanır?",
+        "options": [
+          {
+            "label": "Canlı veriyle yol testi: hedef ve gerçekleşen doldurma basıncı kaydedilir, şikâyetin çıktığı anla eşleştirilir",
+            "verdict": "canli-veri",
+            "correct": true,
+            "explain": "Değişken bir arızayı atölyede rölantide yakalamak zordur; ortaya çıktığı koşulda kayıt almak gerekir. Hedef ve gerçekleşen basıncı yan yana kaydetmek iki şeyi birden verir: sistemin ne istediğini ve ne alabildiğini. Aradaki farkın YÖNÜ de bilgidir — gerçekleşen hedefin altındaysa basınç kurulamıyordur, üstündeyse kontrol edilemiyordur ve bu ikisi zıt sebeplere işaret eder. Kayıt olmadan yapılan her yorum tahmindir."
+          },
+          {
+            "label": "Turbo değiştirilir, en olası sebep odur",
+            "verdict": "turbo-degistir",
+            "explain": "Değişken bir belirti, tamamen bitmiş bir parçaya pek uymaz. Üstelik turbo bu listenin en pahalı kalemidir."
+          },
+          {
+            "label": "Hata kodu silinir, tekrar edip etmediğine bakılır",
+            "verdict": "kod-sil",
+            "explain": "Kod silmek bir teşhis adımı değildir; kaydı silip aynı yerden başlamaktır."
+          },
+          {
+            "label": "Bu iş bende değil, ustayı çağırırım",
+            "verdict": "usta-cagir",
+            "explain": "Ustayı çağırmak bir yetenektir, kaçış değil. Burada henüz kayıt bile alınmadı; canlı veriyle yol testi çırağın yapabileceği ve arızayı yarıya indiren bir adımdır. Bu işin gerçek sınırı turbonun içine girmek, kartuş ve balans işidir — orası tezgâh işidir ve orada durmamak hata olur; burada durmak ise öğrenmemektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Arıza ne zaman çıkıyorsa ölçüm orada alınır."
+    },
+    {
+      "id": 2,
+      "instruction": "Kılavuzdan sistemi öğreniyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.turbo",
+        "question": "Değişken kanatlı turbo ne yapar?",
+        "options": [
+          {
+            "label": "Türbin girişindeki kanatların açısını değiştirerek düşük devirde gazı hızlandırır; böylece basınç erken kurulur",
+            "verdict": "kanat-acisi",
+            "correct": true,
+            "explain": "Sabit geometrili bir turbo, düşük devirde egzoz gazı az olduğu için geç uyanır — buna gecikme denir. Değişken kanatlar bu sorunu çözer: düşük devirde kanatlar kısılır, geçen gazın hızı artar ve türbin erken döner; yüksek devirde açılır, aşırı basınç engellenir. Yani kanatlar hem gaz pedalına cevabı hem üst sınırı yönetir. Bu mekanizma egzoz akışının içindedir — yani kurumun tam ortasında çalışır ve sıkışması en sık görülen arızasıdır."
+          },
+          {
+            "label": "Kompresör tarafındaki kanatları değiştirir",
+            "verdict": "kompresor-kanat",
+            "explain": "Değişken geometri türbin tarafındadır; kompresör çarkı sabittir."
+          },
+          {
+            "label": "Fazla basıncı dışarı atar",
+            "verdict": "wastegate",
+            "explain": "Onu wastegate yapar ve sabit geometrili turbolarda bulunur; VNT bunu kanat açısıyla halleder."
+          },
+          {
+            "label": "Turbonun devrini elektrikle sınırlar",
+            "verdict": "elektrikle",
+            "explain": "Şaft devri mekanik olarak akışla belirlenir; elektrikli kumanda yalnız kanat konumunu ayarlar."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Yol testi kaydı geldi: yükte beyin 1,45 bar hedefliyor, gerçekleşen 0,95 bar. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.turbo",
+        "unit": "bar",
+        "acceptRange": [
+          0.48,
+          0.52
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Hedeften gerçekleşeni çıkar. Farkın işareti de bilgi: eksi mi artı mı?",
+      "teachingNote": "Gerçekleşen hedefin ALTINDAysa sistem istediği basıncı kuramıyordur: kanatlar açık kalmış olabilir, kaçak olabilir, egzoz kısıtlı olabilir. ÜSTÜNDEyse basıncı sınırlayamıyordur: kanatlar kapalı sıkışmıştır ve beyin genellikle güvenlik için gücü keser — 'bazen çekmiyor' şikâyetinin bir kaynağı budur. Aynı sayı, işaretine göre iki zıt arızayı gösterir. Buradaki 1,45 ve 0,95 bar senaryo okumalarıdır."
+    },
+    {
+      "id": 4,
+      "instruction": "Motor soğuk. Aktüatörü elle vakum pompasıyla çalıştırıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vnt-aktuator",
+        "question": "Bu deneme neyi ayırır?",
+        "options": [
+          {
+            "label": "Mekanizmanın serbest hareket edip etmediğini: kol tam strok gidip geri dönüyorsa mekanik taraf sağlam, takılıyorsa kanatlar kurumla sıkışmıştır",
+            "verdict": "mekanik-mi-kumanda-mi",
+            "correct": true,
+            "explain": "Kumanda zinciri üç halkadır: beyin, aktüatör, kanatlar. Elle vakum vermek beyni devreden çıkarır ve geriye iki halka bırakır. Kol tam strok gidiyor ve yayla geri dönüyorsa mekanik taraf sağlamdır; sorun kumanda ya da beslemededir. Takılıyor, yarım kalıyor ya da geri dönmüyorsa kanatlar kurumla sıkışmış demektir. Bu tek deneme, pahalı bir parçayı suçlamadan önce zinciri ikiye böler ve hiçbir şey sökmez."
+          },
+          {
+            "label": "Turbonun şaft boşluğunu",
+            "verdict": "saft-boslugu",
+            "explain": "Şaft boşluğu ayrı bir kontroldür ve kompresör tarafından yapılır."
+          },
+          {
+            "label": "Yakıt basıncını",
+            "verdict": "yakit",
+            "explain": "Yakıt tarafı ayrı bir devredir."
+          },
+          {
+            "label": "Hiçbir şeyi; motor çalışmadan anlaşılmaz",
+            "verdict": "anlasilmaz",
+            "explain": "Tersine, motor çalışmadan yapılabilen en değerli denemelerden biridir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Kol yarı yolda takılıyor ve tam strok gitmiyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vnt-aktuator",
+        "question": "Belirtinin neden değişken olduğu şimdi anlaşılıyor mu?",
+        "options": [
+          {
+            "label": "Evet: kurumla sıkışan mekanizma bazen hareket eder bazen etmez; sıcaklık, kurum miktarı ve yük değiştikçe davranışı da değişir",
+            "verdict": "sikisma-degisken",
+            "correct": true,
+            "explain": "Tamamen kırılmış bir parça her zaman bozuktur; sıkışmış bir mekanizma ise bazen kurtulur. Motor ısındıkça genleşme değişir, kurum bir yerinden kopar, yük değiştikçe kola binen kuvvet değişir — aynı araç sabah çeker, öğleden sonra çekmez. Şikâyetin değişken olması bu yüzden tesadüf değil, teşhisin parçasıdır: 'bazen' diyen her şikâyet, sabit bozuk bir parçadan çok sıkışan, ısıyla değişen ya da temas kaybeden bir şeyi düşündürür."
+          },
+          {
+            "label": "Hayır, değişken belirti her zaman elektrikseldir",
+            "verdict": "elektriksel",
+            "explain": "Elektriksel temas sorunları da değişkendir, doğru; ama mekanik sıkışma da aynı imzayı verir ve burada elle sınandı."
+          },
+          {
+            "label": "Hayır, sıkışma sabit bir arızadır",
+            "verdict": "sabit",
+            "explain": "Sıkışma sıcaklık ve yükle değişir; sabit değildir."
+          },
+          {
+            "label": "Hayır, sebep yakıt kalitesidir",
+            "verdict": "yakit-kalitesi",
+            "explain": "Yakıt kalitesi kurum oluşumunu etkileyebilir ama bugünkü değişkenliği mekanizmanın durumu açıklıyor."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Kurumun neden bu kadar biriktiğini soruyorsun. Araç şehir içi kısa mesafe kullanılıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.egzoz-manifoldu",
+        "question": "Kullanım biçimi neyi değiştirir?",
+        "options": [
+          {
+            "label": "Kısa mesafede egzoz sıcaklığı yükselmez; kurum yanmaz ve mekanizmada birikir",
+            "verdict": "kisa-mesafe",
+            "correct": true,
+            "explain": "Kurum sıcaklıkla yanar. Motorun ve egzoz yolunun tam sıcaklığa ulaşamadığı kısa yolculuklarda kurum birikmeye devam eder ve hareketli her mekanizmayı — VNT kanatlarını, EGR'yi, DPF'yi — yavaş yavaş kilitler. Bu, arızanın teknik sebebi kadar kullanım sebebidir ve müşteriye söylenmesi gerekir: aynı araç aynı şekilde kullanılırsa temizlenen mekanizma yeniden kilitlenir. Usta yalnız parçayı değil, arızanın koşulunu da teslim eder."
+          },
+          {
+            "label": "Bir şey değiştirmez, kurum her araçta aynı birikir",
+            "verdict": "fark-etmez",
+            "explain": "Sıcaklık ve yük profili kurum birikimini doğrudan belirler."
+          },
+          {
+            "label": "Kısa mesafede motor daha az kurum yapar",
+            "verdict": "daha-az",
+            "explain": "Tersi: tam ısınmayan motorda yanma daha kötüdür ve kurum artar."
+          },
+          {
+            "label": "Yalnız yakıt tüketimini etkiler",
+            "verdict": "yakit-tuketimi",
+            "explain": "Tüketimi de etkiler ama buradaki asıl sonuç mekanizmanın kilitlenmesidir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Karar verilecek: temizlik mi, değişim mi?",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.turbo",
+        "question": "Karar neye göre verilir?",
+        "options": [
+          {
+            "label": "Şaft boşluğu ve kanat aşınması ölçülür: mekanizma sağlam ve yalnız kurumluysa temizlik, boşluk limit dışıysa ya da kanatlar aşınmışsa değişim",
+            "verdict": "olcuye-gore",
+            "correct": true,
+            "explain": "Temizlik ucuzdur ama aşınmış bir mekanizmayı geri getirmez; değişim kesindir ama kurumlu ama sağlam bir turboda israftır. Kararı ölçü verir: şaft boşluğu limit içindeyse ve kanatlar aşınmamışsa temizlik gerçek bir seçenektir. Aksi hâlde temizlik birkaç bin kilometre sürer ve müşteri iki kez öder. Hangi yol seçilirse seçilsin kullanım biçimi de anlatılır, yoksa iki yol da aynı yere çıkar."
+          },
+          {
+            "label": "Her zaman temizlik denenir, tutmazsa değişilir",
+            "verdict": "once-temizlik",
+            "explain": "Ölçüm limit dışı çıkmışsa temizlik zaman ve para kaybıdır; müşteriye iki kez ödetmektir."
+          },
+          {
+            "label": "Her zaman değişim yapılır, temizlik tutmaz",
+            "verdict": "hep-degisim",
+            "explain": "Sağlam ama kurumlu bir mekanizmada temizlik gerçek bir seçenektir ve çok daha ucuzdur."
+          },
+          {
+            "label": "Müşterinin bütçesine göre",
+            "verdict": "butceye-gore",
+            "explain": "Bütçe seçimi etkiler ama kararı ölçüm kurar; müşteriye seçenekler ölçümle birlikte sunulur."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Bazen oluyor bazen olmuyordu, siz nasıl buldunuz?'",
+    "options": [
+      {
+        "label": "Arızayı ortaya çıktığı yerde kaydettik: yol testinde beynin istediği basınçla gerçekleşeni yan yana aldık, arada belirgin fark vardı. Sonra kumanda kolunu elle çalıştırdık, yarı yolda takılıyordu — kanatlar kurumla sıkışmış. Bazen olmasının sebebi de bu: sıkışan mekanizma ısıya ve yüke göre bazen kurtuluyor. Bir de kullanım biçimi önemli, kısa mesafede kurum yanmıyor",
+        "verdict": "kayit-ve-elle-deneme",
+        "correct": true,
+        "explain": "İki adım anlatılıyor ve ikisi de somut: kayıt (ne istendi, ne oldu) ve elle deneme (mekanizma serbest mi). Sonra 'bazen' sorusunun cevabı veriliyor — müşterinin en çok merak ettiği şey buydu. Kullanım uyarısı da arızanın tekrarını önlüyor."
+      },
+      {
+        "label": "Cihaz gösterdi",
+        "verdict": "cihaz-gosterdi",
+        "explain": "Cihaz veri gösterir, teşhis göstermez. Bu cevap yapılan işi görünmez kılıyor."
+      },
+      {
+        "label": "Tecrübeyle bildik",
+        "verdict": "tecrube",
+        "explain": "Tecrübe nereye bakacağını söyler, kanıtı ölçüm verir. Müşteriye anlatılacak şey kanıttır."
+      },
+      {
+        "label": "Turbo eskimiş, hepsi böyle olur",
+        "verdict": "hepsi-boyle",
+        "explain": "Genelleme teşhisin yerine geçmez ve bu araçta ölçüm başka bir şey söylüyor."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Gerçekleşen doldurma basıncı hedefin ÜSTÜNDEyse ne düşünülür?",
+        "a": "sinirlanamiyor",
+        "options": [
+          {
+            "verdict": "sinirlanamiyor",
+            "label": "Sistem basıncı sınırlayamıyordur; kanatlar kapalı sıkışmış olabilir ve beyin güvenlik için gücü keser",
+            "explain": "Farkın yönü zıt sebepleri ayırır: altındaysa kuramıyor, üstündeyse sınırlayamıyor."
+          },
+          {
+            "verdict": "kacak",
+            "label": "Emme yolunda kaçak vardır",
+            "explain": "Kaçak basıncı düşürür, yükseltmez."
+          },
+          {
+            "verdict": "filtre",
+            "label": "Hava filtresi tıkalıdır",
+            "explain": "Kısıtlama basıncı düşürür."
+          },
+          {
+            "verdict": "normal",
+            "label": "Normaldir",
+            "explain": "Beyin hedefin üstünü genellikle arıza sayar ve gücü kısar."
+          }
+        ]
+      },
+      {
+        "q": "Aktüatör koluna elle vakum verilip hareketi izlenmesi neyi ayırır?",
+        "a": "mekanik-kumanda",
+        "options": [
+          {
+            "verdict": "mekanik-kumanda",
+            "label": "Mekanik tarafı kumanda tarafından ayırır: kol tam strok gidiyorsa mekanizma serbesttir",
+            "explain": "Beyin devreden çıkar, geriye iki halka kalır ve hiçbir şey sökülmez."
+          },
+          {
+            "verdict": "saft",
+            "label": "Şaft boşluğunu ölçer",
+            "explain": "Şaft boşluğu kompresör tarafından ayrıca kontrol edilir."
+          },
+          {
+            "verdict": "kacak",
+            "label": "Emme kaçağını bulur",
+            "explain": "Kaçak duman makinesiyle aranır."
+          },
+          {
+            "verdict": "hicbir",
+            "label": "Bir şey ayırmaz",
+            "explain": "Motor çalışmadan yapılabilen en değerli denemelerden biridir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 1,45 ve 0,95 bar senaryo okumalarıdır; istenen üreticinin hedefi değil, iki okuma arasındaki farktır. Hedef doldurma basıncı, kabul edilebilir sapma, aktüatör strok ölçüsü ve vakum değerleri bilinçle VERİLMEDİ; hepsi araca ve turbo tipine özgüdür.",
+    "kapsam": "Turbonun içine girmek, kartuş değişimi ve balans tezgâh işidir ve bu dersin kapsamı dışındadır. Emisyon sistemini iptal etmek de kapsam dışıdır ve ayrı bir derste sınır olarak işlenir.",
+    "reviewedByMechanic": false
+  }
+}

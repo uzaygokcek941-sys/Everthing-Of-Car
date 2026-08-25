@@ -276,11 +276,14 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
      `motor.karter-havalandirma`, `motor.yag-tuketimi`, `motor.yag-kacagi`
    - **Aşama 6 (Soğutma) tamam**: `motor.su-pompasi`,
      `motor.radyator-fan-kapak`, `motor.asiri-isinma`
+   - **Aşama 7 (Emme ve turbo) tamam**: `motor.emme-yalanci-hava`,
+     `motor.gaz-kelebegi`, `motor.turbo`, `motor.vnt-basinc`,
+     `motor.gdi-supap-kurumu`
    Her ders yazıldıktan sonra `web/scripts/ders-oyna.mjs` ile tarayıcıda
    baştan sona oynanıyor. Soğutma dersleri için sahneye beş yeni parça
    üretildi (su pompası, kasnak, alt hortum, fan, fan müşürü) ve radyatör
    nihayet `part.radyator` olarak eşlendi — ayrıntı `docs/3B-VARLIKLAR.md`.
-   Sıradaki blok: aşama 7 (Emme ve turbo), sonra 8 (Egzoz ve emisyon)
+   Sıradaki blok: aşama 8 (Egzoz ve emisyon)
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar
