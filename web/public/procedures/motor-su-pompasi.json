@@ -1,0 +1,353 @@
+{
+  "id": "motor.su-pompasi",
+  "area": "motor-mekanik",
+  "stage": 6,
+  "title": "Su Pompası: Sızdırma Deliği, Boşluk ve Uğultu",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 26,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 155.000 km",
+    "complaint": "Motorun ön tarafından uğultu geliyor. Bir de arada su eksiliyor, altında iz yok.",
+    "history": "Triger kayışı hiç değişmemiş görünüyor; bakım defterinde kayıt yok.",
+    "ustaNotu": "Ön taraftan gelen uğultunun üç adayı var. Kayışı sökmeden hangisi olduğunu söyleyemezsin."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.sogutma-bakim",
+    "motor.termostat"
+  ],
+  "learningGoals": [
+    "Su pompasının tahrik yolunu bulmak ve bunun onarımın kapsamını nasıl değiştirdiğini görmek",
+    "Sızdırma deliğini bir arıza değil, tasarlanmış bir uyarı olarak okumak",
+    "Ön taraftan gelen uğultunun kaynağını kayış sökülü deneme ile daraltmak"
+  ],
+  "safety": [
+    {
+      "rule": "Soğutma sistemi sıcakken açılmaz",
+      "why": "Sistem basınç altındadır ve kaynama noktası bu basınçla yükseltilmiştir. Kapak açıldığı anda basınç düşer, su o anda kaynar ve buhar olarak yüzе fışkırır. Bu, atölyedeki en yaygın ağır yanık sebebidir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Motor çalışırken kayış ve kasnak bölgesine el sokulmaz",
+      "why": "Uğultu dinlerken el o bölgeye yaklaşır. Dönen kasnak parmağı bir anda çeker; kayış koruyucusu bunun için vardır ve sökülüyse motor durdurulur.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.dinleme-cubugu",
+      "label": "Dinleme çubuğu (stetoskop)",
+      "required": true
+    },
+    {
+      "id": "tool.lokma-10",
+      "label": "10 mm lokma",
+      "required": true
+    },
+    {
+      "id": "tool.circir",
+      "label": "Cırcır kolu",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kaputu açtın. Pompayı bulmadan önce kılavuzdan bir şey öğrenmen gerekiyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.su-pompasi",
+        "question": "Neden önce pompanın tahrik yoluna bakılır?",
+        "options": [
+          {
+            "label": "Triger kayışıyla mı yoksa aksesuar kayışıyla mı döndüğü, işin kapsamını baştan değiştirir",
+            "verdict": "tahrik-yolu",
+            "correct": true,
+            "explain": "Aksesuar kayışıyla dönen bir pompa yarım saatlik iştir: kayış gevşetilir, pompa sökülür. Triger kayışıyla dönen pompaya ulaşmak için zaman ayar takımının açılması gerekir — ve orası açıldıysa kayış, gergi ve rulmanlar da birlikte değişir, çünkü ikinci kez açmanın maliyeti parçaların toplamından yüksektir. Aynı arıza, tahrik yoluna göre iki farklı iştir ve müşteriye söylenecek fiyat da öyle."
+          },
+          {
+            "label": "Fark etmez, pompa pompadır",
+            "verdict": "fark-etmez",
+            "explain": "Parça aynı, iş aynı değil. Erişim yolu bu işte parçanın kendisinden pahalıdır."
+          },
+          {
+            "label": "Yalnız parça numarasını bulmak için",
+            "verdict": "parca-no",
+            "explain": "Parça numarası da lazım ama asıl bilgi erişim yoludur; kapsamı o belirler."
+          },
+          {
+            "label": "Kayış tipini öğrenip yedek almak için",
+            "verdict": "yedek",
+            "explain": "Yedek almak sonucudur; önce hangi takımın açılacağına karar verilir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Aynı parça, iki farklı erişim yolu. Hangisi olduğu fiyatı da süreyi de belirler."
+    },
+    {
+      "id": 2,
+      "instruction": "Pompanın gövdesinde küçük bir delik var ve etrafında kurumuş beyazımsı iz görünüyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.su-pompasi",
+        "question": "Bu delik nedir ve iz ne anlatır?",
+        "options": [
+          {
+            "label": "Sızdırma deliğidir: keçe kaçırdığında suyu rulmandan uzağa atar. Etrafındaki iz, keçenin bittiğini söyler",
+            "verdict": "sizdirma-deligi",
+            "correct": true,
+            "explain": "Delik bir kusur değil, tasarımdır. Keçe sızdırmaya başladığında su rulmanın içine gitmesin diye dışarı yönlendirilir; böylece pompa bir süre daha döner ve sana haber verir. Deliği macunla kapatmak ya da 'ıslak, ama akmıyor' deyip geçmek bu haberi susturmaktır — sonrası rulman ve rulman sonrası kayış demektir. Beyazımsı iz kurumuş antifrizdir; damla görülmese de kaçak olduğunu gösterir."
+          },
+          {
+            "label": "İmalat deliğidir, bir anlamı yoktur",
+            "verdict": "imalat",
+            "explain": "Her deliğin bir işi vardır. Bu deliğin işi haber vermektir."
+          },
+          {
+            "label": "Yağ boşaltma deliğidir",
+            "verdict": "yag",
+            "explain": "Su pompasının yağ devresiyle bağı yoktur; delik soğutma suyu içindir."
+          },
+          {
+            "label": "Kaçak varsa macunla kapatılır",
+            "verdict": "macun",
+            "explain": "Kapatılan delik suyu rulmana yönlendirir ve pompayı hızla bitirir. Bu, uyarı lambasını sökmeye benzer."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Kaybı sayıya bağlıyorsun. Pazartesi genleşme kabında 1,8 litre vardı; cuma günü 1,2 litre ölçtün. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.genlesme-deposu",
+        "unit": "litre",
+        "acceptRange": [
+          0.55,
+          0.65
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "İlk okumadan ikinci okumayı çıkar.",
+      "teachingNote": "Su kaybı da yağ kaybı gibi hızıyla anlam kazanır. Haftada bu kadar kaybeden bir sistem, sürücü fark etmeden birkaç hafta içinde motoru susuz bırakabilir. Onarımdan sonra aynı ölçüm tekrarlanır; sabit kalmıyorsa iş bitmemiştir. Buradaki 1,8 ve 1,2 litre senaryo okumalarıdır; kabın kademe işaretleri ve sistemin hacmi araca özgüdür."
+    },
+    {
+      "id": 4,
+      "instruction": "Uğultuyu dinliyorsun. Ön tarafta üç aday var: su pompası, gergi rulmanı ve alternatör rulmanı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gergi-rulmani",
+        "question": "Kaynak nasıl daraltılır?",
+        "options": [
+          {
+            "label": "Motor durdurulup aksesuar kayışı sökülür, kısa süreli çalıştırılıp ses hâlâ var mı diye bakılır; sonra her kasnak elle çevrilir",
+            "verdict": "kayis-sokulu-deneme",
+            "correct": true,
+            "explain": "Kayış sökülüyken ses sürüyorsa kaynak kayışın döndürmediği bir yerdedir; kesiliyorsa kayışın döndürdüğü üç parçadan biridir. Bu tek deneme adayların yarısını eler ve hiçbir parça sökmez. Ardından her kasnak elle çevrilir: pürüz, takılma ya da eksenel boşluk hangi rulmanın bittiğini söyler. Dinleme çubuğu bunu doğrular. Kayış sökülü çalıştırma kısa tutulur — su pompası da o kayışla dönüyorsa motor o sırada soğutulmuyordur."
+          },
+          {
+            "label": "Dinleme çubuğuyla tek tek dinlenir, yeterlidir",
+            "verdict": "yalniz-dinleme",
+            "explain": "Dinleme çubuğu iyi bir araçtır ama ön taraftaki sesler gövdeden yayılır ve komşu parçadan da duyulur. Eleyici deneme onu tamamlar."
+          },
+          {
+            "label": "En eski parça hangisiyse odur",
+            "verdict": "en-eski",
+            "explain": "Yaş bir olasılık verir, teşhis etmez."
+          },
+          {
+            "label": "Üçü birden değiştirilir",
+            "verdict": "ucu-birden",
+            "explain": "Bazen makul olabilir ama karar ölçümden sonra ve müşteriye söylenerek verilir; teşhis yerine geçmez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Kaynak pompa çıktı. Pompanın gövde cıvatalarını sök.",
+      "interaction": {
+        "type": "unscrew",
+        "target": "part.su-pompasi",
+        "count": 6,
+        "turns": 4,
+        "tool": "tool.lokma-10"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Cıvataları sırayla ve kademeli gevşet. Sökülen cıvataları boylarına göre diz: hepsi aynı boyda olmayabilir.",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Bu cıvatalar 10 mm ve düşük torkludur; yakın ölçüde bir lokma başını kolayca yuvarlar. Yuvarlanmış bir pompa cıvatası, alüminyum gövdeye gömülü hâlde ekstraktör işine döner.",
+        "agirlik": "pahali"
+      },
+      "teachingNote": "Sökülen pompanın kendisi de bir belgedir: kanatlarında aşınma ya da korozyon varsa suyun kimyasal olarak yorulduğunu, rulmanda boşluk varsa sesin doğrulandığını gösterir."
+    },
+    {
+      "id": 6,
+      "instruction": "Kılavuza baktın: bu motorda pompa triger kayışıyla dönüyor ve takım şu an açık.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.triger-kayisi",
+        "question": "Ne birlikte değişir ve neden?",
+        "options": [
+          {
+            "label": "Kayış, gergi ve varsa kılavuz rulmanları birlikte değişir; takımı ikinci kez açmanın maliyeti bu parçaların toplamından yüksektir",
+            "verdict": "takim-birlikte",
+            "correct": true,
+            "explain": "Bu bir satış değil, aritmetiktir: erişim işçiliği bir kez ödenir. Altı ay sonra gergi rulmanı öttüğünde aynı takım yeniden açılacak ve müşteri işçiliği ikinci kez ödeyecektir. Üstelik kullanılmış bir kayış yeniden gerildiğinde aynı davranmaz. Bu yüzden usta bu işi 'pompa değişimi' diye değil 'zaman ayar takımı yenilemesi' diye fiyatlar ve sebebini söyler."
+          },
+          {
+            "label": "Yalnız pompa değişir, kayış sağlamsa dokunulmaz",
+            "verdict": "yalniz-pompa",
+            "explain": "Kayış sağlam görünebilir ama sökülüp yeniden takılan bir kayış aynı kayış değildir ve erişim maliyeti zaten ödenmiştir."
+          },
+          {
+            "label": "Kayış değişir ama gergiye dokunulmaz",
+            "verdict": "gergiye-dokunma",
+            "explain": "Gergi rulmanı kayışla aynı ömrü paylaşır; biri değişip diğeri kalırsa zayıf halka gergi olur."
+          },
+          {
+            "label": "Müşteri isterse değişir",
+            "verdict": "musteri-isterse",
+            "explain": "Müşteri karar verir ama kararı verebilmesi için sebebin anlatılması gerekir; anlatmamak seçim sunmak değildir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Pompa takıldı, sistem dolduruluyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.ust-hortum",
+        "question": "Doldurmada neye dikkat edilir?",
+        "options": [
+          {
+            "label": "Havanın tam alınması: sistem üreticinin tarif ettiği usulle doldurulur, motor ısıtılıp seviye tekrar kontrol edilir",
+            "verdict": "hava-alma",
+            "correct": true,
+            "explain": "Kapalı devrede kalan hava bir kilit oluşturur; su dolaşmaz, ısı iğnesi oynak davranır ve kalorifer kesik üfler. En kötüsü, gösterge normal görünürken motorun bir bölgesinin susuz kalmasıdır. Modern sistemlerin çoğu vakumla ya da belirli bir sırayla doldurulur ve bu sıra kılavuzdadır. Termostat açılana kadar beklenip seviyenin tekrar kontrol edilmesi işin son adımıdır, ekstra değil."
+          },
+          {
+            "label": "Kabı ağzına kadar doldurmak",
+            "verdict": "agzina-kadar",
+            "explain": "Genleşme kabının işareti vardır; fazlası ısınınca taşar ve sistemi kendi kendine boşaltır."
+          },
+          {
+            "label": "Su ile doldurup sonra antifriz eklemek",
+            "verdict": "once-su",
+            "explain": "Karışım oranı donma ve kaynama noktasını belirler; gelişigüzel eklenen su oranı bozar ve korozyon korumasını düşürür."
+          },
+          {
+            "label": "Doldurup teslim etmek, hava kendiliğinden çıkar",
+            "verdict": "kendiliginden",
+            "explain": "Bir kısmı çıkar, bir kısmı kalır. Kalan hava genellikle en yüksek noktada, yani en kritik yerde toplanır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Uğultu için gelmiştim, siz kayış da değiştirmişsiniz. Neden?'",
+    "options": [
+      {
+        "label": "Uğultunun kaynağı su pompasıydı ve bu motorda pompayı triger kayışı döndürüyor; ona ulaşmak için zaman ayar takımını açmak gerekti. Takım açıkken kayış ve gergiyi de yenilemek, altı ay sonra aynı işçiliği ikinci kez ödememek demek. Su kaybını da ölçtük, artık sabit",
+        "verdict": "kapsam-gerekce",
+        "correct": true,
+        "explain": "Müşterinin sorusu haklı: gelmediği bir iş için para ödemiş. Cevap işçiliğin aritmetiğini anlatıyor — parça satmak değil, ikinci bir sökümü önlemek. Sonunda 'ölçtük, sabit' demek de işin doğrulandığını gösteriyor."
+      },
+      {
+        "label": "Zaten değişmesi gerekiyordu",
+        "verdict": "zaten-gerekiyordu",
+        "explain": "Doğru olabilir ama sebebi anlatmıyor. Müşteri neden bugün gerektiğini bilmek ister."
+      },
+      {
+        "label": "Kayış çok eskiydi, riskliydi",
+        "verdict": "eski-riskli",
+        "explain": "Eksik: asıl gerekçe erişim maliyetidir. Yaş tek başına ikna edici değildir ve ölçülmüş bir şey de değildir."
+      },
+      {
+        "label": "Standart uygulamamız böyle",
+        "verdict": "standart",
+        "explain": "Kural gibi sunulan bir gerekçe, gerekçe değildir. Müşteriye sebep anlatılır, politika değil."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Su pompasındaki sızdırma deliğinin etrafında kurumuş iz varsa bu ne demektir?",
+        "a": "kece-bitti",
+        "options": [
+          {
+            "verdict": "kece-bitti",
+            "label": "Keçe kaçırmaya başlamıştır; delik suyu rulmandan uzağa atarak haber vermektedir",
+            "explain": "Delik tasarlanmış bir uyarıdır; kapatılırsa su rulmana gider ve pompa hızla biter."
+          },
+          {
+            "verdict": "normal",
+            "label": "Normaldir, her pompada olur",
+            "explain": "Delik her pompada vardır ama etrafındaki iz normal değildir."
+          },
+          {
+            "verdict": "kapat",
+            "label": "Delik macunla kapatılmalıdır",
+            "explain": "Kapatmak uyarıyı susturur ve arızayı hızlandırır."
+          },
+          {
+            "verdict": "yag",
+            "label": "Yağ kaçağıdır",
+            "explain": "Su pompasının yağ devresiyle bağı yoktur."
+          }
+        ]
+      },
+      {
+        "q": "Triger kayışıyla dönen bir su pompası değişirken neden kayış ve gergi de yenilenir?",
+        "a": "erisim",
+        "options": [
+          {
+            "verdict": "erisim",
+            "label": "Erişim işçiliği bir kez ödenir; takımı ikinci kez açmak parçaların toplamından pahalıdır",
+            "explain": "Karar aritmetiktir ve müşteriye sebebiyle anlatılır."
+          },
+          {
+            "verdict": "zorunlu",
+            "label": "Üretici zorunlu tutar",
+            "explain": "Kılavuz tavsiye edebilir ama gerekçe erişim maliyetidir."
+          },
+          {
+            "verdict": "satis",
+            "label": "Servisin satışını artırmak için",
+            "explain": "Böyle sunulursa haksız olur; gerekçe teknik ve ekonomiktir."
+          },
+          {
+            "verdict": "gerekmez",
+            "label": "Gerekmez, yalnız pompa değişir",
+            "explain": "Sökülüp yeniden gerilen kayış aynı kayış değildir ve zayıf halka orada kalır."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 1,8 ve 1,2 litre senaryo okumalarıdır; istenen üreticinin kabul sınırı değil, iki okuma arasındaki farktır. Sistem hacmi, antifriz karışım oranı, pompa cıvatası sıkma torku ve kayış gerginlik değeri bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Kayış sökülü deneme ve elle kasnak çevirme el hissi gerektirir; uygulama sırayı ve gerekçeyi öğretir, hissi öğretemez.",
+    "reviewedByMechanic": false
+  }
+}

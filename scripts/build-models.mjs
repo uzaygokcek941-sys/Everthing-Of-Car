@@ -154,6 +154,15 @@ const MODELLER = {
     ["radyator_tapasi", cyl(0.014, 0.022, 10), [0.22, 0.292, 0.62], "celik"],
     ["genlesme_deposu", box(0.16, 0.22, 0.14), [0.38, 0.66, 0.48], "plastik"],
 
+    // Soğutma devresinin dolaşım tarafı. Su pompası bloğun ön yüzünde ve
+    // kayışla döner; alt hortum radyatörün altından pompaya döner. Fan
+    // radyatörle motor arasındadır — devrenin havası oradan geçer.
+    ["su_pompasi", cyl(0.055, 0.080, 20), [0.16, 0.56, 0.22], "dokum", EKSEN_Z],
+    ["su_pompasi_kasnagi", cyl(0.038, 0.024, 16), [0.16, 0.56, 0.28], "celik", EKSEN_Z],
+    ["alt_hortum", cyl(0.024, 0.32, 12), [0.16, 0.42, 0.43], "hortum", EKSEN_Z],
+    ["fan", cyl(0.190, 0.035, 24), [0, 0.52, 0.50], "plastik", EKSEN_Z],
+    ["fan_musuru", cyl(0.014, 0.030, 10), [0.26, 0.36, 0.60], "celik", EKSEN_Z],
+
     ["hava_filtre_kutusu", box(0.26, 0.16, 0.24), [0.34, 1.02, 0.06], "hava"],
     ["hava_filtresi", box(0.22, 0.040, 0.20), [0.34, 1.02, 0.06], "plastik"],
 

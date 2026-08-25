@@ -11,6 +11,14 @@
 //
 // Çalıştırma:  NODE_OPTIONS=--use-system-ca node scripts/fetch-assets.mjs
 // (Bu makinede TLS araya girme var; Node kendi CA deposuyla zinciri doğrulayamıyor.)
+//
+//   --ara <kelime>   Poly Haven'da model arar ve slug listesi basar. Yeni varlık
+//                    eklemeden önce burası: slug tahmin edilmez, aranır.
+//   --dogrula        Hiçbir şey indirmez; listedeki her slug gerçekten var mı bakar.
+//
+// Slug yanlışsa eskiden indirme yarıda kalıyor ve yarım bir vendor klasörü
+// bırakıyordu. Artık indirmeden önce hepsi doğrulanıyor: yanlış slug baştan
+// ve yüksek sesle patlar.
 
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -32,9 +40,24 @@ const VARLIKLAR = [
   ["modular_electric_cables", "Kablo demeti — elektrik alanının her dersinde geçiyor"],
 ];
 
+const ARG = process.argv.slice(2);
+const bayrak = (ad) => ARG.includes(ad);
+const deger = (ad) => ARG[ARG.indexOf(ad) + 1];
+
+/**
+ * Ağ hatası ile "böyle bir varlık yok" ayrı şeylerdir ve karıştırılırsa
+ * doğrulama yalan söyler: erişimi kapalı bir makinede bütün sluglar
+ * "yok" görünür. Fırlatılan hatanın `tur` alanı bu ayrımı taşır.
+ */
 async function json(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (e) {
+    throw Object.assign(new Error(`ağa ulaşılamadı: ${url} (${e.message})`), { tur: "ag" });
+  }
+  if (res.status === 404) throw Object.assign(new Error(`bulunamadı: ${url}`), { tur: "yok" });
+  if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { tur: "ag" });
   return res.json();
 }
 
@@ -44,6 +67,67 @@ async function indir(url, hedef) {
   await mkdir(dirname(hedef), { recursive: true });
   await writeFile(hedef, Buffer.from(await res.arrayBuffer()));
 }
+
+/** Arama: kelime slug, ad, kategori ya da etikette geçiyorsa listelenir. */
+async function ara(kelime) {
+  const k = kelime.toLocaleLowerCase("tr");
+  const hepsi = await json(`${API}/assets?type=models`);
+  const bulunan = Object.entries(hepsi).filter(([slug, v]) =>
+    [slug, v.name ?? "", ...(v.categories ?? []), ...(v.tags ?? [])]
+      .join(" ")
+      .toLocaleLowerCase("tr")
+      .includes(k),
+  );
+  console.log(`"${kelime}" için ${bulunan.length} model (toplam ${Object.keys(hepsi).length}):\n`);
+  for (const [slug, v] of bulunan) {
+    const yazar = Object.keys(v.authors ?? {}).join(", ") || "Poly Haven";
+    console.log(`  ${slug.padEnd(30)} ${(v.name ?? "").padEnd(28)} ${yazar}`);
+    console.log(`  ${"".padEnd(30)} ${(v.categories ?? []).join(", ")}`);
+  }
+  console.log("\nEklemek için: VARLIKLAR dizisine [slug, \"neden burada\"] satırı yaz.");
+}
+
+/** Doğrulama: listedeki her slug gerçekten var mı ve gltf'i var mı. */
+async function dogrula() {
+  let eksik = 0;
+  for (const [id, gerekce] of VARLIKLAR) {
+    try {
+      const dosyalar = await json(`${API}/files/${id}`);
+      const var_ = Boolean(dosyalar.gltf?.[COZUNURLUK]?.gltf);
+      console.log(`  ${var_ ? "OK      " : "GLTF YOK"} ${id.padEnd(28)} ${gerekce}`);
+      if (!var_) eksik++;
+    } catch (e) {
+      if (e.tur === "ag") {
+        console.log(`\nAğ kapalı: ${e.message}`);
+        console.log("Sluglar hakkında hiçbir şey söylenemez. İnternete açık bir makinede tekrar çalıştır.");
+        process.exit(2);
+      }
+      console.log(`  YOK     ${id.padEnd(28)} ${gerekce}`);
+      eksik++;
+    }
+  }
+  if (eksik) {
+    console.log(`\n${eksik} slug Poly Haven'da bulunamadı. İndirme yapılmadı.`);
+    process.exit(1);
+  }
+  console.log(`\n${VARLIKLAR.length} slug doğrulandı.`);
+}
+
+if (bayrak("--ara")) {
+  const kelime = deger("--ara");
+  if (!kelime) throw new Error("kullanım: node scripts/fetch-assets.mjs --ara <kelime>");
+  await ara(kelime);
+  process.exit(0);
+}
+
+if (bayrak("--dogrula")) {
+  await dogrula();
+  process.exit(0);
+}
+
+// İndirmeden önce hepsi doğrulanır: yarım kalan bir vendor klasörü, hiç
+// indirilmemiş olmasından kötüdür.
+await dogrula();
 
 const satirlar = [
   "# Üçüncü Taraf Varlıklar",

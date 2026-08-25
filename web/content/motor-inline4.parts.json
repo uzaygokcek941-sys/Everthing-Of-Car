@@ -47,7 +47,12 @@
     "part.termostat": "termostat",
     "part.termostat-kapagi": "termostat_kapagi",
     "part.hava-filtre-kutusu": "hava_filtre_kutusu",
-    "part.hava-filtresi": "hava_filtresi"
+    "part.hava-filtresi": "hava_filtresi",
+    "part.radyator": "radyator",
+    "part.su-pompasi": "su_pompasi",
+    "part.alt-hortum": "alt_hortum",
+    "part.fan": "fan",
+    "part.fan-musuru": "fan_musuru"
   },
   "_notes": {
     "file": "GLB public/ altındadır, buraya /models/... olarak yazılır. Boşsa uygulama yer tutucu motoru gösterir.",

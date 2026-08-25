@@ -352,7 +352,7 @@
         {
           "id": "motor.su-pompasi",
           "title": "Su pompası: sızdırma, boşluk ve uğultu",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "pompa-arizasi",
             "triger-tahriki"
@@ -362,7 +362,7 @@
         {
           "id": "motor.radyator-fan-kapak",
           "title": "Radyatör, fan ve basınç kapağı",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "tikaniklik",
             "fan-devresi",
@@ -373,7 +373,7 @@
         {
           "id": "motor.asiri-isinma",
           "title": "Aşırı ısınma teşhis ağacı",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "eleme-sirasi",
             "blok-testi"

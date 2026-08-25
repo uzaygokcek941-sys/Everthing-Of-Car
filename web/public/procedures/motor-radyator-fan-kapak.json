@@ -1,0 +1,351 @@
+{
+  "id": "motor.radyator-fan-kapak",
+  "area": "motor-mekanik",
+  "stage": 6,
+  "title": "Radyatör, Fan ve Basınç Kapağı: Isı Nereden Atılır",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 28,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 180.000 km",
+    "complaint": "Trafikte ısı iğnesi yukarı çıkıyor. Yolda giderken normal.",
+    "history": "Geçen yıl termostat değişmiş. Sahibi 'yine termostattır' diyor.",
+    "ustaNotu": "Müşteri teşhis koymuş, sen koymadın. 'Nerede ısınıyor' cevabı elinde: onu kullan."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.sogutma-bakim",
+    "motor.termostat"
+  ],
+  "learningGoals": [
+    "Isınmanın hangi koşulda çıktığından hava akışı ile dolaşımı ayırmak",
+    "Radyatör yüzey sıcaklığını okuyarak tıkanmayı tespit etmek",
+    "Basınç kapağının kaynama noktasını nasıl yükselttiğini ve zayıflayınca ne olduğunu görmek"
+  ],
+  "safety": [
+    {
+      "rule": "Radyatör kapağı sıcak sistemde açılmaz",
+      "why": "Basınç düşünce su o anda kaynar ve buhar kapağın altından yüze fışkırır. Sistem soğuyup basınç sıfırlanmadan kapağa dokunulmaz; acele eden usta gözünü kaybeder.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Elektrikli fan kontak kapalıyken de dönebilir",
+      "why": "Fan müşürü ve modül, motor durduktan sonra sıcaklık düştüğü için fanı çalıştırabilir. Kontak kapalı diye fanın dönmeyeceğini varsayan el, fan bıçağının içindedir.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.temassiz-termometre",
+      "label": "Temassız termometre",
+      "required": true
+    },
+    {
+      "id": "tool.basinc-test-pompasi",
+      "label": "Soğutma sistemi basınç test pompası",
+      "required": true
+    },
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Şikâyet net: trafikte ısınıyor, yolda normal.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.fan",
+        "question": "Bu tarif neyi işaret eder?",
+        "options": [
+          {
+            "label": "Hava akışı tarafını: yolda hava zaten radyatörden geçiyor, trafikte geçirecek olan fandır",
+            "verdict": "hava-akisi",
+            "correct": true,
+            "explain": "Bu tek cümle arızayı yarıya indirir. Radyatörün işi ısıyı havaya vermektir; havayı hareket ettiren şey yolda aracın hızı, trafikte fandır. Dolaşım tarafında (termostat, pompa, hava kilidi) bir sorun olsaydı ısınma hızdan bağımsız olurdu — hatta yolda, yük arttığı için daha çok görülürdü. 'Nerede ısınıyor' sorusu bu yüzden ilk sorudur ve cevabı ölçümden önce gelir."
+          },
+          {
+            "label": "Termostatı: kapalı kalmıştır",
+            "verdict": "termostat",
+            "explain": "Kapalı termostatta ısınma hızdan bağımsızdır ve genellikle daha hızlı gelişir. Üstelik müşterinin teşhisidir; sınanmadan kabul edilmez."
+          },
+          {
+            "label": "Su pompasını",
+            "verdict": "pompa",
+            "explain": "Pompa arızasında dolaşım her koşulda zayıftır; yolda düzelmesi beklenmez."
+          },
+          {
+            "label": "Bir şey işaret etmez, ölçmek gerekir",
+            "verdict": "olcmek-gerek",
+            "explain": "Ölçülecek elbette. Ama bu tarif ölçüm sırasını belirler; belirtiyi okumadan ölçmek her şeyi sırayla denemektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yolda ne var da trafikte yok?"
+    },
+    {
+      "id": 2,
+      "instruction": "Fanı sınayacaksın.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.fan-musuru",
+        "question": "Fan gerçekten devreye giriyor mu, nasıl anlaşılır?",
+        "options": [
+          {
+            "label": "Motor rölantide ısıtılır ve fanın belirli bir sıcaklıkta kendiliğinden dönmesi beklenir; dönmezse müşür, besleme ve motorun kendisi sırayla ayrılır",
+            "verdict": "isit-ve-bekle",
+            "correct": true,
+            "explain": "Fan bir devrenin ucudur: sıcaklık bilgisi, kumanda ve motor. Dönmüyorsa üçünden biri suçludur ve ayırmak zor değildir — müşür soketi köprülendiğinde fan dönüyorsa kumanda ve motor sağlamdır, sorun sıcaklık bilgisindedir. Klima çalıştırıldığında da çoğu araçta fan devreye girer; bu da hızlı bir eleme sağlar. Fanı elle çevirip 'dönüyor' demek sınama değildir."
+          },
+          {
+            "label": "Elle çevrilir, dönüyorsa sağlamdır",
+            "verdict": "elle-cevir",
+            "explain": "Elle dönmesi yatağının sıkışmadığını gösterir; devreye girdiğini göstermez. Arıza genellikle devrededir, kanatta değil."
+          },
+          {
+            "label": "Sigortası kontrol edilir, yeterlidir",
+            "verdict": "sigorta",
+            "explain": "Sigorta ilk bakılacaklardan biridir ama tek başına yeterli değildir; müşür ve motor da elenir."
+          },
+          {
+            "label": "Fan doğrudan değiştirilir",
+            "verdict": "degistir",
+            "explain": "Sınanmadan değiştirilen fan, arıza müşürdeyse hiçbir şeyi çözmez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Motor çalışma sıcaklığında. Temassız termometreyle radyatörün üst köşesini 88 °C, alt köşesini 41 °C ölçtün. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.radyator",
+        "unit": "°C",
+        "acceptRange": [
+          46,
+          48
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Üst okumadan alt okumayı çıkar. Bu fark, suyun petekten geçerken ne kadar soğuduğunu söyler.",
+      "teachingNote": "Radyatörün üstü ile altı arasındaki fark sistemin ısı attığını gösterir. Fark çok küçükse su neredeyse hiç soğumadan çıkıyordur — hava akışı yoktur. Fark çok büyük ve alt bölgede soğuk adacıklar varsa akış kısıtlıdır: petekler tıkalıdır ve su yalnız bir kısmından geçmektedir. Kabul edilebilir fark araca ve ortam sıcaklığına bağlıdır; buradaki 88 ve 41 senaryo okumalarıdır."
+    },
+    {
+      "id": 4,
+      "instruction": "Peteklere el fenerini tutup yüzey sıcaklığını tarıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.radyator",
+        "question": "Yüzeyde soğuk adacıklar bulursan bu ne demektir?",
+        "options": [
+          {
+            "label": "O bölgelerden su geçmiyordur: petekler içeriden tıkalıdır, radyatörün etkin yüzeyi küçülmüştür",
+            "verdict": "tikaniklik",
+            "correct": true,
+            "explain": "Radyatör bir yüzey alanı makinesidir; tıkanan her kanal o alandan düşer. Sistem soğukken ve düşük yükte bunu fark etmezsin, çünkü kalan yüzey yetiyordur. Trafikte ya da yokuşta yetmez ve iğne çıkar. Tıkanmanın sebebi genellikle yanlış ya da çok eskimiş soğutma sıvısıdır; radyatörü değiştirip sıvıyı aynı bırakmak yenisini de aynı yola sokar. Dışarıdan tıkanma (böcek, çamur, yaprak) ise ayrı bir olaydır ve gözle görülür."
+          },
+          {
+            "label": "Termometrenin hatasıdır",
+            "verdict": "termometre-hatasi",
+            "explain": "Aynı ölçüm birkaç noktada tekrarlanır; düzenli bir desen çıkıyorsa alet hatası değildir."
+          },
+          {
+            "label": "Normaldir, radyatör her yerde aynı sıcak olmaz",
+            "verdict": "normal",
+            "explain": "Bir eğim beklenir, adacık beklenmez. Fark deseni bilgi taşır."
+          },
+          {
+            "label": "Fanın üflediği yerdir",
+            "verdict": "fan-ufler",
+            "explain": "Fanın hava akışı yüzeyi eşit etkiler; adacık deseni akış kısıtını gösterir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Sistem soğudu. Basınç kapağını çıkar.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.radyator-kapagi",
+        "direction": "ccw",
+        "turns": 1
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Kapak iki kademelidir: ilk kademede basınç boşalır, sonra tamamen çıkar. Aceleye getirme.",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Kapak saat yönünün tersine açılır. Ters yöne zorlamak kapağın yay mekanizmasını ve radyatör boyun contasını bozar."
+      },
+      "teachingNote": "Kapağın conta yüzeyine ve yayına bakılır. Yorulmuş bir yay, basıncı tasarlanan değere kadar tutamaz; sistem daha düşük sıcaklıkta kaynamaya başlar."
+    },
+    {
+      "id": 6,
+      "instruction": "Kapağı test pompasına taktın.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.radyator-kapagi",
+        "question": "Basınç kapağı ne işe yarar, zayıflayınca ne olur?",
+        "options": [
+          {
+            "label": "Sistemi basınç altında tutarak suyun kaynama noktasını yükseltir; zayıflayınca sistem erken kaynar ve taşma kabına iter",
+            "verdict": "kaynama-noktasi",
+            "correct": true,
+            "explain": "Kapak bir emniyet valfidir ve aynı zamanda sistemin çalışma basıncını belirler. Basınç yükseldikçe suyun kaynama noktası yükselir; motorun normal çalışma sıcaklığında suyun kaynamaması buna bağlıdır. Yayı yorulmuş bir kapak basıncı erken boşaltır, su daha düşük sıcaklıkta kaynar, buhar oluşur ve buhar suyun aksine ısı taşımaz — yani ısınma kendi kendini büyütür. Kapak ucuz bir parçadır ve ısınma şikâyetinde sınanmadan geçilmez."
+          },
+          {
+            "label": "Yalnız suyun dışarı taşmasını engeller",
+            "verdict": "tasma",
+            "explain": "Taşmayı da yönetir ama asıl işi çalışma basıncını ve dolayısıyla kaynama noktasını belirlemektir."
+          },
+          {
+            "label": "Yalnız kir girmesini önler",
+            "verdict": "kir",
+            "explain": "Kapağın sızdırmazlığı bunu da sağlar; işlevi bundan çok daha kritiktir."
+          },
+          {
+            "label": "Bir işi yoktur, sadece kapaktır",
+            "verdict": "islev-yok",
+            "explain": "Üstünde bir basınç değeri yazılıdır ve o değer tasarımın parçasıdır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Bulgular: fan geç devreye giriyor, peteklerde soğuk adacıklar var, kapak basıncı tutuyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.fan-musuru",
+        "question": "Sırada ne var?",
+        "options": [
+          {
+            "label": "İki bulgu da giderilir ve sonuç aynı koşulda sınanır: araç trafikte tekrar denenir, iğne ve sıcaklık farkı yeniden ölçülür",
+            "verdict": "ikisini-de-gider",
+            "correct": true,
+            "explain": "İki bağımsız bulgu var ve ikisi de aynı belirtiyi üretebiliyor; birini düzeltip diğerini bırakmak aracı yarım teslim etmektir. Ama asıl kural doğrulamadadır: arıza hangi koşulda ortaya çıktıysa o koşul yeniden üretilir. Trafikte ısınan bir aracın rölantide beş dakika sorunsuz çalışması hiçbir şey kanıtlamaz. Ölçülen sıcaklık farkının da düzelmesi beklenir."
+          },
+          {
+            "label": "Önce fan onarılır, müşteri deneyip haber verir",
+            "verdict": "musteri-denesin",
+            "explain": "Doğrulamayı müşteriye devretmektir. Üstelik tıkalı radyatör yerinde dururken belirti geri gelecektir."
+          },
+          {
+            "label": "Radyatör değiştirilir, fan sonra bakılır",
+            "verdict": "radyator-once",
+            "explain": "Fan devreye girmiyorsa yeni radyatör de trafikte yetmeyebilir; iki bulgu birlikte ele alınır."
+          },
+          {
+            "label": "Termostat değiştirilir, müşteri öyle diyor",
+            "verdict": "termostat",
+            "explain": "Müşterinin teşhisi bulgularla çelişiyor; ölçüm termostatı işaret etmiyor."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Ben termostat demiştim, siz başka şeyler yapmışsınız.'",
+    "options": [
+      {
+        "label": "Termostatı da kontrol ettik ama bulgular başka yeri gösterdi: yolda normal, trafikte ısınıyordu — yani dolaşım değil hava akışı sorunu. Fan geç devreye giriyordu ve radyatörün peteklerinde su geçmeyen bölgeler vardı. İkisini de giderdik, sonra aracı aynı koşulda deneyip sıcaklık farkını tekrar ölçtük",
+        "verdict": "bulgulara-dayali",
+        "correct": true,
+        "explain": "Müşteriyi haksız çıkarmadan, bulguyla anlatıyor. 'Yolda normal, trafikte ısınıyor' cümlesi zaten müşterinin kendi cümlesiydi; teşhisin oradan çıktığını göstermek en ikna edici yoldur. Sonunda doğrulamanın aynı koşulda yapıldığını söylemek de işi kapatıyor."
+      },
+      {
+        "label": "Termostat değildi, siz yanılmışsınız",
+        "verdict": "yanildiniz",
+        "explain": "Doğru olabilir ama böyle söylenmez; müşteriyi savunmaya iten bir cevap işin anlatılmasını da engeller."
+      },
+      {
+        "label": "Her ihtimali değiştirdik, artık ısınmaz",
+        "verdict": "hepsini-degistir",
+        "explain": "Her ihtimali değiştirmek teşhis değildir ve müşteriye gereksiz masraf yazar."
+      },
+      {
+        "label": "Termostatı da değiştirdik, olsun",
+        "verdict": "termostati-da",
+        "explain": "Bulgular termostatı göstermiyorsa değiştirmek gereksiz masraftır; 'olsun' diye parça değiştirilmez."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Trafikte ısınıp yolda normal olan bir araçta ilk aday nedir?",
+        "a": "hava-akisi",
+        "options": [
+          {
+            "verdict": "hava-akisi",
+            "label": "Hava akışı: yolda hız, trafikte fan havayı geçirir",
+            "explain": "Dolaşım arızası hızdan bağımsız olurdu; koşul bilgisi arızayı yarıya indirir."
+          },
+          {
+            "verdict": "termostat",
+            "label": "Termostat",
+            "explain": "Kapalı termostatta ısınma hızdan bağımsızdır."
+          },
+          {
+            "verdict": "pompa",
+            "label": "Su pompası",
+            "explain": "Pompa arızasında dolaşım her koşulda zayıftır."
+          },
+          {
+            "verdict": "conta",
+            "label": "Kapak contası",
+            "explain": "Conta kaçağının belirtileri farklıdır: suda kabarcık, beyaz duman, seviye kaybı."
+          }
+        ]
+      },
+      {
+        "q": "Basınç kapağının yayı yorulursa ne olur?",
+        "a": "erken-kaynar",
+        "options": [
+          {
+            "verdict": "erken-kaynar",
+            "label": "Sistem daha düşük sıcaklıkta kaynar; oluşan buhar ısı taşımaz ve ısınma büyür",
+            "explain": "Kapak çalışma basıncını belirler, basınç da kaynama noktasını."
+          },
+          {
+            "verdict": "tasar",
+            "label": "Yalnız su taşar",
+            "explain": "Taşma sonuçtur; asıl mesele kaynama noktasının düşmesidir."
+          },
+          {
+            "verdict": "etkisiz",
+            "label": "Bir şey olmaz",
+            "explain": "Kapak üstündeki basınç değeri tasarımın parçasıdır."
+          },
+          {
+            "verdict": "donma",
+            "label": "Donma noktası değişir",
+            "explain": "Donma noktasını karışım oranı belirler, kapak değil."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 88 ve 41 °C senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Kabul edilebilir üst-alt sıcaklık farkı, fanın devreye girme sıcaklığı, kapağın çalışma basıncı ve termostat açılma sıcaklığı bilinçle VERİLMEDİ; hepsi araca özgüdür ve kapağın üstünde ya da kılavuzda yazar.",
+    "kapsam": "Yüzey sıcaklık taramasını ekranda bir ısı haritası olarak göstermek dersi çok güçlendirir; bunun için radyatör meshine bölgesel renklendirme gerekir.",
+    "reviewedByMechanic": false
+  }
+}

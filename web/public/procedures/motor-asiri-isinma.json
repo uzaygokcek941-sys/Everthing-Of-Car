@@ -1,0 +1,368 @@
+{
+  "id": "motor.asiri-isinma",
+  "area": "motor-mekanik",
+  "stage": 6,
+  "title": "Aşırı Isınma: Teşhis Ağacı",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 32,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 205.000 km",
+    "complaint": "Isı iğnesi yukarı çıkıyor, kırmızı lamba yandı. Yolun kenarında bekledim, soğuyunca devam ettim.",
+    "history": "Son iki ayda iki kez su eklenmiş. Nereden gittiği bilinmiyor.",
+    "ustaNotu": "Isınma bir arıza değil, altı ayrı arızanın ortak adıdır. Sırayla ele, atlama."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.radyator-fan-kapak",
+    "motor.su-pompasi",
+    "motor.kapak-contasi"
+  ],
+  "learningGoals": [
+    "Isınma şikâyetini koşuluna göre daraltıp bir eleme sırası kurmak",
+    "Dış kaçak ile iç kaçağı basınç testi ve yanma gazı testiyle ayırmak",
+    "Isınmış bir motorda hangi işlemin geri dönüşü olmayan hasarı büyüttüğünü bilmek"
+  ],
+  "safety": [
+    {
+      "rule": "Isınmış motor hemen açılmaz ve soğuk su ile soğutulmaz",
+      "why": "Sıcak alüminyum kapağa ani soğuk su vermek çarpılma ve çatlama yapar; sıcakken sökülen bir kapak da düzlemini kaybeder. Motor kendi hâlinde soğutulur — acele edilen her dakika işi kapak taşlamaya çevirir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Sistem basınçlıyken hiçbir kapak ya da hortum açılmaz",
+      "why": "Basınç düştüğü anda su kaynar ve buhar olarak fışkırır. Basınç testi sonrası pompanın valfi usulüne göre boşaltılmadan hiçbir bağlantı gevşetilmez.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.basinc-test-pompasi",
+      "label": "Soğutma sistemi basınç test pompası",
+      "required": true
+    },
+    {
+      "id": "tool.yanma-gazi-testi",
+      "label": "Yanma gazı test sıvısı",
+      "required": true
+    },
+    {
+      "id": "tool.temassiz-termometre",
+      "label": "Temassız termometre",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Araç çekiciyle geldi, motor soğuk. Müşteri anlatıyor ama sen henüz hiçbir şey ölçmedin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.genlesme-deposu",
+        "question": "İlk iş ne?",
+        "options": [
+          {
+            "label": "Koşulu sordurup seviyeyi ve sıvının durumunu kontrol ederim: nerede ısınıyor, ne zaman başladı, su nereye gidiyor",
+            "verdict": "kosul-ve-seviye",
+            "correct": true,
+            "explain": "Isınma altı ayrı arızanın ortak adıdır: seviye, termostat, fan, radyatör, pompa, kapak contası. Hepsini sırayla denemek günler alır; koşul bilgisi ise dakikalar içinde listeyi ikiye böler. Trafikte mi yolda mı, yokuşta mı düzde, ısındıktan sonra kalorifer sıcak mı — üç soru. Seviye ve sıvının rengi de ücretsiz iki bilgidir: süt rengi bir sıvı teşhisi neredeyse tek adımda bitirir."
+          },
+          {
+            "label": "Termostatı sökerim, en olası sebep odur",
+            "verdict": "termostat-sok",
+            "explain": "En olası sebep, ölçülmeden söylenemez. Üstelik iki ayda iki kez su eklenmiş; bu, termostatın açıklayamadığı bir bilgidir."
+          },
+          {
+            "label": "Sistemi doldurup yola çıkarım, tekrar ısınırsa bakarım",
+            "verdict": "doldur-git",
+            "explain": "Isınmış bir motoru tekrar ısıtmak, sınamak değil hasarı büyütmektir."
+          },
+          {
+            "label": "Bu iş bende değil, ustayı çağırırım",
+            "verdict": "usta-cagir",
+            "explain": "Ustayı çağırmak bir yetenektir, kaçış değil. Burada henüz hiçbir alet gerektirmeyen iki adım atılmadı: koşulu sordurmak ve seviyeye bakmak. Bu işin gerçek sınırı, kapak contası ya da çatlak çıktığında motorun içine girmek ve kapak düzlemini taşlamaktır — orası tezgâh işidir ve orada durmamak hata olur; burada durmak ise öğrenmemektir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "'Isınıyor' bir teşhis değil. Onu teşhise çeviren şey koşullardır."
+    },
+    {
+      "id": 2,
+      "instruction": "Seviye düşük, sıvı berrak ve normal renkte. İki ayda iki kez su eklenmiş ama altında iz yok.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.ust-hortum",
+        "question": "Su nereye gidiyor, nasıl aranır?",
+        "options": [
+          {
+            "label": "Sistem soğukken basınç test pompasıyla basınçlandırılır ve basıncın tutup tutmadığına bakılır",
+            "verdict": "basinc-testi",
+            "correct": true,
+            "explain": "Basınç testi kaçağı motoru çalıştırmadan ve ısıtmadan görünür kılar: sistem tasarlanan basınca çıkarılır ve tutması beklenir. Tutuyorsa dış kaçak yok demektir — o zaman su ya buharlaşıyordur ya da içeriye, yani yanma odasına ya da yağa gidiyordur. Tutmuyorsa basınç altında sızan yer genellikle kendini gösterir; sızıntı gözle görülmese bile basıncın düşüş hızı kaçağın büyüklüğünü söyler."
+          },
+          {
+            "label": "Motor çalıştırılıp altına bakılır",
+            "verdict": "calistir-bak",
+            "explain": "Çalışan motor sıcaktır, kaçak buharlaşır ve iz bırakmaz. Üstelik ısınmış motoru tekrar ısıtmak gereksiz risktir."
+          },
+          {
+            "label": "Su eklenip birkaç gün beklenir",
+            "verdict": "bekle",
+            "explain": "Zaman kaybıdır ve müşteri bu süre boyunca riskli bir araç kullanır."
+          },
+          {
+            "label": "Bütün hortumlar değiştirilir",
+            "verdict": "hortumlari-degistir",
+            "explain": "Kaçağın hortumda olduğu bilinmiyor; bilinmeden değiştirilen parça teşhis değildir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Sistemi soğukken 1,4 bara basınçlandırdın. On dakika sonra manometre 0,9 bar gösteriyor. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.radyator-kapagi",
+        "unit": "bar",
+        "acceptRange": [
+          0.45,
+          0.55
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "İlk basınçtan son basıncı çıkar. Düşüş varsa sistem kapalı değildir.",
+      "teachingNote": "Basınç düşüyor ama dışarıda ıslaklık yoksa iki ihtimal kalır: kaçak ısınınca açılan bir yerdedir ya da içeriye gidiyordur — yanma odasına, yağa veya egzoza. Sıralama önemli: dış kaçak elenmeden iç kaçak aranmaz, çünkü dış kaçak hem daha yaygın hem daha ucuzdur. Buradaki 1,4 ve 0,9 bar senaryo okumalarıdır; sistemin test basıncı kapağın üstünde ve kılavuzda yazar, bu derste bilinçle verilmemiştir."
+    },
+    {
+      "id": 4,
+      "instruction": "Basınç düşüyor, dışarıda ıslaklık yok. Motor çalışırken genleşme kabında sürekli kabarcık görülüyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.kapak-contasi",
+        "question": "Bu şüphe nasıl kesinleştirilir?",
+        "options": [
+          {
+            "label": "Yanma gazı test sıvısıyla: soğutma sisteminin buharı sıvıdan geçirilir, renk değişimi gaz kaçağını gösterir",
+            "verdict": "yanma-gazi-testi",
+            "correct": true,
+            "explain": "Kabarcık tek başına yeterli değildir — hava kilidi de kabarcık yapar. Test sıvısı kimyasal bir kanıt verir: yanma gazı soğutma sistemine geçiyorsa sıvının rengi değişir. Bu, kapak contası ya da çatlak demektir ve iki şeyi birden açıklar: hem su kaybını hem ısınmayı, çünkü sisteme giren gaz suyun yerini alır ve o bölgede ısı taşınmaz. Testi motor ısınmışken ve kabın seviyesi doğru ayarlanmışken yapmak gerekir."
+          },
+          {
+            "label": "Kabarcık görülmesi yeterlidir, conta değiştirilir",
+            "verdict": "kabarcik-yeter",
+            "explain": "Hava kilidi de aynı görüntüyü verir. Kapak sökmek pahalı bir karardır ve kimyasal kanıt ucuzdur."
+          },
+          {
+            "label": "Kompresyon ölçülür",
+            "verdict": "kompresyon",
+            "explain": "Kompresyon da bilgi verir ama conta kaçağı her zaman kompresyona yansımaz; gaz suya kaçarken silindir tutuyor olabilir."
+          },
+          {
+            "label": "Yağa bakılır, süt rengi değilse conta sağlamdır",
+            "verdict": "yag-sut",
+            "explain": "Yağın süt rengi olması güçlü bir işarettir ama yokluğu contayı aklamaz: gaz suya geçerken su yağa geçmiyor olabilir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Yanma gazı testi negatif çıktı. Termostat tarafına bakıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.termostat",
+        "question": "Termostatın açılıp açılmadığı nasıl anlaşılır?",
+        "options": [
+          {
+            "label": "Motor ısınırken üst ve alt hortumun sıcaklığı izlenir: termostat açıldığında alt hortum da kısa sürede ısınır",
+            "verdict": "hortum-sicakligi",
+            "correct": true,
+            "explain": "Termostat kapalıyken su radyatöre gitmez; üst hortum ısınır, alt hortum soğuk kalır. Açıldığı anda akış başlar ve alt hortum hızla ısınır. Bu geçişi izlemek termostatı sökmeden karar vermeyi sağlar. Termostat açık kalmışsa tersi görülür: motor geç ısınır, kalorifer üflemez ve yakıt tüketimi artar — ama bu ısınma yapmaz, üşütme yapar. Yani açık termostat bu şikâyetin sebebi olamaz."
+          },
+          {
+            "label": "Sökülüp kaynar suya atılır",
+            "verdict": "kaynar-su",
+            "explain": "Bu yöntem termostatın açıldığını gösterir ama araç üstünde çalışırken nasıl davrandığını göstermez ve sökmek gerekir; sökmeden bakılabilecekken sökmek son yoldur."
+          },
+          {
+            "label": "Isı iğnesine bakmak yeterlidir",
+            "verdict": "ibre",
+            "explain": "Gösterge kaba bir bilgidir ve çoğu araçta geniş bir aralıkta aynı yerde durur."
+          },
+          {
+            "label": "Hata kodu okunur",
+            "verdict": "kod",
+            "explain": "Kod bir devreyi işaret eder; mekanik olarak açılmayan bir termostat kod vermeyebilir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Termostat açılıyor. Kaçağı ararken hortum kelepçesinin altında ısınınca açılan bir sızıntı buldun ve giderdin. Sistem yeniden dolduruluyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.alt-hortum",
+        "question": "Doldurmadan sonraki risk nedir?",
+        "options": [
+          {
+            "label": "Sistemde kalan hava: kilit yapar, gösterge oynak davranır, kalorifer kesik üfler ve bir bölge susuz kalabilir",
+            "verdict": "hava-kilidi",
+            "correct": true,
+            "explain": "Hava suyun yerini alır ve hava ısı taşımaz. En kötüsü, kalan havanın sistemin en yüksek noktasında toplanmasıdır — genellikle silindir kapağının üstünde, yani en sıcak yerde. Gösterge normal görünürken orada bir bölge kuru kalabilir. Bu yüzden doldurma üreticinin tarif ettiği usulle yapılır, motor ısıtılıp termostat açıldıktan sonra seviye tekrar kontrol edilir ve araç birkaç ısınma-soğuma döngüsü sonrasında yeniden bakılır."
+          },
+          {
+            "label": "Risk yok, kapalı devre kendi kendine havayı atar",
+            "verdict": "risk-yok",
+            "explain": "Bir kısmını atar, bir kısmı kalır ve kalan kısım en kritik yerde toplanır."
+          },
+          {
+            "label": "Antifriz oranının bozulması",
+            "verdict": "oran",
+            "explain": "Bu da gerçek bir risktir ama ilk ve en tehlikelisi hava kilididir."
+          },
+          {
+            "label": "Kapağın sıkı kapanmaması",
+            "verdict": "kapak",
+            "explain": "Kontrol edilir elbette; ama doldurma sonrası asıl risk havadır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Araç hazır. Müşteri 'ısındığında ne yapmam gerekirdi?' diye soruyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Isınmış bir motorda ne yapılmaz?",
+        "options": [
+          {
+            "label": "Zorlanarak devam edilmez, sıcak motora soğuk su verilmez ve kapak sıcakken sökülmez",
+            "verdict": "uc-yapilmaz",
+            "correct": true,
+            "explain": "Üçü de geri dönüşü olmayan hasarı büyütür. Isınmış motorda yağ filmi incelir ve yataklar aşınır; devam etmek dakikalar içinde motoru bitirir. Sıcak alüminyuma ani soğuk su, çarpılma ve çatlak demektir. Sıcakken sökülen silindir kapağı ise düzlemini kaybeder ve iş taşlamaya döner. Doğrusu: kenara çekmek, motoru durdurmak, kendi hâlinde soğumasını beklemek. Müşteriye söylenmesi gereken şey de budur — bu araç zaten iki kez ısınmış hâlde yola devam etmiş."
+          },
+          {
+            "label": "Yalnız su eklemek yasaktır",
+            "verdict": "yalniz-su",
+            "explain": "Su eklemek sıcakken tehlikelidir ama liste bundan uzundur ve en pahalısı yola devam etmektir."
+          },
+          {
+            "label": "Klima açılmaz",
+            "verdict": "klima",
+            "explain": "Klima yükü artırır, doğru; ama listenin başında değildir. Kalorifer açmak ise bazı durumlarda ısıyı bir miktar alır."
+          },
+          {
+            "label": "Hiçbir şey; soğuyunca devam edilir",
+            "verdict": "hicbir-sey",
+            "explain": "Bu aracın geçmişinde tam olarak bu yapılmış ve iki ay boyunca tekrarlanmış. Isınma her tekrarında iz bırakır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Su nereye gidiyordu, bir daha olur mu?'",
+    "options": [
+      {
+        "label": "Sistemi soğukken basınçlandırdık; basınç düşüyordu ama dışarıda iz yoktu, o yüzden yanma gazı testi de yaptık — negatif çıktı, yani kapak contası değil. Kaçak, ısınınca açılan bir hortum bağlantısındaydı; giderdik. Doldururken havayı usulüne göre aldık. Bir de şunu bilin: ısındığında yola devam etmek motoru her seferinde biraz daha bitiriyor",
+        "verdict": "test-ve-uyari",
+        "correct": true,
+        "explain": "Cevap üç şeyi yapıyor: neyin elendiğini söylüyor (conta), neyin bulunduğunu söylüyor (ısınınca açılan bağlantı) ve müşteriye davranış bilgisi veriyor. Sonuncusu en değerlisi: bu araç iki kez ısınmış hâlde yola devam etmiş ve bunu kimse ona söylememiş."
+      },
+      {
+        "label": "Hortum kaçırıyormuş, değiştirdik",
+        "verdict": "kisa-cevap",
+        "explain": "Doğru ama eksik. Kapak contasının elendiğini söylememek, aynı belirti tekrarlarsa yaptığın işi savunmasız bırakır."
+      },
+      {
+        "label": "Bulduk, geçti, merak etmeyin",
+        "verdict": "gecti",
+        "explain": "Bilgi taşımayan bir cevaptır ve müşteri aynı hatayı tekrar eder."
+      },
+      {
+        "label": "Motorunuz eski, bundan sonra da olur",
+        "verdict": "eski-arac",
+        "explain": "Yapılan işi değersizleştirir ve yanlıştır: bulunan kaçak giderilmiş ve doğrulanmıştır."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Soğutma sistemi basınç testi tutuyor ama araç hâlâ su eksiltiyorsa ne düşünülür?",
+        "a": "ic-kacak",
+        "options": [
+          {
+            "verdict": "ic-kacak",
+            "label": "İç kaçak: su yanma odasına, yağa ya da egzoza gidiyor olabilir",
+            "explain": "Dış kaçak elendiğinde sıra iç kaçağa gelir ve yanma gazı testiyle sınanır."
+          },
+          {
+            "verdict": "normal",
+            "label": "Normaldir, su zamanla buharlaşır",
+            "explain": "Kapalı bir sistemde kayda değer buharlaşma beklenmez."
+          },
+          {
+            "verdict": "kapak",
+            "label": "Kapak zayıftır",
+            "explain": "Zayıf kapak taşma kabına iter ve bu genellikle görülür; test de bunu yakalar."
+          },
+          {
+            "verdict": "termostat",
+            "label": "Termostat açık kalmıştır",
+            "explain": "Açık termostat su kaybı yapmaz; motoru geç ısıtır."
+          }
+        ]
+      },
+      {
+        "q": "Isınmış bir motorda hangisi yapılmaz?",
+        "a": "devam-ve-soguk-su",
+        "options": [
+          {
+            "verdict": "devam-ve-soguk-su",
+            "label": "Zorlanarak yola devam etmek, sıcak motora soğuk su vermek ve kapağı sıcakken sökmek",
+            "explain": "Üçü de geri dönüşü olmayan hasarı büyütür: yatak aşınması, çarpılma ve düzlem kaybı."
+          },
+          {
+            "verdict": "kenara-cek",
+            "label": "Kenara çekip motoru durdurmak",
+            "explain": "Yapılması gereken tam olarak budur."
+          },
+          {
+            "verdict": "bekle",
+            "label": "Kendi hâlinde soğumasını beklemek",
+            "explain": "Doğru davranıştır."
+          },
+          {
+            "verdict": "kalorifer",
+            "label": "Kaloriferi açmak",
+            "explain": "Bazı durumlarda ısının bir kısmını alır; yasak değildir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 1,4 ve 0,9 bar senaryo okumalarıdır; istenen üreticinin test basıncı değil, iki okuma arasındaki farktır. Sistemin test basıncı, kapağın açma basıncı, termostat açılma sıcaklığı, fanın devreye girme sıcaklığı ve antifriz karışım oranı bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Teşhis ağacının tamamı şıklarla veriliyor. Öğrencinin kendi eleme sırasını kurup sonucunu görmesi için dallanan senaryo etkileşimi gerekir; mevcut sekiz tiple bu yazılamıyor ve etkileşim eklemek için yeterli gerekçe henüz yok.",
+    "reviewedByMechanic": false
+  }
+}
