@@ -1,0 +1,368 @@
+{
+  "id": "motor.hidrolik-itici",
+  "area": "motor-mekanik",
+  "stage": 10,
+  "title": "Hidrolik İtici Sesi: Tıkırtıyı Doğru Yere Koymak",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 22,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, hidrolik iticili, 139.000 km",
+    "complaint": "Sabah çalıştırınca üstten dikiş makinesi gibi bir ses geliyor. Isınınca azalıyor ama tamamen gitmiyor.",
+    "history": "Yağ değişimi yapılmış ama fişte yağ tipi yazmıyor. Müşteri 'yanımda ne varsa onu koydular' diyor.",
+    "ustaNotu": "Motorun üstünden gelen her tıkırtı itici değildir. Önce sesin nereden ve ne zaman geldiğini ayıracaksın, sonra parçaya bakacaksın."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.supap-ayari",
+    "motor.yaglama-devresi"
+  ],
+  "learningGoals": [
+    "Hidrolik iticinin boşluğu nasıl kapattığını ve neden yağa bağımlı olduğunu anlamak",
+    "Soğuk tıkırtısını ısınınca geçen ve geçmeyen olarak ayırmak",
+    "Yağ kalitesi, viskozite ve seviye ile itici sesi arasındaki bağı kurmak"
+  ],
+  "safety": [
+    {
+      "rule": "Çalışan motorda supap kapağı açıkken elle içeri uzanılmaz",
+      "why": "Kam mili ve itici hareket hâlindedir; parmak bir supap ile kam arasına girerse ezilir. Dinleme aletle ve dışarıdan yapılır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Sıcak motorda supap kapağı sökülmez",
+      "why": "Kapak altındaki yağ sıcaktır ve kapak alındığı anda kam milinden sıçrar. Ayrıca sıcak alüminyum kapak eğilmeye daha yatkındır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.dinleme-cubugu",
+      "label": "Dinleme çubuğu",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    },
+    {
+      "id": "tool.sentil",
+      "label": "Sentil takımı",
+      "required": true
+    },
+    {
+      "id": "tool.lokma-takimi",
+      "label": "Lokma takımı",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Usta önce sistemin ne yaptığını soruyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.hidrolik-itici",
+        "question": "Hidrolik itici ne işe yarar?",
+        "options": [
+          {
+            "label": "Kam ile supap arasındaki boşluğu yağ basıncıyla kendiliğinden sıfırlar; içindeki küçük piston yağla dolar ve boşluk kalmayana kadar uzar",
+            "verdict": "boslugu-sifirlar",
+            "correct": true,
+            "explain": "Klasik motorlarda supap boşluğu elle ayarlanır ve belli aralıklarla yeniden ayarlanması gerekir, çünkü parçalar aşındıkça boşluk değişir. Hidrolik itici bu işi kendi yapar: içi bir silindir, bir piston, bir yay ve bir çek valften ibarettir. Yağ basıncı pistonu doldurur, piston boşluk kalmayana kadar uzar, çek valf de kam bastığında yağın geri kaçmasını engeller. Böylece boşluk her zaman sıfırdır ve mekanizma sessiz çalışır. Bütün bu düzenin tek şartı vardır: içine dolan yağın temiz, doğru viskozitede ve basınçlı olması."
+          },
+          {
+            "label": "Supabı geri kapatan yaydır",
+            "verdict": "yay",
+            "explain": "Supabı kapatan ayrı bir supap yayıdır; itici boşluğu kapatır."
+          },
+          {
+            "label": "Kam milinin yağlanmasını sağlar",
+            "verdict": "yaglama",
+            "explain": "Kam yatakları ayrıca yağlanır; iticinin işi boşluk ayarıdır."
+          },
+          {
+            "label": "Supabın açılma miktarını değiştirir",
+            "verdict": "yukselti",
+            "explain": "Yükseltiyi kam profili belirler; itici yalnız boşluğu sıfırlar."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Boşluk elle mi ayarlanıyor, kendiliğinden mi kapanıyor?"
+    },
+    {
+      "id": 2,
+      "instruction": "Motoru soğukken çalıştırdın, dinleme çubuğunu supap kapağına dayadın. Ses kapak bölgesinden, devirle birlikte ama devrin YARISI hızında geliyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "tool": "tool.dinleme-cubugu",
+        "question": "Sesin yarı hızda olması ne anlatır?",
+        "options": [
+          {
+            "label": "Kaynak kam mili tarafındadır: kam kranka göre yarı hızda döner, yani ses supap mekanizmasından geliyor — biyel ya da piston sesi olsa krank hızında olurdu",
+            "verdict": "yari-hiz-kam",
+            "correct": true,
+            "explain": "Bu, kulakla yapılan en kullanışlı ayrımlardan biridir ve öğrenilmesi gereken ilk şeydir. Dört zamanlı bir motorda kam mili krankın yarı hızında döner. Sesin frekansı hangi mile bağlıysa, ses de o milin takımından geliyordur. Krank hızında bir vuruntu biyel yatağını, piston eteğini ya da pimi işaret eder — bunlar ağır ve derin seslerdir. Yarı hızdaki tıkırtı supap takımını işaret eder: itici, supap boşluğu, kam. Sesi henüz parçaya bağlamadın ama motorun yarısını eledin, ve bunu sökmeden yaptın."
+          },
+          {
+            "label": "Yarı hız ateşleme düzensizliğini gösterir",
+            "verdict": "atesleme",
+            "explain": "Ateşleme düzensizliği sarsıntı yapar; buradaki metalik bir tıkırtıdır."
+          },
+          {
+            "label": "Ses egzoz kaçağıdır, yarı hızda duyulur",
+            "verdict": "egzoz",
+            "explain": "Egzoz kaçağı üfleme sesidir ve manifolt bölgesinden gelir."
+          },
+          {
+            "label": "Hız farkı önemli değildir, ses sestir",
+            "verdict": "onemsiz",
+            "explain": "Frekans teşhisin yarısıdır; bu ayrım motorun yarısını eler."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Sesin nereden geldiğini kulağını kaportaya dayayarak ayıramazsın. Dinleme çubuğunu al."
+      },
+      "teachingNote": "Dinleme çubuğu ucuz bir alettir ve ustanın kulağını eğiten şeydir. Öğrenciye şu alışkanlık kazandırılmalı: sesi duyduğu anda değil, nereden ve hangi hızda geldiğini ayırdıktan sonra konuşsun."
+    },
+    {
+      "id": 3,
+      "instruction": "Kapağı açtın. Kam milini itici üstüne bindiği konuma getirip iticinin çöküp çökmediğine bakıyorsun. Kılavuzun izin verdiği azami boşluk 0,10 mm; sentille ölçtüğün 0,42 mm. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.hidrolik-itici",
+        "unit": "mm",
+        "acceptRange": [
+          0.3,
+          0.34
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Ölçtüğün boşluktan kılavuzun izin verdiği azami boşluğu çıkar.",
+      "commonMistake": {
+        "if": "yanlis-olcum",
+        "feedback": "İki değeri yeniden oku: kılavuzun azami boşluğu ve sentille ölçtüğün. İstenen ikisinin farkı."
+      },
+      "teachingNote": "Sağlam bir hidrolik itici bastırıldığında sert durur; içindeki yağ hemen kaçmaz. Çökmüş bir itici parmak baskısıyla iner ve altında ölçülebilir bir boşluk kalır. Bu boşluk kamın supabı geç açması ve sert vurması demektir — tıkırtının kaynağı odur. Buradaki 0,10 ve 0,42 mm senaryo okumalarıdır; gerçek sınır kılavuzdadır ve motora göre değişir."
+    },
+    {
+      "id": 4,
+      "instruction": "Çıkardığın iticiyi inceledin. Yağ deliğinin çevresinde koyu, yapışkan bir tabaka var; içindeki piston yavaş hareket ediyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.hidrolik-itici",
+        "question": "İticiyi bu hâle getiren ne?",
+        "options": [
+          {
+            "label": "Eskimiş ya da yanlış viskozitedeki yağ: tortu iticinin dar kanallarını ve çek valfini tıkıyor, piston yağla zamanında dolamıyor ve boşluk kapanmıyor",
+            "verdict": "yag-ve-tortu",
+            "correct": true,
+            "explain": "İticinin içi bir saat mekanizması gibidir: kanallar dar, çek valfin bilyesi küçük, toleranslar mikron mertebesindedir. İhmal edilmiş yağın bıraktığı tortu bu kanalları daraltır ve çek valfin tam oturmasını engeller. Sonuç iki türlü olur — ya piston yağla geç dolar, o zaman soğuk çalıştırmada bir süre ses gelir ve basınç kurulunca kesilir; ya da çek valf tutmaz, o zaman ses ısınınca da geçmez. Bu araçta ses ısınınca AZALIYOR ama GEÇMİYOR: yani hem geç doluyor hem tam tutmuyor. Yanlış viskozite de aynı sonucu verir; müşterinin 'yanımda ne varsa koydular' cümlesi tam olarak bunu anlatıyor."
+          },
+          {
+            "label": "Normal aşınma, kilometre yüksek",
+            "verdict": "asinma",
+            "explain": "Aynı kilometrede bakımlı motorlarda iticiler çökmez; buradaki tabaka aşınma değil tortudur."
+          },
+          {
+            "label": "Fabrikasyon hata",
+            "verdict": "fabrikasyon",
+            "explain": "139.000 km sonra ortaya çıkan bir şey montaj hatası değildir."
+          },
+          {
+            "label": "Supap yayı zayıflamış",
+            "verdict": "yay-zayif",
+            "explain": "Zayıf yay başka belirti verir; buradaki iticinin kendi içindeki tıkanmadır."
+          }
+        ]
+      },
+      "camera": "inspect-hand"
+    },
+    {
+      "id": 5,
+      "instruction": "Karar zamanı. Usta soruyor: 'Ne yapıyoruz?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-filtresi",
+        "tool": "tool.onarim-kilavuzu",
+        "question": "İş nasıl kurulur?",
+        "options": [
+          {
+            "label": "Çökmüş iticiler değişir; aynı işlemde yağ ve filtre üreticinin yazdığı viskoziteyle yenilenir — yoksa yeni iticiler de aynı tortuyla dolar",
+            "verdict": "itici-ve-yag",
+            "correct": true,
+            "explain": "İki iş birlikte yapılır, çünkü biri diğerinin sebebidir. Yalnız iticileri değiştirmek en sık yapılan yarım iştir: motor birkaç bin kilometre sessiz gider, sonra aynı ses geri gelir ve müşteri haklı olarak 'parça değiştirdim, geçmedi' der. Yalnız yağı değiştirmek de yeterli değildir; tortuyla dolmuş bir itici temiz yağla da eski hâline dönmez. Viskozite kısmı ayrıca yazılır: bu motorların iticileri belirli bir akışkanlığa göre tasarlanmıştır, koyu yağ dar kanalları zamanında dolduramaz ve tam bakımdan sonra ses artabilir."
+          },
+          {
+            "label": "Yalnız yağ değişir, iticiler temizlenip takılır",
+            "verdict": "temizle-tak",
+            "explain": "Tortuyla dolmuş itici temizlense de içindeki çek valf ve piston toleransı geri gelmez."
+          },
+          {
+            "label": "Yalnız iticiler değişir, yağ yenidir",
+            "verdict": "yalniz-itici",
+            "explain": "Yağın tipi bilinmiyor ve tortuyu o yaptı; yeni itici aynı yağın içinde aynı hâle gelir."
+          },
+          {
+            "label": "Katkı konur, tortu çözülür",
+            "verdict": "katki",
+            "explain": "Katkı çözdüğü tortuyu devreye salar ve dar kanalları başka yerde tıkar; ustanın işi kimya değil ölçüm ve parçadır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Yeni iticiler ve temiz yağla kapak toplanıyor. Kapak cıvatasını sıkma yönünde çevir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.motor-kapagi-civata",
+        "direction": "cw",
+        "turns": 4,
+        "tool": "tool.lokma-takimi",
+        "requiresGesture": true
+      },
+      "camera": "engine-top",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Sıkmak için saat yönü. Ters çevirmek cıvatayı yuvasından çıkarır ve kapak contası oturmaz."
+      }
+    },
+    {
+      "id": 7,
+      "instruction": "Motor çalıştı. İlk saniyelerde hafif bir ses var, sonra tamamen kesiliyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.hidrolik-itici",
+        "tool": "tool.dinleme-cubugu",
+        "question": "Bu ilk saniyelerdeki ses sorun mu?",
+        "options": [
+          {
+            "label": "Hayır: yeni iticiler ilk çalıştırmada yağla dolana kadar kısa süre ses verir; birkaç saniyede kesiliyor ve tekrar etmiyorsa normaldir — kesilmiyorsa iş yeniden açılır",
+            "verdict": "dolma-sesi",
+            "correct": true,
+            "explain": "Yeni ya da sökülüp takılmış bir itici havalıdır; içindeki hava yağla yer değiştirene kadar boşluk tam kapanmaz ve kısa bir ses gelir. Bu, arıza değil bir doldurma süresidir. Ustayı çırakta ayıran şey burada beklemeyi bilmesidir: hemen 'yine olmadı' demez, ama sesin kesilmesini de GÖRMEDEN aracı teslim etmez. Ölçüt açıktır — birkaç saniyede kesiliyor ve motor tekrar çalıştırıldığında uzamıyorsa iş bitmiştir. Kesilmiyor ya da her çalıştırmada uzuyorsa yağ basıncına bakılır ve iş yeniden açılır."
+          },
+          {
+            "label": "Evet, iticiler yine bozuk çıkmış",
+            "verdict": "yine-bozuk",
+            "explain": "Ses kesiliyor; kesilen ses dolma süresidir, arıza değildir."
+          },
+          {
+            "label": "Evet, yağ viskozitesi hâlâ yanlış",
+            "verdict": "viskozite",
+            "explain": "Yanlış viskozitede ses kesilmez, sürer."
+          },
+          {
+            "label": "Bilinmez, birkaç bin kilometre beklenir",
+            "verdict": "bekle",
+            "explain": "Ölçüt bellidir ve teslimden önce görülür; müşteriye belirsizlik teslim edilmez."
+          }
+        ]
+      },
+      "camera": "engine-top",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Sesin kesilip kesilmediğini uzaktan değil, dinleme çubuğuyla kapak üstünden dinleyeceksin."
+      }
+    }
+  ],
+  "customerReport": {
+    "soran": "Müşteri bekliyor",
+    "question": "Araç sahibi: 'Ses gitti mi? Bir de neden olmuş bu?'",
+    "options": [
+      {
+        "label": "Ses gitti. Üstteki tıkırtı hidrolik iticilerden geliyordu: içleri tortuyla dolduğu için boşluğu kapatamıyorlardı, ölçtüğümüzde kılavuzun izin verdiğinden fazla boşluk çıktı. Çökmüş iticileri değiştirdik ve yağı üreticinin yazdığı viskoziteyle yeniledik — sebep yağdı, o yüzden ikisi birlikte yapıldı",
+        "verdict": "olcum-ve-sebep",
+        "correct": true,
+        "explain": "Cevap sesi bir parçaya, parçayı bir ölçüme, ölçümü de bir sebebe bağlıyor. Son cümle önemli: iki işin neden birlikte yapıldığını açıklıyor, yoksa müşteri 'yağ da mı gerekliydi' diye sorar ve haklıdır."
+      },
+      {
+        "label": "İticiler bozulmuş, değiştirdik",
+        "verdict": "eksik",
+        "explain": "Sebebi söylemeyen cevap aynı arızanın tekrarını hazırlar."
+      },
+      {
+        "label": "Bu motorlar zaten ses yapar",
+        "verdict": "zaten-ses",
+        "explain": "Ölçülmüş bir boşluk varken normalleştirme yapılmaz."
+      },
+      {
+        "label": "Yağ değiştirdik, ses geçti",
+        "verdict": "yalniz-yag",
+        "explain": "Yapılan işin yarısını gizlemek faturayı da açıklamaz."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Motor üstünden gelen ses devrin yarısı hızındaysa kaynak nerededir?",
+        "a": "supap-takimi",
+        "options": [
+          {
+            "verdict": "supap-takimi",
+            "label": "Supap takımında: kam mili kranka göre yarı hızda döner",
+            "explain": "Frekans hangi mile bağlıysa ses o takımdandır."
+          },
+          {
+            "verdict": "biyel",
+            "label": "Biyel yatağında",
+            "explain": "Biyel sesi krank hızındadır ve daha derindir."
+          },
+          {
+            "verdict": "kayis",
+            "label": "Kayış gergisinde",
+            "explain": "Kayış sesi sürekli uğultu ya da gıcırtıdır, devre kilitli tıkırtı değil."
+          },
+          {
+            "verdict": "egzoz",
+            "label": "Egzoz kaçağında",
+            "explain": "Egzoz kaçağı üfleme sesidir."
+          }
+        ]
+      },
+      {
+        "q": "Çökmüş iticiler değişirken yağ neden birlikte yenilenir?",
+        "a": "sebep-yag",
+        "options": [
+          {
+            "verdict": "sebep-yag",
+            "label": "Tortuyu yapan yağdır; aynı yağda yeni iticiler de dolar",
+            "explain": "Sebep giderilmezse arıza tekrarlar."
+          },
+          {
+            "verdict": "gelenek",
+            "label": "Adettendir",
+            "explain": "Gerekçe mekaniktir, adet değil."
+          },
+          {
+            "verdict": "kacan-yag",
+            "label": "Sökerken yağ kaçtığı için",
+            "explain": "Kaçan yağ tamamlanır; tam değişimin sebebi tortudur."
+          },
+          {
+            "verdict": "gereksiz",
+            "label": "Gerekmez, ayrı işlerdir",
+            "explain": "Biri diğerinin sebebidir; ayrı yapılırsa iş yarım kalır."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 0,10 ve 0,42 mm senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. İtici çökme sınırı, yağ viskozitesi, kapak cıvatası torku ve dolma süresi bilinçle VERİLMEDİ — hepsi motora özgüdür ve onarım kılavuzundan okunur.",
+    "kapsam": "Ders hidrolik iticili sistemi işler; mekanik ayarlı supap boşluğu motor.supap-ayari dersindedir. Sesin krank hızındaki karşılıkları (biyel, piston) aşama 13'te ayrıca ele alınır.",
+    "reviewedByMechanic": false
+  }
+}

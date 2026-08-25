@@ -269,7 +269,7 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    olarak açık duruyor ve müfredat kapısı bunu denetliyor. Her derse **kademe**
    (0-7) işlendi ve ekranda görünüyor: aşama konuyu, kademe çırağın ne
    yapabildiğini söyler. Aşama kilidi artık geçmeye bakıyor — denemeye değil
-7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **28/47**,
+7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **32/47**,
    aşama aşama ilerliyor:
    - Aşama 1-2: `temel.kilavuz-okuma`, `temel.mekanik-islemler`
    - **Aşama 3-4 tamam**: `motor.tipler-ve-atesleme-sirasi`,
@@ -297,8 +297,12 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    nihayet `part.radyator` olarak eşlendi — ayrıntı `docs/3B-VARLIKLAR.md`.
    - **Aşama 9 (Sabit parçalar ve sızdırmazlık) tamam**:
      `motor.duzlem-olcumu`, `motor.blok-ve-gomlek`, `motor.conta-ve-macun`
+   - **Aşama 10 (Supap ve zaman ayarı) tamam**: `motor.zincir-uzamasi`,
+     `motor.vvt`, `motor.hidrolik-itici`, `motor.supap-kecesi`. Sahneye on
+     yeni parça üretildi (zincir, kızak, gergi, VVT ünitesi/selenoidi/süzgeci,
+     hidrolik itici, supap yayı/tırnağı/keçesi) — motor sahnesi 73 düğüm.
    `MOTOR-MUFREDAT.md` §9'daki ana blok (aşama 5-8) böylece kapandı.
-   Sıradaki: aşama 10-15 (19 ders)
+   Sıradaki: aşama 11-15 (15 ders)
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

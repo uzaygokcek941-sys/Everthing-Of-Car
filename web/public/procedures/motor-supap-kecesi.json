@@ -1,0 +1,369 @@
+{
+  "id": "motor.supap-kecesi",
+  "area": "motor-mekanik",
+  "stage": 10,
+  "title": "Supap Keçesi ve Mavi Duman: Dumanın Zamanı Konuşur",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 26,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 187.000 km",
+    "complaint": "Sabah ilk çalıştırmada arkadan mavi duman çıkıyor, birkaç saniyede kesiliyor. Yokuş aşağı gaz kesip sonra basınca da bir bulut geliyor. Yolda dumanı yok.",
+    "history": "Yağ tüketimi var ama az: iki bakım arasında yaklaşık bir litre. Kompresyon testi bir yerde yapılmış, dört silindir de birbirine yakın çıkmış.",
+    "ustaNotu": "Mavi duman bir sonuçtur. Yağın yanma odasına nereden girdiğini dumanın NE ZAMAN geldiğine bakarak ayıracağız. Bunu bilirsen motoru açmadan karar verirsin."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.yag-tuketimi",
+    "motor.kompresyon-testi"
+  ],
+  "learningGoals": [
+    "Dumanın çıkış zamanını yağın giriş yoluna bağlamak",
+    "Supap keçesi ile segman arızasını sökmeden ayırmak",
+    "Keçe değişiminde kapak inmeden çalışmanın şartını ve riskini bilmek"
+  ],
+  "safety": [
+    {
+      "rule": "Keçe değişimi için silindire basınç verilirken piston üst ölü noktada sabitlenir",
+      "why": "Basınç verilen silindirde piston aşağı itilir ve krank kendiliğinden döner. Dönen krank hem eline hem işine zarar verir; üst ölü noktada piston basınca karşı sabittir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Supap yayı sıkıştırma aleti kilitlenmeden el yayın altına sokulmaz",
+      "why": "Sıkıştırılmış supap yayı ciddi enerji depolar. Alet kaçarsa yay ve tırnaklar mermi gibi fırlar; gözlük takılır ve el yayın hizasında tutulmaz.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    },
+    {
+      "id": "tool.basincli-hava-adaptoru",
+      "label": "Buji deliği hava adaptörü",
+      "required": true
+    },
+    {
+      "id": "tool.yay-sikistirma",
+      "label": "Supap yayı sıkıştırma aleti",
+      "required": true
+    },
+    {
+      "id": "tool.komparator",
+      "label": "Komparatör saati",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Usta dumanın zamanını soruyor. Müşterinin anlattığı iki an var: sabah ilk çalıştırma ve gaz kesip yeniden basma.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kecesi",
+        "question": "Bu iki an neyi işaret ediyor?",
+        "options": [
+          {
+            "label": "Supap keçelerini: motor dururken kapak altındaki yağ gayd boşluğundan sızıp odaya birikir, ilk çalıştırmada yanar; gaz kesildiğinde de emme vakumu yağı gayddan içeri çeker",
+            "verdict": "kece",
+            "correct": true,
+            "explain": "Dumanın zamanı, yağın giriş yolunu söyler. Supap keçesi, supap sapının gayd içinde kaydığı yerdeki sızdırmazlıktır. Sertleşmiş ya da yırtılmış bir keçe motor DURURKEN de sızdırır: kapak altında bekleyen yağ yerçekimiyle gaydın içinden yanma odasına ve egzoz kanalına iner. Sabah o birikinti bir seferde yanar, birkaç saniye sürer ve biter. İkinci an daha kesindir: gaz kesildiğinde emme manifoldundaki vakum yükselir ve emme supabının gaydından yağı içeri emer; yeniden gaz verildiğinde o yağ bir bulut olarak çıkar. Kompresyon testinin dört silindirde de düzgün çıkması bu tabloyu tamamlıyor — segman sağlamsa yağ oradan girmiyordur."
+          },
+          {
+            "label": "Segmanları: yağ piston yanından geçiyor",
+            "verdict": "segman",
+            "explain": "Segman kaynaklı duman yükte ve sürekli olur, ayrıca kompresyon düşer. Burada dört silindir de birbirine yakın."
+          },
+          {
+            "label": "Turboyu: şaft keçesi kaçırıyor",
+            "verdict": "turbo",
+            "explain": "Bu motorda turbo yok; ayrıca turbo kaynaklı duman yükte gelir."
+          },
+          {
+            "label": "Kapak contasını: yağ manifolda sızıyor",
+            "verdict": "kapak-contasi",
+            "explain": "Kapak contası dışarı sızdırır, yanma odasına değil."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Motor dururken yağ nereye akar? Gaz kesildiğinde emme tarafında ne olur?",
+      "teachingNote": "Sanayide bu ayrım 'dumanın saatine bak' diye öğretilir ve tabloyu ezberlemek işe yarar: soğuk çalıştırmada gelip kesilen ve gaz kesip basınca gelen duman keçeyi; yükte süren ve kilometreyle artan duman segmanı; rölantide ısındıkça artan beyaz-mavi karışım ise başka bir yolu gösterir. Ama tablo tek başına karar değildir — kompresyon ve kaçak testi onu doğrular."
+    },
+    {
+      "id": 2,
+      "instruction": "Ayrımı sağlamlaştırıyorsun. Elindeki kompresyon kaydı dört silindirde birbirine yakın değerler gösteriyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.piston",
+        "tool": "tool.onarim-kilavuzu",
+        "question": "Bu kayıt teşhise ne katıyor?",
+        "options": [
+          {
+            "label": "Segman ihtimalini zayıflatıyor: yağı geçirecek kadar yorulmuş segmanlar genelde o silindirin kompresyonunu da düşürür, oysa dört silindir birbirine yakın",
+            "verdict": "segman-elendi",
+            "correct": true,
+            "explain": "Kompresyon testi burada teşhisi kurmuyor, bir ihtimali eliyor. Yağ segmanı ile kompresyon segmanları aynı pistonun üstünde ve aynı gömlek yüzeyinde çalışır; birini ciddi biçimde yoran aşınma çoğu zaman diğerini de etkiler ve o silindirin basıncı komşularından ayrışır. Dört silindirin birbirine yakın olması bunu zayıflatır. Zayıflatır — imkânsız kılmaz; bu yüzden usta buna 'karar' değil 'eleme' der. Kesin ayrım için silindir kaçak testi ve keçelerin gözle muayenesi vardır."
+          },
+          {
+            "label": "Hiçbir şey; kompresyon yağ tüketimini ölçmez",
+            "verdict": "ilgisiz",
+            "explain": "Doğrudan ölçmez ama segman aşınmasının dolaylı kaydını tutar ve bir ihtimali eler."
+          },
+          {
+            "label": "Keçe arızasını kesin olarak kanıtlıyor",
+            "verdict": "kanit",
+            "explain": "Eleme kanıt değildir; keçe gözle ve testle doğrulanır."
+          },
+          {
+            "label": "Motorun sıfır gibi olduğunu gösteriyor",
+            "verdict": "sifir-gibi",
+            "explain": "Kompresyonun düzgün olması yağ yolunu kapatmaz; yağ keçeden giriyor olabilir."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Kayıttaki değerleri neyle karşılaştıracağını bilmen gerekiyor. Kılavuzu eline al."
+      }
+    },
+    {
+      "id": 3,
+      "instruction": "Kapağı açtın, keçeleri gördün: sertleşmiş ve dudakları düzleşmiş. Supap sapının gayd içindeki yanal hareketini de ölçüyorsun. Kılavuzun izin verdiği azami 0,05 mm; komparatörde okuduğun 0,17 mm. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.supap",
+        "unit": "mm",
+        "acceptRange": [
+          0.115,
+          0.125
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Ölçtüğün hareketten kılavuzun izin verdiği azami hareketi çıkar.",
+      "commonMistake": {
+        "if": "yanlis-olcum",
+        "feedback": "İki değeri yeniden oku: kılavuzun azami sapması ve komparatördeki okuma. İstenen ikisinin farkı."
+      },
+      "teachingNote": "Bu ölçüm dersin dönüm noktasıdır ve keçe değişimi kararının tek başına verilmemesinin sebebidir. Keçe, supabın gayd içinde MERKEZLİ kaydığını varsayarak sızdırır. Gayd aşınıp sap yanal olarak sallanmaya başladıysa yeni keçe de bu salınımı karşılayamaz ve kısa sürede aynı duman geri gelir. Yani ölçüm sınırda kalıyorsa keçe değişimi yeterlidir; sınırı belirgin aşıyorsa iş gayd yenilemeye — yani kapağın inmesine ve atölyeye gitmesine — dönüşür. Buradaki 0,05 ve 0,17 mm senaryo okumalarıdır; gerçek sınır kılavuzdadır."
+    },
+    {
+      "id": 4,
+      "instruction": "Ölçüm sınırı aştı. Usta soruyor: 'Şimdi ne teklif ediyoruz?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-yayi",
+        "question": "Karar ne olur?",
+        "options": [
+          {
+            "label": "Yalnız keçe değişimi bu ölçümle iş görmez; gayd boşluğu da yenilenmeli, yani kapak inip atölyeye gider. Müşteriye iki seçenek ve ikisinin sonucu birlikte anlatılır",
+            "verdict": "gayd-dahil",
+            "correct": true,
+            "explain": "Ustalık burada, ölçümün söylediğini işin kolayına feda etmemektir. Kapak yerindeyken keçe değiştirmek mümkündür ve ucuzdur; ama gayd boşluğu sınırın belirgin üstündeyken yeni keçe birkaç bin kilometrede aynı hâle gelir. Doğru olan, müşteriye iki yolu da açıkça koymaktır: kapak inmeden yalnız keçe — ucuz, hızlı, ömrü belirsiz; kapak inip gaydlar yenilenip supaplar alıştırılmış — pahalı, uzun, kalıcı. Karar müşterinindir, ama seçeneğin sonucunu söylemek ustanındır. Söylenmezse ucuz yol seçilir ve dönüşü senin adına yazılır."
+          },
+          {
+            "label": "Yalnız keçe değişir; ölçüm önemli değil, duman geçer",
+            "verdict": "yalniz-kece",
+            "explain": "Duman bir süre geçer, sonra döner. Ölçüm bunu şimdiden söylüyor."
+          },
+          {
+            "label": "Motor komple yenilenir",
+            "verdict": "komple",
+            "explain": "Kompresyon düzgün ve alt takım hakkında bir bulgu yok; gereğinden büyük bir iş önerilmez."
+          },
+          {
+            "label": "Daha koyu yağ konur, tüketim azalır",
+            "verdict": "koyu-yag",
+            "explain": "Koyu yağ belirtiyi kısmen gizler, sebebi gidermez ve yağlamayı bozar."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    },
+    {
+      "id": 5,
+      "instruction": "Müşteri kapağın inmesini onayladı ama bugünlük tek bir silindirde keçe değişimini öğreneceksin. Silindiri üst ölü noktaya alıp buji deliğinden hava veriyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "tool": "tool.basincli-hava-adaptoru",
+        "question": "Hava ne işe yarıyor?",
+        "options": [
+          {
+            "label": "Supapları kapalı tutuyor: yay çıkarıldığında supap yerçekimiyle silindire düşmesin diye içerideki basınç onu yuvasına bastırıyor",
+            "verdict": "supabi-tutuyor",
+            "correct": true,
+            "explain": "Yay ve tırnaklar çıkarıldığı anda supabı yerinde tutan hiçbir şey kalmaz; silindire düşerse onu geri almanın tek yolu kapağı sökmektir — yani kaçınmak istediğin işin tam kendisini yaparsın. Basınçlı hava supabı yuvasına bastırarak bunu engeller. İki şart vardır: piston üst ölü noktada olacak (yoksa basınç krankı çevirir) ve basınç iş boyunca kesilmeyecek. Hava kaynağı zayıfsa ya da silindir çok kaçırıyorsa bu yöntem kullanılmaz; o zaman ya ip yöntemi uygulanır ya kapak iner."
+          },
+          {
+            "label": "Silindirin kaçağını ölçmek için",
+            "verdict": "kacak-olcumu",
+            "explain": "Kaçak testi ayrı bir işlemdir; buradaki amaç supabı tutmaktır."
+          },
+          {
+            "label": "Yağ artıklarını üflemek için",
+            "verdict": "temizlik",
+            "explain": "Temizlik yan fayda olabilir; asıl amaç supabın düşmesini engellemektir."
+          },
+          {
+            "label": "Pistonu aşağı itip yer açmak için",
+            "verdict": "piston-itme",
+            "explain": "Piston üst ölü noktada sabit tutulur; itilmesi tam olarak istenmeyen şeydir."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Bu adım buji deliğine takılan hava adaptörüyle yapılır. Adaptörü eline al."
+      }
+    },
+    {
+      "id": 6,
+      "instruction": "Yay sıkıştırma aletini kurdun, tırnakları aldın, eski keçeyi çıkardın. Yeni keçe takıldı, yay geri kondu. Şimdi aleti sıkma yönünde çevirerek yayı serbest bırakma konumuna getir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.supap-yayi",
+        "direction": "cw",
+        "turns": 3,
+        "tool": "tool.yay-sikistirma",
+        "requiresGesture": true
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Alet kilitli kalsın; el yayın hizasına girmeden çevrilir.",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Ters yön aleti yayın üstünden kaçırır. Sıkıştırılmış yay serbest kaldığında tırnaklar fırlar."
+      },
+      "teachingNote": "Tırnakların yerine tam oturduğunu görmeden alet gevşetilmez. Sanayide yaygın bir kontrol vardır: yay serbest bırakıldıktan sonra supap sapının ucuna hafifçe vurulur; tırnaklar tam oturmuşsa yerinde kalır, yarım oturmuşsa o vuruşta belli olur — motor çalışırken değil."
+    },
+    {
+      "id": 7,
+      "instruction": "Silindir toplandı. Usta son soruyu soruyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kecesi",
+        "question": "Bu araçta duman tamamen geçer mi?",
+        "options": [
+          {
+            "label": "Keçe değişimi sabah dumanını ve gaz kesme bulutunu belirgin azaltır; ama gayd boşluğu ölçülen değerde kaldıkça duman zamanla geri döner — kalıcı çözüm kapağın yenilenmesidir ve müşteri bunu bilerek karar verdi",
+            "verdict": "kismi-ve-bilinen",
+            "correct": true,
+            "explain": "Dürüst cevap budur ve müşteriye önceden söylenmiş olması gerekir. Yeni keçe, salınan bir sapı bir süre idare eder; salınım keçenin dudağını asimetrik yorar ve dudak düzleşince aynı yol yeniden açılır. Bunu söylemek işi küçültmez, aksine ustanın ölçtüğünü ve sonucunu bildiğini gösterir. Bir işin sınırını baştan söylemek, sonradan açıklamak zorunda kalmaktan her zaman iyidir."
+          },
+          {
+            "label": "Evet, tamamen geçer; keçe yenilendi",
+            "verdict": "tamamen",
+            "explain": "Gayd boşluğu ölçüldü ve sınırın üstünde; bu bilgi yok sayılamaz."
+          },
+          {
+            "label": "Hayır, hiç etkilemez",
+            "verdict": "etkilemez",
+            "explain": "Keçe iki dumanın da doğrudan yolunu kapatır; etkisi belirgindir."
+          },
+          {
+            "label": "Belli olmaz, kullanıma bağlı",
+            "verdict": "belli-olmaz",
+            "explain": "Ölçüm elde varken belirsizlik teslim edilmez."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    }
+  ],
+  "customerReport": {
+    "soran": "Müşteri bekliyor",
+    "question": "Araç sahibi: 'Sabah dumanı neden oluyordu, şimdi bitti mi?'",
+    "options": [
+      {
+        "label": "Yağ, supap saplarının geçtiği yerden yanma odasına sızıyordu: motor dururken birikiyor, sabah bir seferde yanıyordu; gaz kesince de emme vakumu içeri çekiyordu. Keçeleri yeniledik ve duman belirgin azalacak. Ama sap boşluğunu da ölçtük, kılavuzun izin verdiğinin üstünde; o yenilenmedikçe duman zamanla geri döner — kapak işi için konuştuğumuz teklif geçerli",
+        "verdict": "yol-olcum-sinir",
+        "correct": true,
+        "explain": "Cevap üç şeyi birden veriyor: yağın hangi yoldan girdiğini, ne yapıldığını ve işin sınırını. Sınırı söylemek burada kritik — müşteri altı ay sonra dumanı görürse bu cümleyi hatırlayacak. Söylenmemişse aynı müşteri haklı olarak 'para aldınız, geçmedi' diyecek."
+      },
+      {
+        "label": "Keçeler eskimişti, değiştirdik, bitti",
+        "verdict": "bitti",
+        "explain": "Ölçülen gayd boşluğunu gizliyor; işin sınırı söylenmeden teslim edilmez."
+      },
+      {
+        "label": "Bu kilometrede duman normaldir",
+        "verdict": "normal",
+        "explain": "Sebebi bulunmuş bir arıza normalleştirilmez."
+      },
+      {
+        "label": "Motorun komple yenilenmesi lazım",
+        "verdict": "komple",
+        "explain": "Kompresyon düzgün; bulguların desteklemediği bir iş önerilmez."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Gaz kesip yeniden basınca gelen mavi bulut hangi yolu işaret eder?",
+        "a": "gayd-vakum",
+        "options": [
+          {
+            "verdict": "gayd-vakum",
+            "label": "Supap keçesini: yükselen emme vakumu yağı gayddan içeri çeker",
+            "explain": "Dumanın zamanı yağın giriş yolunu söyler."
+          },
+          {
+            "verdict": "segman",
+            "label": "Segmanları",
+            "explain": "Segman kaynaklı duman yükte ve sürekli olur."
+          },
+          {
+            "verdict": "kapak-contasi",
+            "label": "Kapak contasını",
+            "explain": "Kapak contası dışarı sızdırır, yanma odasına değil."
+          },
+          {
+            "verdict": "yakit",
+            "label": "Zengin karışımı",
+            "explain": "Zengin karışım siyah duman verir, mavi değil."
+          }
+        ]
+      },
+      {
+        "q": "Supap sapı gayd boşluğu sınırın üstündeyse yalnız keçe değişimi neden yetmez?",
+        "a": "salinim",
+        "options": [
+          {
+            "verdict": "salinim",
+            "label": "Sap yanal salınır; keçe dudağı asimetrik yorulur ve yol yeniden açılır",
+            "explain": "Keçe merkezli kayan bir sapa göre tasarlanmıştır."
+          },
+          {
+            "verdict": "ucuz-parca",
+            "label": "Keçeler ucuz olduğu için kalitesizdir",
+            "explain": "Sorun parçanın kalitesi değil, çalıştığı boşluktur."
+          },
+          {
+            "verdict": "yeter",
+            "label": "Yeter; boşluğun etkisi yoktur",
+            "explain": "Boşluk keçenin ömrünü doğrudan belirler."
+          },
+          {
+            "verdict": "yag",
+            "label": "Yağ viskozitesi düşüktür",
+            "explain": "Viskozite tüketimi etkiler ama buradaki sınır mekaniktir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 0,05 ve 0,17 mm senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Gayd boşluğu sınırı, keçe tipi, kompresyon değerleri ve silindire verilecek hava basıncı bilinçle VERİLMEDİ — hepsi motora özgüdür ve onarım kılavuzundan okunur.",
+    "kapsam": "Ders keçe ile segmanı sökmeden ayırmayı ve kapak inmeden keçe değişiminin şartını öğretir. Gayd yenileme ve supap-yuva taşlama atölye işidir ve aşama 12'de (motor.supap-taslama) ele alınır; segman tarafı aşama 11'dedir.",
+    "reviewedByMechanic": false
+  }
+}

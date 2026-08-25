@@ -1,0 +1,369 @@
+{
+  "id": "motor.vvt",
+  "area": "motor-mekanik",
+  "stage": 10,
+  "title": "VVT: Kam Faz Ayarı, Yağ Basıncı ve Süzgeç",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 24,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, kam faz ayarlı, 168.000 km",
+    "complaint": "Rölantide düzensiz çalışıyor, ilk hareket tembel. Arıza lambası yanıp sönüyor, bazen kendi kendine sönüyor.",
+    "history": "Bir yerde 'VVT selenoidi' değiştirilmiş. Fatura iki ay önce. Şikâyet üç hafta sonra geri gelmiş.",
+    "ustaNotu": "Yeni parça takıldı ve arıza geri geldiyse, arıza o parçada değildi. Bugün parçanın beslendiği yolu takip edeceğiz."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.zincir-uzamasi",
+    "motor.yaglama-devresi"
+  ],
+  "learningGoals": [
+    "Kam faz ayarının yağ basıncıyla çalıştığını ve yağlama devresinin bir parçası olduğunu görmek",
+    "Selenoidin önündeki süzgeci arıza zincirinin ilk halkası olarak kontrol etmek",
+    "Aynı kodu veren mekanik ve hidrolik sebepleri sırayla elemek"
+  ],
+  "safety": [
+    {
+      "rule": "Motor sıcakken yağ hattı sökülmez",
+      "why": "Devrede kalan sıcak yağ basınçla fışkırır. Yanık ciddi olur ve elin refleksle çekilmesi elindeki aleti motorun içine düşürür.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Faz ayarlayıcı cıvatası motor çevrilerek gevşetilmez",
+      "why": "Cıvatayı gevşetmek için krankı tutmadan zorlarsan zincir ya da kayış üzerinden diş atlarsın. Zaman ayarı bozulduğunda supap pistona oturur.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.arac-tarayici",
+      "label": "Arıza tarayıcı",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    },
+    {
+      "id": "tool.yag-basinc-olcer",
+      "label": "Yağ basınç ölçer",
+      "required": true
+    },
+    {
+      "id": "tool.lokma-takimi",
+      "label": "Lokma takımı",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Faz ayarlayıcının ne işe yaradığını sordu usta. Önce onu netleştir.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vvt-unitesi",
+        "question": "Kam faz ayarlayıcı ne yapar?",
+        "options": [
+          {
+            "label": "Kam milini kranka göre ileri ya da geri kaydırır; böylece supapların açılma zamanı devre ve yüke göre değişir — ve bunu yağ basıncıyla yapar",
+            "verdict": "fazi-kaydirir",
+            "correct": true,
+            "explain": "Sabit bir kam mili tek bir çalışma noktasına göre tasarlanır: düşük devirde iyiyse yüksek devirde yetersiz kalır. Faz ayarlayıcı kasnakla kam mili arasına yerleşen bir hidrolik ünitedir; içindeki odacıklara yağ basıldığında kam milini kasnağa göre birkaç derece döndürür. Böylece aynı motor rölantide düzgün, yüksek devirde güçlü çalışır. Kritik nokta şu: bu bir elektrik ünitesi değil, HİDROLİK bir ünitedir. Elektrik yalnız yağın yolunu açan selenoidi sürer. Yağ yoksa ya da basınç düşükse, selenoid sağlam olsa da hiçbir şey olmaz."
+          },
+          {
+            "label": "Supapların boşluğunu otomatik ayarlar",
+            "verdict": "bosluk-ayari",
+            "explain": "Boşluğu hidrolik itici ayarlar; faz ayarlayıcı zamanı kaydırır."
+          },
+          {
+            "label": "Kam milinin hızını değiştirir",
+            "verdict": "hiz",
+            "explain": "Kam hep krankın yarı hızındadır; değişen hız değil, faz açısıdır."
+          },
+          {
+            "label": "Supapların ne kadar açıldığını değiştirir",
+            "verdict": "yukselti",
+            "explain": "Yükseltiyi değiştiren ayrı sistemler vardır; faz ayarlayıcı yalnız zamanı kaydırır."
+          }
+        ]
+      },
+      "camera": "motor-on",
+      "hint": "Üniteyi çalıştıran şey elektrik mi, yağ mı?"
+    },
+    {
+      "id": 2,
+      "instruction": "Tarayıcıyı taktın. Kod: faz ayarlayıcı hedeflenen konuma ulaşamıyor. Selenoid iki ay önce yenilenmiş.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vvt-selenoidi",
+        "tool": "tool.arac-tarayici",
+        "question": "Yeni selenoid takılmışken aynı kod niye geldi?",
+        "options": [
+          {
+            "label": "Kod selenoidi değil, sonucu bildiriyor: ünite hedeflenen açıya gelmemiş. Selenoid o sonucun yalnız bir halkası — yağ yolu, süzgeç, basınç ve ünitenin kendisi de aynı zincirde",
+            "verdict": "sonucu-bildiriyor",
+            "correct": true,
+            "explain": "Bu kodun adı 'selenoid arızası' değil, 'istenen konuma ulaşılamadı'dır. Kumanda selenoide akım verir, kam sensöründen açının değişmesini bekler, değişmezse kodu yazar. Aradaki zincirde ne varsa şüphelidir: selenoidin elektriği, selenoidin içindeki pistonun sıkışması, önündeki süzgecin tıkanması, hattaki basınç ve ünitenin kendi kilit piminin takılması. İlk giden usta zincirin en kolay değişen halkasını değiştirmiş; zincir orada kopmadığı için arıza geri gelmiş. Bu dersin özeti tek cümle: kod bir SONUCU bildirir, bir parçayı değil."
+          },
+          {
+            "label": "Yeni selenoid de bozuk çıkmıştır",
+            "verdict": "yeni-de-bozuk",
+            "explain": "Mümkündür ama önce ucuz ve olası olan kontrol edilir; iki parçanın üst üste bozuk çıkması nadirdir."
+          },
+          {
+            "label": "Kod silinmediği için kalmıştır",
+            "verdict": "silinmemis",
+            "explain": "Şikâyet devam ediyor ve lamba yeniden yanıyor; bu eski kayıt değil."
+          },
+          {
+            "label": "Kumanda öğrenme yapmamıştır",
+            "verdict": "ogrenme",
+            "explain": "Bazı araçlarda öğrenme gerekir ama sürüş şikâyeti mekanik bir yetersizliği gösteriyor."
+          }
+        ]
+      },
+      "camera": "motor-on",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Kodun tam metnini okumadan yorum yapılmaz. Tarayıcıyı eline al."
+      },
+      "teachingNote": "Sanayide 'parça değiştirerek teşhis' denen yöntem budur ve pahalıdır: her deneme bir parça, bir işçilik ve bir müşteri güveni yakar. Zinciri takip etmek daha yavaş görünür ama tek seferde biter."
+    },
+    {
+      "id": 3,
+      "instruction": "Selenoidi söktün. Arkasındaki süzgeç elinde: gözenekleri koyu, yapışkan bir tabakayla kapanmış.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vvt-suzgeci",
+        "tool": "tool.lokma-takimi",
+        "question": "Bu süzgeç neden orada ve tıkanınca ne olur?",
+        "options": [
+          {
+            "label": "Ünitenin içindeki kanallar çok dar; süzgeç oraya gidecek yağı süzer. Tıkanınca yağ akışı düşer, ünite hedef açıya yavaş gelir ya da hiç gelmez — kod da tam bunu söylüyor",
+            "verdict": "akisi-kisitliyor",
+            "correct": true,
+            "explain": "Faz ayarlayıcının içindeki kanallar saç teli inceliğindedir; oraya giden yağ ayrıca süzülür. Süzgeç aslında ünitenin sigortasıdır. Ama sigorta görevini yaparken kendisi dolar: ihmal edilmiş yağın bıraktığı yapışkan tortu gözenekleri kapatır. Akış düşünce ünite hareket etmez ve kumanda 'hedefe ulaşılamadı' der. Süzgecin tıkalı olması aynı zamanda bir BİLGİDİR: bu motorun yağ bakımı aksamış demektir, o yüzden hikâye burada bitmez, yağın kendisine de bakılır."
+          },
+          {
+            "label": "Süzgeç yalnız montaj sırasında düşen çapakları tutar, tıkanmaz",
+            "verdict": "capak",
+            "explain": "Çapak da tutar ama asıl yükü işletme boyunca gelen tortudur."
+          },
+          {
+            "label": "Tıkanırsa yağ basıncı yükselir ve ünite daha hızlı çalışır",
+            "verdict": "basinc-yukselir",
+            "explain": "Kısıt akışı düşürür; ünitenin odacıkları geç dolar."
+          },
+          {
+            "label": "Süzgeç önemsizdir, temizlenmeden takılabilir",
+            "verdict": "onemsiz",
+            "explain": "Tıkalı süzgeçle takılan yeni selenoid de aynı sonucu verir — nitekim vermiş."
+          }
+        ]
+      },
+      "camera": "motor-on"
+    },
+    {
+      "id": 4,
+      "instruction": "Süzgeci temizledin. Şimdi hattın basıncına bakıyorsun. Kılavuzun sıcak rölantide istediği alt sınır 1,8 bar; ölçtüğün 1,1 bar. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.yag-basinc-manometresi",
+        "unit": "bar",
+        "acceptRange": [
+          0.65,
+          0.75
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Kılavuzun alt sınırından ölçtüğün değeri çıkar.",
+      "commonMistake": {
+        "if": "yanlis-olcum",
+        "feedback": "İki değeri yeniden oku: kılavuzun alt sınırı ve manometrenin gösterdiği. İstenen ikisinin farkı."
+      },
+      "teachingNote": "Faz ayarlayıcı yağlama devresinin bir müşterisidir. Devre zayıfsa ünite de zayıf çalışır ve bu, süzgeci temizlemekle geçmez. Basıncın düşük çıkması hikâyeyi genişletir: yağ pompası, basınç tahliye valfi, aşınmış yataklar ya da yanlış viskozitede yağ. Burada verilen 1,8 ve 1,1 bar senaryo okumalarıdır; gerçek sınır motora, yağ sıcaklığına ve devre sayısına göre değişir ve kılavuzdan okunur."
+    },
+    {
+      "id": 5,
+      "instruction": "Basınç da düşük çıktı. Yağı kontrol ettin: seviye alt çizgide, rengi koyu, yağ kapağında koyu kabuk var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "Bu tablo neyi söylüyor ve iş nasıl yürür?",
+        "options": [
+          {
+            "label": "İhmal edilmiş yağ hem basıncı hem süzgeci vurmuş; önce yağ ve filtre yenilenip basınç yeniden ölçülür, sonuç sınıra dönmezse iş yağlama devresine kayar",
+            "verdict": "once-yag-sonra-devre",
+            "correct": true,
+            "explain": "Burada iki arıza iç içe: hidrolik bir ünite çalışmıyor ve onu besleyen devre zayıf. Sıra ucuz ve kesin olandan başlar — yağ ve filtre yenilenir, çünkü mevcut yağ hem ölçümü hem sonucu bozuyor. Yenilendikten sonra basınç yeniden ölçülür. Sınıra dönerse arıza kapanmıştır ve müşteriye bakımın sebep olduğu söylenir. Dönmezse artık faz ayarlayıcının değil, yağlama devresinin işi başlar ve bu ayrı bir tekliftir. Sıralama önemli: yağı değiştirmeden yatak konuşulmaz, çünkü ölçümün kendisi güvenilmez."
+          },
+          {
+            "label": "Doğrudan yağ pompası değişir",
+            "verdict": "pompa-degis",
+            "explain": "Pompa kararı temiz yağla alınmış bir ölçümden sonra verilir."
+          },
+          {
+            "label": "Daha koyu yağ konur, basınç yükselir",
+            "verdict": "koyu-yag",
+            "explain": "Koyu yağ manometreyi memnun eder ama dar kanalları besleyemez; arızayı gizler, üstelik faz ayarlayıcıyı büsbütün yavaşlatır."
+          },
+          {
+            "label": "Süzgeç temizlendi, yeter",
+            "verdict": "suzgec-yeter",
+            "explain": "Ölçülen basınç sınırın altında; bu bilgi görmezden gelinemez."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "teachingNote": "Koyu yağ koyup basınç yükseltmek sanayide bilinen bir hamledir ve öğrenciye adıyla anlatılması gerekir: manometreyi yükseltir, müşteriyi bir süre susturur, motoru yer. Doğru yağ üreticinin yazdığı yağdır."
+    },
+    {
+      "id": 6,
+      "instruction": "Yağ ve filtre yenilendi, basınç sınıra döndü. Selenoidi ve temizlenmiş süzgeci yerine takıyorsun. Cıvatayı sıkma yönünde çevir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.vvt-selenoidi",
+        "direction": "cw",
+        "turns": 3,
+        "tool": "tool.lokma-takimi",
+        "requiresGesture": true
+      },
+      "camera": "motor-on",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Sıkmak için saat yönü. Ters yön selenoidi yerinden çıkarır ve contası ezilir."
+      }
+    },
+    {
+      "id": 7,
+      "instruction": "Yol testinde rölanti düzeldi, ilk hareket toparladı, kod gelmedi.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vvt-unitesi",
+        "tool": "tool.onarim-kilavuzu",
+        "question": "Arıza tam olarak neredeydi?",
+        "options": [
+          {
+            "label": "Tek bir parçada değildi: ihmal edilmiş yağ önce basıncı düşürdü, sonra süzgeci tıkadı; ünite bu yüzden hedef açıya gelemedi. Selenoid zaten sağlamdı",
+            "verdict": "zincirin-tamami",
+            "correct": true,
+            "explain": "Bu dersin asıl öğrettiği şey teşhis sırasıdır. Şikâyet elektrikli bir parçaya işaret ediyor gibi görünüyordu; gerçek sebep yağ tarafındaydı ve iki ayrı yerden vuruyordu — basıncı düşürerek ve süzgeci tıkayarak. İlk giden usta zinciri takip etmediği için en görünür halkayı değiştirdi. Şimdi müşteriye söylenecek şey de bu: yeni selenoid boşa gitmiş bir masraftı ve sebebi yağ bakımıydı."
+          },
+          {
+            "label": "Selenoidde; yenisi de zamanla oturdu",
+            "verdict": "selenoid",
+            "explain": "Parça sağlamdı; değişen şey beslendiği yağdı."
+          },
+          {
+            "label": "Kumandada; kod kendiliğinden geçti",
+            "verdict": "kumanda",
+            "explain": "Kod geçmedi, sebebi giderildi."
+          },
+          {
+            "label": "Faz ayarlayıcının kendisinde; artık yenisi lazım",
+            "verdict": "unite",
+            "explain": "Ünite temiz yağ ve doğru basınçla çalıştı; değiştirmek gereksiz masraf olur."
+          }
+        ]
+      },
+      "camera": "motor-on",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Sonucu kılavuzun beklediği değerlerle karşılaştırmadan kapatma. Kılavuzu eline al."
+      }
+    }
+  ],
+  "customerReport": {
+    "soran": "Müşteri bekliyor",
+    "question": "Araç sahibi: 'İki ay önce parça değiştirdim, para gitti. Şimdi doğru mu yapıldı?'",
+    "options": [
+      {
+        "label": "O parça sağlamdı; kod parçayı değil sonucu bildiriyordu. Asıl sebep yağdı: basınç sınırın altındaydı ve faz ayarlayıcının süzgeci tortuyla kapanmıştı. Yağı ve filtreyi yeniledik, süzgeci temizledik, basıncı yeniden ölçtük ve sınıra döndüğünü gördük. Bakım aralığına uyarsanız bu tekrarlamaz",
+        "verdict": "zincir-anlatimi",
+        "correct": true,
+        "explain": "Önceki ustayı suçlamadan neyin yanlış anlaşıldığını söylüyor, yapılan işi ölçümle kanıtlıyor ve müşteriye elindeki kolu veriyor. Müşteri 'doğru mu yapıldı' derken kanıt istiyor; kanıt burada ölçülen ve yeniden ölçülen basınçtır."
+      },
+      {
+        "label": "Önceki usta işini bilmiyormuş",
+        "verdict": "suclama",
+        "explain": "Suçlama bilgi taşımaz ve müşteriyi ikna etmez; ne bulunduğu anlatılır."
+      },
+      {
+        "label": "Bu arızalar zor, birkaç deneme normaldir",
+        "verdict": "deneme-normal",
+        "explain": "Zincir takip edilirse deneme gerekmez; bu cevap yöntemsizliği normalleştirir."
+      },
+      {
+        "label": "Yeni selenoid boşa gitmedi, iyi oldu",
+        "verdict": "bosa-gitmedi",
+        "explain": "Gerçeği yumuşatmak güven vermez; parça gerekmiyordu ve bunu söylemek gerekir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Kam faz ayarlayıcıyı hareket ettiren nedir?",
+        "a": "yag-basinci",
+        "options": [
+          {
+            "verdict": "yag-basinci",
+            "label": "Yağ basıncı; elektrik yalnız yağın yolunu açan selenoidi sürer",
+            "explain": "Ünite hidroliktir; yağ yoksa selenoid sağlam olsa da hareket olmaz."
+          },
+          {
+            "verdict": "elektrik-motoru",
+            "label": "Küçük bir elektrik motoru",
+            "explain": "Elektrikli faz ayarlayıcılar da vardır ama bu sistemde ünite yağla çalışır."
+          },
+          {
+            "verdict": "vakum",
+            "label": "Emme manifoldu vakumu",
+            "explain": "Vakumla çalışan başka kumandalar vardır; faz ayarı yağ basıncıyla yapılır."
+          },
+          {
+            "verdict": "zincir",
+            "label": "Zincirin gerginliği",
+            "explain": "Zincir hareketi iletir, fazı kaydırmaz."
+          }
+        ]
+      },
+      {
+        "q": "VVT süzgeci tıkalıyken yeni selenoid takılırsa ne olur?",
+        "a": "ayni-kod",
+        "options": [
+          {
+            "verdict": "ayni-kod",
+            "label": "Akış hâlâ kısıtlıdır; ünite hedefe gelmez ve aynı kod tekrar yazılır",
+            "explain": "Zincirin kopuk halkası değişmediği sürece sonuç değişmez."
+          },
+          {
+            "verdict": "duzelir",
+            "label": "Düzelir; yeni selenoid daha güçlü basar",
+            "explain": "Selenoid basınç üretmez, yalnız yolu açar."
+          },
+          {
+            "verdict": "basinc-artar",
+            "label": "Yağ basıncı artar",
+            "explain": "Selenoid devrenin basıncını değiştirmez."
+          },
+          {
+            "verdict": "kod-silinir",
+            "label": "Kod kalıcı olarak silinir",
+            "explain": "Sebep durduğu sürece kod geri gelir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 4'teki 1,8 ve 1,1 bar senaryo okumalarıdır; istenen üreticinin sınırı değil, iki okuma arasındaki farktır. Yağ basıncı alt sınırı, ölçüm devri ve yağ sıcaklığı koşulu, faz ayarlayıcının açı aralığı ve selenoid direnci bilinçle VERİLMEDİ — hepsi motora özgüdür ve kılavuzdan okunur.",
+    "kapsam": "Ders yağla çalışan kam faz ayarını işler. Elektrikli faz ayarlayıcılar ve değişken supap yükseltisi sistemleri kapsam dışıdır; yağlama devresinin kendi teşhisi motor.yaglama-devresi dersindedir.",
+    "reviewedByMechanic": false
+  }
+}

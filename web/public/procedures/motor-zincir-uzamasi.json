@@ -1,0 +1,370 @@
+{
+  "id": "motor.zincir-uzamasi",
+  "area": "motor-mekanik",
+  "stage": 10,
+  "title": "Zincir Uzaması, Gergi ve Kam Korelasyonu",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 26,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, zincirli zaman ayarı, 214.000 km",
+    "complaint": "Soğuk çalıştırmada iki üç saniye tıkırtı geliyor, sonra kesiliyor. Arıza lambası da yandı.",
+    "history": "Yağ değişimi aralıkları uzun tutulmuş: son üç kayıt arasında 22.000 ve 25.000 km var. Kayıtta zincirle ilgili hiçbir iş yok.",
+    "ustaNotu": "Zincir kayışa göre uzun ömürlüdür ama sonsuz değildir. Bu araç sana zincirin nasıl öldüğünü gösterecek: birden değil, milimetre milimetre."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.triger-degisimi",
+    "motor.kam-mili"
+  ],
+  "learningGoals": [
+    "Soğuk çalıştırmadaki kısa tıkırtıyı gergi basıncı kurulana kadar geçen süreye bağlamak",
+    "Kam-krank korelasyon kodunu sensör arızası değil, mekanik kayma olarak okumak",
+    "Zincirin tek başına değil, takım olarak değiştiğini kavramak"
+  ],
+  "safety": [
+    {
+      "rule": "Zaman ayarı işine başlamadan akü eksi ucu ayrılır",
+      "why": "Yanlışlıkla marş basılması, zincir gevşetilmiş bir motorda supapları pistona vurdurur. Bu bir dikkat meselesi değil, bir kural meselesidir: elin anahtara değmesin diye devre kesilir.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Zincir sökülüyken krank ve kam ayrı ayrı çevrilmez",
+      "why": "Zincir bağlıyken ikisi birlikte döner ve supaplar pistondan kaçar. Zincir çıktığında bu bağ yoktur; birini çevirmek diğerini beklemez ve supap pistona oturur. Motor kendini yer.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    },
+    {
+      "id": "tool.arac-tarayici",
+      "label": "Arıza tarayıcı",
+      "required": true
+    },
+    {
+      "id": "tool.kumpas",
+      "label": "Kumpas",
+      "required": true
+    },
+    {
+      "id": "tool.krank-cevirme-kolu",
+      "label": "Krank çevirme kolu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Motoru soğukken çalıştırdın. İki saniye kadar metalik bir tıkırtı geldi, sonra kesildi.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.zincir",
+        "question": "Tıkırtı neden yalnız ilk saniyelerde var?",
+        "options": [
+          {
+            "label": "Gergi yağ basıncıyla çalışır; motor dururken içindeki yağ boşalır, basınç kurulana kadar zincir boşta kalıp kızağa çarpar",
+            "verdict": "gergi-basinci",
+            "correct": true,
+            "explain": "Zincir gergisi bir yay ve bir yağ odasından oluşur. Motor çalışırken yağ basıncı pistonu dışarı iter ve zinciri gergin tutar. Motor durunca oda yavaşça boşalır. Yeniden çalıştırıldığında basınç kurulana kadar geçen bir iki saniye boyunca gergiyi yalnız yay tutar — uzamış bir zincir için bu yeterli değildir, zincir kızağa çarpar. Sesin KESİLMESİ arızanın geçtiği anlamına gelmez; sadece basıncın kurulduğu anlamına gelir. Ses her seferinde biraz daha uzuyorsa zincir biraz daha uzamış demektir."
+          },
+          {
+            "label": "Motor soğukken yağ koyudur, sesi o yapar",
+            "verdict": "koyu-yag",
+            "explain": "Koyu yağ basıncı geciktirebilir ama tek başına metalik tıkırtı üretmez; ses zincirin bir yere çarpmasından gelir."
+          },
+          {
+            "label": "Supap boşluğu soğukta açılır",
+            "verdict": "supap-bosluk",
+            "explain": "Bu motorda hidrolik itici var ve onun sesi başkadır; ayrıca supap sesi arıza lambasını yakmaz."
+          },
+          {
+            "label": "Egzoz manifoldu ısınırken genleşir, çıtırdar",
+            "verdict": "manifold",
+            "explain": "Manifold sesi ısınırken artar ve tıkırtı değil çıtırtıdır; ayrıca kod vermez."
+          }
+        ]
+      },
+      "camera": "motor-on",
+      "hint": "Motor dururken gerginin yağı nereye gidiyor? Yeniden basınç kurulması ne kadar sürer?",
+      "teachingNote": "Sanayide bu sese 'sabah tıkırtısı' denir ve çoğu zaman geçiştirilir. Geçiştirilmemesinin sebebi şudur: her soğuk çalıştırmada zincir kızağa çarparak kızağın plastiğini biraz daha yer, dişlilerin dişini biraz daha çengelleştirir. Yani ses arızanın habercisi değil, arızanın kendisinin çalışma biçimidir."
+    },
+    {
+      "id": 2,
+      "instruction": "Tarayıcıyı taktın. Kayıtlı kod: kam mili — krank mili korelasyon hatası, 1. sıra.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.vvt-unitesi",
+        "tool": "tool.arac-tarayici",
+        "question": "Bu kod ne söylüyor?",
+        "options": [
+          {
+            "label": "Kumanda, kam ve krank sensörlerinden gelen iki sinyalin birbirine göre konumunu karşılaştırıyor; beklediği pencerenin dışına çıkmışlar — yani kam, kranka göre kaymış",
+            "verdict": "iki-sinyal-kaymis",
+            "correct": true,
+            "explain": "Korelasyon kodu tek bir sensörü değil, İKİ sinyalin ilişkisini denetler. Kumanda her turda krank sinyalinin belirli bir noktasında kam sinyalinin nerede olması gerektiğini bilir. Zincir uzayınca kam, kranka göre geri kalır ve bu ilişki pencereden çıkar. Bu yüzden koda bakıp sensör değiştirmek en sık yapılan ve en pahalı hatadır: sensör sağlamdır, ölçtüğü şey kaymıştır. Kodun 'sensör devresi' değil 'korelasyon' demesi zaten bunu söylüyor."
+          },
+          {
+            "label": "Kam mili sensörü bozulmuş, değiştirilir",
+            "verdict": "sensor-bozuk",
+            "explain": "Devre kodu ayrı yazılır. Korelasyon kodu sinyalin varlığından değil, konumundan şikâyet eder."
+          },
+          {
+            "label": "Kumanda yazılımı güncellenmeli",
+            "verdict": "yazilim",
+            "explain": "Yazılım mekanik kaymayı düzeltmez; kod mekanik bir gerçeği bildiriyor."
+          },
+          {
+            "label": "Akü voltajı düşük olduğu için sinyal kaymış",
+            "verdict": "voltaj",
+            "explain": "Düşük voltaj başka kodlar üretir; korelasyon penceresi voltajla kaymaz."
+          }
+        ]
+      },
+      "camera": "motor-on",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Kodu okumadan önce tahmin yürütme. Elinde tarayıcı olmadan bu adımın cevabı yok."
+      },
+      "teachingNote": "Korelasyon kodunun tek başına 'zincir uzamış' demediğini de bilmek gerekir: aynı kodu kaymış bir kasnak, atlamış bir diş ya da tıkalı bir VVT süzgeci de verir. Kod seni bölgeye götürür, ölçüm parçaya."
+    },
+    {
+      "id": 3,
+      "instruction": "Zincir kapağını açtın. Gergi pistonunun dışarı çıkmış boyunu ölçüyorsun. Montaj kaydındaki değer 8 mm, senin ölçtüğün 21 mm. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.zincir-gergisi",
+        "unit": "mm",
+        "acceptRange": [
+          12.8,
+          13.2
+        ]
+      },
+      "camera": "motor-on",
+      "hint": "Ölçtüğün boydan kayıttaki boyu çıkar.",
+      "commonMistake": {
+        "if": "yanlis-olcum",
+        "feedback": "İki boyu da yeniden oku: kayıttaki montaj boyu ve şu anki boy. İstenen tek bir sayı değil, ikisinin farkı."
+      },
+      "teachingNote": "Zincirin uzamasını doğrudan ölçmek zordur — zincir yerindeyken cetvel tutulacak bir yer yoktur. Gergi bu yüzden dolaylı bir mastardır: zincir uzadıkça boşluğu kapatmak için piston daha çok dışarı çıkar. Çıkma boyu, uzamanın kaydını tutar. Bazı motorlarda gergi gövdesine bu iş için çentik atılmıştır ve kılavuz 'şu çentiği geçtiyse değiştir' der. Buradaki 8 ve 21 mm senaryo okumalarıdır; sınır değeri üreticinin belgesindedir ve motora göre değişir."
+    },
+    {
+      "id": 4,
+      "instruction": "Uzama doğrulandı. Sıra parça listesinde.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.zincir-kizagi",
+        "question": "Ne değişecek?",
+        "options": [
+          {
+            "label": "Takımın tamamı: zincir, gergi, kızaklar ve dişliler — hepsi birlikte aşındı, biri yenilenip diğerleri kalırsa yeni parça eski aşınmayı takip eder",
+            "verdict": "takim-halinde",
+            "correct": true,
+            "explain": "Zincir uzarken tek başına aşınmaz. Kızakların plastiği zincirin geçtiği yerde oyulur, dişlilerin dişleri tek yönde çengelleşir, gergi pistonu en dış konumuna alışır. Yeni zinciri eski dişliye takarsan zincir o çengelli dişe oturmaz ve çok kısa sürede yeniden ses verir. Bu yüzden üreticiler bu parçaları takım olarak satar. Müşteriye maliyeti anlatırken bunu söylemek gerekir: 'zinciri değiştirdik ama ses geçmedi' cümlesi genelde buradan çıkar."
+          },
+          {
+            "label": "Yalnız zincir; kızaklar dayanır",
+            "verdict": "yalniz-zincir",
+            "explain": "Kızak zincirle birlikte aşınmıştır ve yeni zincir eski oyuğa oturur."
+          },
+          {
+            "label": "Yalnız gergi; zincir sağlam görünüyor",
+            "verdict": "yalniz-gergi",
+            "explain": "Gergi uzamanın sonucudur, sebebi değil. Yeni gergi uzamış zinciri bir süre daha idare eder, sonra o da sonuna dayanır."
+          },
+          {
+            "label": "Zincir ve gergi; dişliler pahalı, kalsın",
+            "verdict": "disli-kalsin",
+            "explain": "Fiyat bir mühendislik gerekçesi değildir. Çengelleşmiş diş yeni zinciri yer."
+          }
+        ]
+      },
+      "camera": "motor-on"
+    },
+    {
+      "id": 5,
+      "instruction": "Sökmeden önceki hazırlık. Usta yanında duruyor ve elini tutuyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.triger-isareti",
+        "tool": "tool.onarim-kilavuzu",
+        "question": "Zinciri çıkarmadan önce ne yapılır?",
+        "options": [
+          {
+            "label": "Motor 1. silindir üst ölü noktaya getirilir, kılavuzdaki bütün işaretlerin hizada olduğu görülür ve kaydedilir; zincir çıktıktan sonra krank da kam da tek başına çevrilmez",
+            "verdict": "unn-ve-isaret",
+            "correct": true,
+            "explain": "Bu adım işin tamamının dayandığı noktadır. Üst ölü noktada bütün işaretler hizadadır ve bu hiza referansındır — sökmeden önce görmediğin bir hizayı takarken kuramazsın. Kaydetmek de önemlidir: fotoğraf ya da not, çünkü iş yarıda kalırsa hafızan değil kaydın konuşur. Zincir çıktığında krank ile kam arasındaki bağ da kalkar; birini çevirmek diğerini beklemez ve supap pistona oturur. O yüzden bu iki kural birlikte öğretilir."
+          },
+          {
+            "label": "Doğrudan gergi sökülür, işaretler takarken bakılır",
+            "verdict": "dogrudan-sok",
+            "explain": "Takarken bakılacak referans, sökmeden önce görülmemişse yoktur."
+          },
+          {
+            "label": "Krank istenen yere zincir çıktıktan sonra çevrilir",
+            "verdict": "sonra-cevir",
+            "explain": "Zincir çıktıktan sonra krankı çevirmek supabı pistona oturtur — motorun kendini yediği an tam olarak budur."
+          },
+          {
+            "label": "Kam kasnağı cıvatası önce gevşetilir",
+            "verdict": "kam-civatasi",
+            "explain": "Zincir gergiyken gevşetilir ama bu ilk adım değil; önce referans kurulur."
+          }
+        ]
+      },
+      "camera": "motor-on",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "İşaretlerin yerini ezberden bilemezsin. Bu adımda elinde onarım kılavuzu olmalı."
+      }
+    },
+    {
+      "id": 6,
+      "instruction": "Yeni takım takıldı, işaretler hizada. Şimdi krankı elle iki tam tur çevirip işaretlerin yerine geldiğini göreceksin. Sıkma yönünde çevir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.krank-kasnagi",
+        "direction": "cw",
+        "turns": 2,
+        "tool": "tool.krank-cevirme-kolu",
+        "requiresGesture": true
+      },
+      "camera": "motor-on",
+      "hint": "Krank iki tur dönünce kam bir tur döner; işaretler ancak o zaman aynı anda hizaya gelir.",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Motor kendi çalışma yönünde çevrilir. Ters çevirmek gergiyi boşa alır ve zincir dişten atlayabilir."
+      },
+      "teachingNote": "İki tur şart, çünkü dört zamanlı bir motorda kam mili kranka göre yarı hızda döner: işaretlerin hepsinin aynı anda hizaya gelmesi ancak krankın ikinci turunda olur. Bir tur çevirip 'oldu' demek, kamın yarısını hiç kontrol etmemek demektir. Elle çevirmenin ikinci faydası da vardır: bir yerde sertlik hissedersen supap pistona değiyor demektir ve marşa basmadan durursun."
+    },
+    {
+      "id": 7,
+      "instruction": "İş bitti, kod silindi, ses yok. Müşteri soruyor: 'Zincir ömürlük değil miydi?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-filtresi",
+        "question": "Uzamayı hızlandıran neydi?",
+        "options": [
+          {
+            "label": "Uzun yağ değişim aralıkları: zincir yağ içinde çalışır ve gergi yağ basıncıyla iter — eskimiş, kirlenmiş yağ hem yağlamayı hem gergiyi zayıflatır",
+            "verdict": "yag-bakimi",
+            "correct": true,
+            "explain": "Zincirin ömrü bir takvim değil, bir bakım sonucudur. Her baklada bir pim ve bir burç vardır; uzama dediğimiz şey bu pimlerin aşınmasıdır ve aşınmayı önleyen tek şey aralarındaki yağ filmidir. Kirli ya da eskimiş yağ o filmi kuramaz. Aynı yağ gerginin de çalışma akışkanıdır; kirlenirse süzgeci tıkar, basınç geç kurulur, zincir daha uzun süre boşta kalır. Kayıttaki 22.000 ve 25.000 km'lik aralıklar bu arızanın gerçek sebebidir — zincir yalnız faturayı ödeyen parçadır."
+          },
+          {
+            "label": "Zincirli motorlar kayışlı motorlardan daha zayıftır",
+            "verdict": "zincir-zayif",
+            "explain": "Zincir bakımlı kullanıldığında kayıştan uzun ömürlüdür; buradaki sorun tipte değil bakımdadır."
+          },
+          {
+            "label": "Kilometre yüksek, normal ömrünü doldurmuş",
+            "verdict": "kilometre",
+            "explain": "Kilometre tek başına açıklamaz; aynı kilometrede bakımlı motorlarda zincir uzamaz."
+          },
+          {
+            "label": "Yakıt kalitesi düşük",
+            "verdict": "yakit",
+            "explain": "Yakıt zinciri yağlamaz; bu arıza yağ tarafındadır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "soran": "Müşteri bekliyor",
+    "question": "Araç sahibi: 'Bu kadar masraf olacağını bilseydim... Bir daha olmaması için ne yapayım?'",
+    "options": [
+      {
+        "label": "Zincir uzamıştı; kam kranka göre kaymıştı ve kumanda bunu kod olarak yazdı. Zincir, gergi, kızaklar ve dişlileri takım olarak değiştirdik. Uzamanın sebebi yağ: kayıtta 22.000 ve 25.000 km'lik aralıklar var, zincir yağ içinde çalışır ve gergi yağ basıncıyla iter. Üreticinin verdiği aralığa dönerseniz bu iş tekrarlanmaz",
+        "verdict": "sebep-ve-onlem",
+        "correct": true,
+        "explain": "Cevap üç şeyi sırayla yapıyor: ne bulunduğunu, ne yapıldığını ve bir daha olmaması için müşterinin elindeki tek kolu söylüyor. Son kısım önemli — müşteri 'ne yapayım' diye sorduğunda ona yapabileceği bir şey verilmezse aynı araç aynı arızayla döner."
+      },
+      {
+        "label": "Zincirler bir gün uzar, yapacak bir şey yok",
+        "verdict": "kader",
+        "explain": "Sebebi bilinen bir arızaya kader denmez; müşteriye elindeki kol söylenir."
+      },
+      {
+        "label": "Bir sonrakinde daha erken gelin",
+        "verdict": "erken-gel",
+        "explain": "Erken gelmek uzamayı yavaşlatmaz; yağ bakımı yavaşlatır."
+      },
+      {
+        "label": "Sensörü de değiştirseydik daha garanti olurdu",
+        "verdict": "sensor-de",
+        "explain": "Sensör sağlamdı. Gereksiz parça satmak güveni bitirir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Kam-krank korelasyon kodu ne anlatır?",
+        "a": "iliski-kaymis",
+        "options": [
+          {
+            "verdict": "iliski-kaymis",
+            "label": "İki sinyalin birbirine göre konumu beklenen pencerenin dışına çıkmıştır",
+            "explain": "Kod tek bir sensörden değil, iki sinyalin ilişkisinden şikâyet eder."
+          },
+          {
+            "verdict": "sensor-arizali",
+            "label": "Kam mili sensörü arızalıdır",
+            "explain": "Sensör devre arızası ayrı kod yazar."
+          },
+          {
+            "verdict": "yag-basinci",
+            "label": "Yağ basıncı düşüktür",
+            "explain": "Yağ basıncının kendi kodu vardır."
+          },
+          {
+            "verdict": "aku",
+            "label": "Akü zayıftır",
+            "explain": "Korelasyon penceresi akü voltajıyla kaymaz."
+          }
+        ]
+      },
+      {
+        "q": "Zincir uzamışsa neden takım halinde değişir?",
+        "a": "birlikte-asindi",
+        "options": [
+          {
+            "verdict": "birlikte-asindi",
+            "label": "Kızaklar oyulmuş, dişler çengelleşmiştir; yeni zincir eski aşınmayı takip eder",
+            "explain": "Parçalar birlikte aşınır, birlikte yenilenir."
+          },
+          {
+            "verdict": "ucuz",
+            "label": "Takım almak daha ucuza gelir",
+            "explain": "Gerekçe fiyat değil, aşınmanın ortaklığıdır."
+          },
+          {
+            "verdict": "garanti",
+            "label": "Üretici garanti şartı koyar",
+            "explain": "Garanti şartı olabilir ama sebep mekaniktir."
+          },
+          {
+            "verdict": "gerekmez",
+            "label": "Gerekmez, yalnız zincir yeter",
+            "explain": "Yeni zincir çengelli dişe oturmaz ve kısa sürede ses verir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 8 ve 21 mm gergi piston boyları senaryo okumalarıdır; istenen üreticinin sınır değeri değil, iki okuma arasındaki farktır. Gergi çıkma sınırı, zincir uzama toleransı, kam sapma penceresi ve takım parça numaraları bilinçle VERİLMEDİ — hepsi motora özgüdür ve onarım kılavuzundan okunur.",
+    "kapsam": "Ders zincirli zaman ayarını anlatır; kayışlı sistemin kendi dersi motor.triger-degisimi'dir. Korelasyon kodunun diğer sebepleri (kaymış kasnak, tıkalı VVT süzgeci) burada yalnız anılır, VVT tarafı motor.vvt dersinde işlenir.",
+    "reviewedByMechanic": false
+  }
+}

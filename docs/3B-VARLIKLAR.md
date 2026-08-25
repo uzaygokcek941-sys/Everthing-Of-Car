@@ -71,6 +71,13 @@ hedefinin çok altında.
 borusu, ön ve arka lambda sensörleri, katalizör, DPF, EGR valfi ve EGR borusu.
 Motor sahnesi 63 düğüm, 136 KB.
 
+**Aşama 10 (supap ve zaman ayarı)** için on parça: zincir, zincir kızağı,
+zincir gergisi, VVT ünitesi, VVT selenoidi, VVT süzgeci, hidrolik itici,
+supap tırnağı, supap yayı ve supap keçesi. Motor sahnesi 73 düğüm, 156 KB.
+Bu sahnede artık hem triger kayışı hem zincir duruyor; gerçek bir motorda
+ikisi bir arada olmaz ama ikisinin de dersi var. Sahne bir öğretim modelidir,
+bir motorun kopyası değil — bu ayrım `build-models.mjs` içinde de yazılı.
+
 **Bu oturumda indirme denenmedi mi?** Denendi: `api.polyhaven.com`,
 `dl.polyhaven.org` ve `ambientcg.com` çalışma ortamının çıkış proxy'si
 tarafından kapalı (CONNECT'e 403). Bu yüzden yeni varlık indirilmedi ve

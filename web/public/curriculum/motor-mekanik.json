@@ -619,7 +619,7 @@
         {
           "id": "motor.zincir-uzamasi",
           "title": "Zincir uzaması, gergi ve kam korelasyonu",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "zincir",
             "korelasyon-kodu"
@@ -629,7 +629,7 @@
         {
           "id": "motor.vvt",
           "title": "VVT / kam faz ayarı",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "yag-basinci-iliskisi",
             "suzgec"
@@ -639,7 +639,7 @@
         {
           "id": "motor.hidrolik-itici",
           "title": "Hidrolik itici sesi",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "soguk-tikirti",
             "yag-kalitesi"
@@ -649,7 +649,7 @@
         {
           "id": "motor.supap-kecesi",
           "title": "Supap keçesi ve mavi duman",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "duman-zamani",
             "kece-degisimi"

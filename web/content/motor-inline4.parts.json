@@ -70,7 +70,17 @@
     "part.egr-valfi": "egr_valfi",
     "part.egr-borusu": "egr_borusu",
     "part.su-pompasi-kasnagi": "su_pompasi_kasnagi",
-    "part.blok": "blok"
+    "part.blok": "blok",
+    "part.zincir": "zincir",
+    "part.zincir-kizagi": "zincir_kizagi",
+    "part.zincir-gergisi": "zincir_gergisi",
+    "part.vvt-unitesi": "vvt_unitesi",
+    "part.vvt-selenoidi": "vvt_selenoidi",
+    "part.vvt-suzgeci": "vvt_suzgeci",
+    "part.hidrolik-itici": "hidrolik_itici",
+    "part.supap-tirnagi": "supap_tirnagi",
+    "part.supap-yayi": "supap_yayi",
+    "part.supap-kecesi": "supap_kecesi"
   },
   "_notes": {
     "file": "GLB public/ altındadır, buraya /models/... olarak yazılır. Boşsa uygulama yer tutucu motoru gösterir.",

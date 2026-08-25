@@ -146,6 +146,28 @@ const MODELLER = {
     ["kam_mili", cyl(0.022, 0.56, 16), [0, 0.80, -0.08], "celik", EKSEN_X],
     ["supap", cyl(0.008, 0.10, 10), [-0.21, 0.75, -0.08], "celik"],
 
+    // Zincirli zaman ayarı. Gerçek bir motorda ya kayış ya zincir vardır;
+    // bu sahnede ikisi de duruyor çünkü ikisinin de dersi var. Öğretim
+    // modeli, motor değil — kayış -Z'de, zincir onun arkasında.
+    ["zincir", box(0.012, 0.36, 0.040), [-0.42, 0.63, -0.06], "celik"],
+    ["zincir_kizagi", box(0.010, 0.30, 0.020), [-0.44, 0.63, -0.10], "plastik"],
+    ["zincir_gergisi", box(0.050, 0.060, 0.050), [-0.42, 0.55, -0.14], "dokum"],
+
+    // Kam faz ayarı. Faz ayarlayıcı kam milinin burnunda oturur ve yağ
+    // basıncıyla çalışır: selenoid yağı ona yönlendirir, süzgeç selenoidin
+    // önündedir. Bu sıra dersin kendisidir — kirli yağ önce süzgeci tıkar.
+    ["vvt_unitesi", cyl(0.075, 0.045, 24), [-0.36, 0.76, -0.14], "celik", EKSEN_X],
+    ["vvt_selenoidi", cyl(0.020, 0.070, 12), [-0.28, 0.86, -0.10], "kapak", EKSEN_X],
+    ["vvt_suzgeci", cyl(0.010, 0.018, 10), [-0.235, 0.86, -0.10], "celik", EKSEN_X],
+
+    // Supap takımı, kamdan aşağı doğru: hidrolik itici → tırnak → yay →
+    // keçe. Keçe en altta, gaydın üstünde durur; mavi duman dersinin
+    // hedefi o.
+    ["hidrolik_itici", cyl(0.017, 0.024, 12), [-0.21, 0.787, -0.08], "celik"],
+    ["supap_tirnagi", cyl(0.010, 0.010, 10), [-0.21, 0.768, -0.08], "celik"],
+    ["supap_yayi", cyl(0.016, 0.055, 12), [-0.21, 0.735, -0.08], "celik"],
+    ["supap_kecesi", cyl(0.011, 0.014, 10), [-0.21, 0.702, -0.08], "hortum"],
+
     ["termostat_kapagi", box(0.10, 0.09, 0.08), [-0.05, 0.60, 0.22], "dokum"],
     ["termostat", cyl(0.026, 0.030, 16), [-0.05, 0.60, 0.265], "celik", EKSEN_Z],
     ["ust_hortum", cyl(0.022, 0.34, 12), [-0.05, 0.62, 0.43], "hortum", EKSEN_Z],
