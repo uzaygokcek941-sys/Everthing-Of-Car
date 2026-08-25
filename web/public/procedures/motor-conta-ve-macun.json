@@ -1,0 +1,354 @@
+{
+  "id": "motor.conta-ve-macun",
+  "area": "motor-mekanik",
+  "stage": 9,
+  "title": "Conta, Keçe ve Sızdırmazlık Macunu Seçimi",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 22,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 152.000 km",
+    "complaint": "Supap kapağından yağ sızıyor. Bir yerde macun çekmişler, iki hafta sonra yine başlamış.",
+    "history": "Fatura duruyor: 'conta değişti' yazıyor ama contanın kendisi listede yok.",
+    "ustaNotu": "Macun contanın yerine geçmez. Nerede macun kullanılır, nerede kullanılmaz — bugün onu öğreneceksin."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.duzlem-olcumu"
+  ],
+  "learningGoals": [
+    "Conta, keçe ve macunun ayrı işler için var olduğunu bilmek",
+    "Macunun doğru kullanıldığı yeri ve yanlış kullanımının sonucunu görmek",
+    "Yüzey hazırlığının sızdırmazlığın yarısı olduğunu kavramak"
+  ],
+  "safety": [
+    {
+      "rule": "Sızdırmazlık ürünleri havalandırılmış ortamda ve eldivenle kullanılır",
+      "why": "Çoğu macun ve conta sökücü çözücü içerir; solunması baş dönmesi yapar, cilde sürekli teması tahriş eder ve bazıları göze kaçtığında kalıcı hasar bırakır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Eski conta artığı metal kazıyıcıyla temizlenmez",
+      "why": "Alüminyum yüzeyde bırakılan her çizik yeni bir kaçak yoludur ve o çizik taşlanmadan gitmez. Artık uygun çözücü ve yumuşak yöntemle alınır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.conta-sokucu",
+      "label": "Conta artığı çözücüsü",
+      "required": true
+    },
+    {
+      "id": "tool.macun",
+      "label": "Sızdırmazlık macunu (üreticinin belirttiği tip)",
+      "required": true
+    },
+    {
+      "id": "tool.tork-anahtari",
+      "label": "Tork anahtarı",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Supap kapağını söktün: contanın yerinde kalın bir macun şeridi var, conta yok.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Neden tutmamış?",
+        "options": [
+          {
+            "label": "Macun boşluğu doldurur ama conta gibi yaylanmaz; ısı çevrimlerinde genleşen kapakla birlikte hareket edemez ve çatlar",
+            "verdict": "yaylanmaz",
+            "correct": true,
+            "explain": "Conta esnektir: iki yüzey ısıyla genleşip büzülürken aradaki boşluğu takip eder ve sızdırmazlığı sürdürür. Macun ise kürlendikten sonra sert bir dolgudur; hareketi takip edemez, önce çatlar sonra parça parça kopar. Kopan parçalar da yağ devresine gider ve süzgeci tıkar. Bu yüzden conta yerine macun kullanmak yalnız işe yaramaz değil, ikinci bir arıza üretir. Faturada contanın olmaması da tesadüf değil — o iş baştan eksik yapılmış."
+          },
+          {
+            "label": "Yanlış marka macun kullanılmış",
+            "verdict": "marka",
+            "explain": "Hiçbir marka macun contanın işini görmez; sorun ürün değil, yöntem."
+          },
+          {
+            "label": "Yeterince kalın sürülmemiş",
+            "verdict": "ince-surulmus",
+            "explain": "Daha kalın macun daha çok çatlar; kalınlık çözüm değildir."
+          },
+          {
+            "label": "Kapak eğilmiş",
+            "verdict": "kapak-egik",
+            "explain": "Kapak da kontrol edilir ama buradaki asıl hata contanın hiç takılmamış olmasıdır."
+          }
+        ]
+      },
+      "camera": "engine-top",
+      "hint": "Motor ısınıp soğurken parçalar ne yapıyor? Macun onu takip edebilir mi?"
+    },
+    {
+      "id": 2,
+      "instruction": "Kılavuza baktın: bu kapak için conta tarif edilmiş, macun yalnız iki köşede.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Macun nerede kullanılır?",
+        "options": [
+          {
+            "label": "Contanın devamlılığının bozulduğu yerlerde: iki parçanın birleştiği köşelerde, yarım ay boşluklarda ve kılavuzun gösterdiği noktalarda",
+            "verdict": "kose-ve-birlesme",
+            "correct": true,
+            "explain": "Macunun meşru işi contayı desteklemektir, yerini almak değil. Kapak contası ile kam yatağı kapaklarının birleştiği köşelerde conta kesintiye uğrar; orada küçük bir macun boncuğu boşluğu kapatır. Kılavuz bu noktaları çizimle gösterir ve genellikle miktarını da söyler. Fazla macun taşar, içeri sarkar ve kopup yağ devresine gider — yani 'bol olsun' diye sürülen macun, korumaya çalıştığı motoru tıkar."
+          },
+          {
+            "label": "Her contanın altına ince bir kat sürülür",
+            "verdict": "her-contaya",
+            "explain": "Çoğu conta kuru takılır; altına sürülen macun contayı kaydırır ve sızdırmazlığı bozar."
+          },
+          {
+            "label": "Yalnız eski contalar tekrar kullanılırken",
+            "verdict": "eski-conta",
+            "explain": "Tek kullanımlık bir conta macunla da yenilenmez; yenisi takılır."
+          },
+          {
+            "label": "Macun kullanılmaz, gereksizdir",
+            "verdict": "hic-kullanilmaz",
+            "explain": "Belirli noktalarda gereklidir ve kılavuz bunu tarif eder."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 3,
+      "instruction": "Kılavuz macun boncuğunun kalınlığını veriyor. Uygulanan şeridi ölçtün: kılavuz 3 mm diyor, buradaki şerit 9 mm çıktı. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.supap-kapagi",
+        "unit": "mm",
+        "acceptRange": [
+          5.8,
+          6.2
+        ]
+      },
+      "camera": "engine-top",
+      "hint": "Ölçtüğün kalınlıktan kılavuz değerini çıkar.",
+      "teachingNote": "Macun miktarı bir hassasiyet değil, bir sınırdır: az olursa boşluk kapanmaz, fazla olursa sıkılırken içeri ve dışarı taşar. İçeri taşan kısım kürlenip koptuğunda yağ süzgecine gider; dışarı taşan kısım ise yalnız görüntüdür ama işin özensiz yapıldığını da gösterir. Kılavuzun verdiği boncuk çapı bu iki riski birden dengeler. Buradaki 3 ve 9 mm senaryo okumalarıdır; gerçek değer üreticinin belgesindedir."
+    },
+    {
+      "id": 4,
+      "instruction": "Keçe konusuna geçtin. Usta soruyor: 'Conta ile keçenin farkı ne?'",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.arka-kece",
+        "question": "Fark nedir?",
+        "options": [
+          {
+            "label": "Conta iki sabit yüzey arasında sızdırmazlık yapar; keçe ise DÖNEN bir mile karşı sızdırır ve dudağı yayla mile bastırılır",
+            "verdict": "sabit-ve-donen",
+            "correct": true,
+            "explain": "İkisi farklı problemleri çözer. Conta iki durağan yüzey arasına sıkışır ve orada kalır. Keçe ise dönen bir milin çevresinde çalışır: içindeki ince dudak yayla mile bastırılır ve yağ filminin üstünden sızdırmazlık kurar. Bu yüzden keçenin dudağı zedelenirse ya da mil yüzeyinde bir iz oluşmuşsa yeni keçe de tutmaz. Keçe takarken dudağın yönü de önemlidir: yağ tarafına bakmalıdır, ters takılan keçe ilk günden kaçırır."
+          },
+          {
+            "label": "Fark yoktur, ikisi de contadır",
+            "verdict": "fark-yok",
+            "explain": "Biri durağan, diğeri dönen yüzey içindir ve yapıları tamamen farklıdır."
+          },
+          {
+            "label": "Keçe daha kalın bir contadır",
+            "verdict": "kalin-conta",
+            "explain": "Kalınlık değil, çalışma prensibi farklıdır."
+          },
+          {
+            "label": "Keçe yalnız suya, conta yağa karşıdır",
+            "verdict": "su-yag",
+            "explain": "İkisi de yağ, su ya da gaz için kullanılabilir; fark yüzeyin dönüp dönmediğidir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Yeni conta takılacak. Yüzeyi hazırlıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Yüzey hazırlığında ne yapılır, ne yapılmaz?",
+        "options": [
+          {
+            "label": "Artık uygun çözücü ve yumuşak yöntemle alınır, yüzey yağdan arındırılıp kurulanır; metal kazıyıcı ve zımpara kullanılmaz",
+            "verdict": "cozucu-ve-yagsiz",
+            "correct": true,
+            "explain": "Alüminyum yumuşaktır ve metal kazıyıcının bıraktığı her çizik bir kaçak yoludur — o çizik taşlanmadan gitmez. Zımpara ise yüzeyden malzeme alır ve düzlemi bozar. Doğru yol, artığı kimyasal olarak yumuşatıp yumuşak bir yöntemle almaktır. İkinci ve sık atlanan adım yağdan arındırmaktır: yağlı bir yüzeye macun tutunmaz ve conta kayar. Sızdırmazlığın yarısı yüzey hazırlığında biter; kalan yarısı doğru parça ve doğru torktur."
+          },
+          {
+            "label": "Metal kazıyıcıyla iyice kazınır",
+            "verdict": "kaziyici",
+            "explain": "Alüminyumda çizik bırakır ve o çizik yeni bir kaçak yoludur."
+          },
+          {
+            "label": "Zımparalanır, pürüzsüz olsun",
+            "verdict": "zimpara",
+            "explain": "Zımpara malzeme alır ve düzlemi bozar."
+          },
+          {
+            "label": "Temizliğe gerek yok, yeni conta oturur",
+            "verdict": "temizlik-gerekmez",
+            "explain": "Eski artık yeni contanın tam oturmasını engeller ve o noktadan kaçırır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 6,
+      "instruction": "Kapak takılacak. Kılavuzda tork değeri ve sıra var.",
+      "interaction": {
+        "type": "rotate-to-torque",
+        "target": "part.motor-kapagi-civata",
+        "direction": "cw",
+        "targetTorqueNm": 10,
+        "toleranceNm": 2,
+        "tool": "tool.tork-anahtari"
+      },
+      "camera": "engine-top",
+      "hint": "Kapak cıvataları düşük torkludur. Klik sesinden sonra çevirme.",
+      "commonMistake": {
+        "if": "asiri-sikma",
+        "feedback": "Fazla sıktın. Supap kapağı cıvataları düşük torkludur; fazla sıkma contayı ezer ve kapağı eğer. Ezilmiş bir conta ilk ısınmada kaçırmaya başlar, eğilmiş kapak ise artık hiçbir conta ile tutmaz.",
+        "agirlik": "pahali"
+      },
+      "teachingNote": "Bu adımdaki tork değeri bir EGZERSİZ değeridir ve gerçek bir araca ait değildir; amacı klik noktasını ve aşırı sıkmanın sonucunu göstermektir. Gerçek işte değer üreticinin kılavuzundan okunur."
+    },
+    {
+      "id": 7,
+      "instruction": "Kapak takıldı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.supap-kapagi",
+        "question": "Macun kullanıldıysa ne yapılır?",
+        "options": [
+          {
+            "label": "Üreticinin verdiği kürlenme süresi beklenir; motor bu süre dolmadan çalıştırılmaz ve yağ konulmaz",
+            "verdict": "kurlenme-suresi",
+            "correct": true,
+            "explain": "Macun kürlenirken kimyasal olarak sertleşir ve bu süre boyunca basınca dayanmaz. Süre dolmadan çalıştırılan motorda yağ basıncı henüz sertleşmemiş macunu yerinden atar; iş görünürde bitmiştir ama iki gün sonra sızıntı başlar. Bekleme süresi bir öneri değil, ürünün çalışma şartıdır ve kutusunun üstünde yazar. Aynı şekilde macun sürüldükten sonra parçanın hemen birleştirilmesi gerekir — açıkta bekleyen macun yüzeyde film yapar ve yapışmaz."
+          },
+          {
+            "label": "Hemen çalıştırılır, ısı macunu kurutur",
+            "verdict": "hemen-calistir",
+            "explain": "Isı kürlenmeyi hızlandırmaz; basınç ise henüz sertleşmemiş macunu atar."
+          },
+          {
+            "label": "Bir saat yeter",
+            "verdict": "bir-saat",
+            "explain": "Süre ürüne göre değişir ve kutusunda yazar; tahmin edilmez."
+          },
+          {
+            "label": "Kürlenme süresi diye bir şey yoktur",
+            "verdict": "yoktur",
+            "explain": "Her sızdırmazlık ürününün kürlenme süresi vardır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Geçen sefer de aynı yerden yapmışlardı.'",
+    "options": [
+      {
+        "label": "Geçen sefer conta takılmamış, yerine macun çekilmiş — faturada da conta yok. Macun boşluğu doldurur ama conta gibi yaylanmaz; motor ısınıp soğudukça çatlar. Biz yüzeyi temizleyip doğru contayı taktık, macunu yalnız kılavuzun gösterdiği iki köşede kullandık ve kürlenme süresini bekledik",
+        "verdict": "conta-yerine-macun",
+        "correct": true,
+        "explain": "Cevap somut bir kanıtla başlıyor: faturada conta yok. Sonra macunun neden tutmadığını mekanik olarak açıklıyor ve bu seferki işin üç farkını sayıyor. Müşteri 'aynı yer' derken aynı işi kastediyordu; farklı bir iş yapıldığını göstermek gerekiyor."
+      },
+      {
+        "label": "Bu sefer daha iyi macun kullandık",
+        "verdict": "daha-iyi-macun",
+        "explain": "Sorun macunun kalitesi değil, contanın hiç takılmamış olmasıydı."
+      },
+      {
+        "label": "Onlar acele etmiş",
+        "verdict": "acele",
+        "explain": "Suçlama bilgi taşımaz; müşteriye ne yapıldığı anlatılır."
+      },
+      {
+        "label": "Bu bölge zaten sızdırır",
+        "verdict": "zaten-sizdirir",
+        "explain": "Doğru takılmış bir conta sızdırmaz; bu cevap yapılan işi değersizleştirir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru",
+      "torkToleransIcinde"
+    ],
+    "questions": [
+      {
+        "q": "Conta yerine macun kullanılırsa ne olur?",
+        "a": "catlar",
+        "options": [
+          {
+            "verdict": "catlar",
+            "label": "Macun yaylanmaz; ısı çevrimlerinde çatlar, kopan parçalar yağ devresine gider",
+            "explain": "Conta esnektir ve genleşen yüzeyleri takip eder; macun kürlendikten sonra sert bir dolgudur."
+          },
+          {
+            "verdict": "tutar",
+            "label": "Tutar, hatta daha iyi sızdırmazlık verir",
+            "explain": "İlk günlerde tutabilir; ısı çevrimleri onu çatlatır."
+          },
+          {
+            "verdict": "fark-yok",
+            "label": "Fark yoktur",
+            "explain": "Çalışma prensipleri farklıdır."
+          },
+          {
+            "verdict": "kolay",
+            "label": "Yalnız sökmesi zorlaşır",
+            "explain": "Sökme zorluğu en küçük sorundur; asıl sorun sızdırmazlığın kaybıdır."
+          }
+        ]
+      },
+      {
+        "q": "Keçe ile contanın temel farkı nedir?",
+        "a": "donen-yuzey",
+        "options": [
+          {
+            "verdict": "donen-yuzey",
+            "label": "Keçe dönen bir mile karşı sızdırır; dudağı yayla mile bastırılır",
+            "explain": "Conta iki durağan yüzey arasına sıkışır."
+          },
+          {
+            "verdict": "kalinlik",
+            "label": "Keçe daha kalındır",
+            "explain": "Fark kalınlık değil, çalışma prensibidir."
+          },
+          {
+            "verdict": "malzeme",
+            "label": "Keçe kauçuk, conta metaldir",
+            "explain": "İkisi de çeşitli malzemelerden olabilir."
+          },
+          {
+            "verdict": "su-yag",
+            "label": "Keçe suya, conta yağa karşıdır",
+            "explain": "İkisi de her akışkan için kullanılabilir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 3 ve 9 mm senaryo okumalarıdır; istenen üreticinin değeri değil, iki okuma arasındaki farktır. Adım 6'daki tork bir EGZERSİZ değeridir ve gerçek bir araca ait değildir; amacı klik noktasını ve aşırı sıkmanın sonucunu göstermektir. Macun tipi, boncuk çapı, kürlenme süresi ve kapak cıvatası torku bilinçle VERİLMEDİ; hepsi araca ve ürüne özgüdür.",
+    "kapsam": "Sızdırmazlık ürünlerinin kimyasal sınıfları (silikon, anaerobik, RTV) ürün belgesinden okunur; uygulama seçim mantığını ve kullanım yerini öğretir, marka önermez.",
+    "reviewedByMechanic": false
+  }
+}

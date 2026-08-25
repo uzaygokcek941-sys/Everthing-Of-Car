@@ -269,7 +269,7 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    olarak açık duruyor ve müfredat kapısı bunu denetliyor. Her derse **kademe**
    (0-7) işlendi ve ekranda görünüyor: aşama konuyu, kademe çırağın ne
    yapabildiğini söyler. Aşama kilidi artık geçmeye bakıyor — denemeye değil
-7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **6/47**,
+7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **28/47**,
    aşama aşama ilerliyor:
    - Aşama 1-2: `temel.kilavuz-okuma`, `temel.mekanik-islemler`
    - **Aşama 3-4 tamam**: `motor.tipler-ve-atesleme-sirasi`,
@@ -285,11 +285,20 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
      `motor.katalizor-tikanmasi`, `motor.egr`, `motor.dpf` ve alanın
      sınır dersi `motor.emisyon-sinir`
    Her ders yazıldıktan sonra `web/scripts/ders-oyna.mjs` ile tarayıcıda
-   baştan sona oynanıyor. Soğutma dersleri için sahneye beş yeni parça
+   baştan sona oynanıyor. Betik aşama 9'da **sekiz etkileşim tipinin
+   tamamını** sürer hale geldi: tork ve açı kademesi eklendi ve bunlar
+   diğer çevirmelerden farklı sürülüyor — pay bırakılmadan, sayaç hedef
+   penceresine girer girmez duruluyor, çünkü orada fazlası hatadır. Bu
+   sayede daha önce hiç uçtan uca oynanamamış dört eski ders
+   (`temel.civata-sokme-takma`, `temel.tork-anahtari`,
+   `motor.buji-degisimi`, `motor.silindir-kapagi`) ilk kez oynandı;
+   dördü de 100 puanla geçti. Soğutma dersleri için sahneye beş yeni parça
    üretildi (su pompası, kasnak, alt hortum, fan, fan müşürü) ve radyatör
    nihayet `part.radyator` olarak eşlendi — ayrıntı `docs/3B-VARLIKLAR.md`.
+   - **Aşama 9 (Sabit parçalar ve sızdırmazlık) tamam**:
+     `motor.duzlem-olcumu`, `motor.blok-ve-gomlek`, `motor.conta-ve-macun`
    `MOTOR-MUFREDAT.md` §9'daki ana blok (aşama 5-8) böylece kapandı.
-   Sıradaki: aşama 9-15 (25 ders)
+   Sıradaki: aşama 10-15 (19 ders)
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

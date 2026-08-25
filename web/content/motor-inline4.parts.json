@@ -69,7 +69,8 @@
     "part.dpf": "dpf",
     "part.egr-valfi": "egr_valfi",
     "part.egr-borusu": "egr_borusu",
-    "part.su-pompasi-kasnagi": "su_pompasi_kasnagi"
+    "part.su-pompasi-kasnagi": "su_pompasi_kasnagi",
+    "part.blok": "blok"
   },
   "_notes": {
     "file": "GLB public/ altındadır, buraya /models/... olarak yazılır. Boşsa uygulama yer tutucu motoru gösterir.",

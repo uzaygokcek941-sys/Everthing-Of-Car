@@ -1,0 +1,367 @@
+{
+  "id": "motor.duzlem-olcumu",
+  "area": "motor-mekanik",
+  "stage": 9,
+  "title": "Düzlem Ölçümü: Gönye ve Sentil",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 24,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 187.000 km",
+    "complaint": "Kapak contası patlamış, değiştirildi ama iki ayda yine su kaybetmeye başladı.",
+    "history": "Conta başka bir yerde değişmiş. Motor o dönemde bir kez aşırı ısınmış.",
+    "ustaNotu": "İki ayda giden conta, kötü conta değildir. Oturduğu yüzeye bak."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "temel.olcu-aletleri",
+    "motor.kapak-contasi"
+  ],
+  "learningGoals": [
+    "Contayı sonuç, yüzeyi sebep olarak okumak",
+    "Gönye ve sentille düzlem sapmasını ölçüp limitle karşılaştırmak",
+    "Ölçüm sonucundan taşlama ya da değişim kararı üretmek"
+  ],
+  "safety": [
+    {
+      "rule": "Ölçü aletleri tezgâhta el aletlerinin arasında bırakılmaz",
+      "why": "Gönyenin ölçme kenarı ve sentil yaprakları hassastır; üstlerine düşen bir lokma kenarı ezer ve alet bunu sana söylemez. Yanlış ölçü, ölçmemekten kötüdür.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Ölçüm öncesi yüzey temizlenirken kazıyıcı kullanılmaz",
+      "why": "Alüminyum yüzeyde metal kazıyıcı iz bırakır ve o iz yeni bir kaçak yoludur. Eski conta artığı uygun çözücü ve yumuşak yöntemle alınır.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.gonye",
+      "label": "Ölçü gönyesi (düzlem cetveli)",
+      "required": true
+    },
+    {
+      "id": "tool.sentil",
+      "label": "Sentil takımı",
+      "required": true
+    },
+    {
+      "id": "tool.temizleyici",
+      "label": "Conta artığı çözücüsü",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kapak söküldü. Yeni takılan conta iki ayda gitmiş.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.kapak-contasi",
+        "question": "İlk şüphen ne?",
+        "options": [
+          {
+            "label": "Oturduğu yüzey: kapak ya da blok düzlemi bozulmuş olabilir, özellikle motor bir kez aşırı ısındıysa",
+            "verdict": "yuzey-bozuk",
+            "correct": true,
+            "explain": "Conta iki yüzey arasında sıkışarak sızdırmazlık yapar ve bu ancak iki yüzey düzse mümkündür. Alüminyum silindir kapağı aşırı ısındığında kalıcı olarak eğilir — soğuduğunda eski hâline dönmez. Eğik bir yüzeye takılan yeni conta ilk günlerde tutar, sonra ısı çevrimleriyle o bölgeden ezilir ve kaçırır. Bu araçta geçmişte bir aşırı ısınma var; yani şüphenin dayanağı da var. Yüzey ölçülmeden takılan her conta bir sonraki randevudur."
+          },
+          {
+            "label": "Conta kalitesizdi",
+            "verdict": "conta-kalitesiz",
+            "explain": "Olabilir ama ölçülebilecek bir şey dururken markadan şüphelenmek en son yapılacak iştir."
+          },
+          {
+            "label": "Cıvatalar yeterince sıkılmamış",
+            "verdict": "tork",
+            "explain": "Sıkma torku ve sırası da bir ihtimaldir ve sorulur; ama aşırı ısınma geçmişi yüzeyi çok daha güçlü bir aday yapar."
+          },
+          {
+            "label": "Bu kilometrede normaldir",
+            "verdict": "normal",
+            "explain": "İki ay normal değildir ve sebebi ölçülebilir."
+          }
+        ]
+      },
+      "camera": "engine-top",
+      "hint": "Conta neyin arasında sıkışıyor?"
+    },
+    {
+      "id": 2,
+      "instruction": "Yüzeyi temizledin. Şimdi ölçeceksin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-kapagi",
+        "question": "Düzlem nasıl ölçülür?",
+        "options": [
+          {
+            "label": "Gönye yüzeye konur ve altından geçen boşluk sentille ölçülür; ölçüm boyuna, enine ve iki köşegen üzerinde tekrarlanır",
+            "verdict": "gonye-sentil",
+            "correct": true,
+            "explain": "Gönye bilinen bir düzlemdir; yüzeyle arasında kalan boşluk, yüzeyin o düzlemden ne kadar saptığıdır. Tek bir hat yeterli değildir çünkü eğilme genellikle tek yönlü olmaz: kapak ortasından şişebilir, bir köşesinden düşebilir ya da burulabilir. Bu yüzden en az beş hat ölçülür — boyuna, enine ve iki köşegen. En büyük okuma karar için esas alınır. Sentil yaprağı sıkı geçmelidir; serbest giren yaprak o boşluğu ölçmez, sadece içine girer."
+          },
+          {
+            "label": "Gözle bakılır, eğri görünüyorsa taşlanır",
+            "verdict": "gozle",
+            "explain": "Bu ölçekteki sapma gözle görülmez; conta patlaması için gereken sapma çoğu zaman kâğıt kalınlığındadır."
+          },
+          {
+            "label": "Kumpasla kapak kalınlığı ölçülür",
+            "verdict": "kumpas",
+            "explain": "Kalınlık düzlemi göstermez; eğri bir kapak da her yerde aynı kalınlıkta olabilir."
+          },
+          {
+            "label": "Su dökülüp akış izlenir",
+            "verdict": "su",
+            "explain": "Bu ne tekrarlanabilir ne sayısaldır; karar bir sayıya dayanmalıdır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 3,
+      "instruction": "Ölçtün. Kılavuzdaki azami sapma değeri 0,05 mm; senin en büyük okuman 0,18 mm. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.silindir-kapagi",
+        "unit": "mm",
+        "acceptRange": [
+          0.12,
+          0.14
+        ]
+      },
+      "camera": "engine-top",
+      "hint": "Ölçtüğün değerden limiti çıkar. Kılavuz kararı vermez; kararı bu fark verir.",
+      "teachingNote": "Ölçüm ile limit arasındaki fark, kararın kendisidir: sıfırın altındaysa parça kullanılır, üstündeyse işlem gerekir. Sayıyı görmeden 'biraz eğri' demek bir karar değil, bir izlenimdir. Burada okuma limitin üç katından fazla; bu kapak taşlanmadan hiçbir conta tutmaz. Buradaki 0,05 ve 0,18 mm senaryo okumalarıdır; gerçek azami sapma üreticinin kılavuzundadır ve bu derste bilinçle verilmemiştir."
+    },
+    {
+      "id": 4,
+      "instruction": "Blok yüzeyini de ölçtün: limit içinde.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.blok",
+        "question": "Neden blok da ölçüldü?",
+        "options": [
+          {
+            "label": "Conta iki yüzey arasındadır; birinin düz olması yetmez, ikisi de ölçülür",
+            "verdict": "iki-yuzey",
+            "correct": true,
+            "explain": "Sızdırmazlık iki yüzeyin ortak işidir. Kapak taşlanıp blok eğri bırakılırsa yeni conta yine aynı bölgeden ezilir ve iş baştan alınır — bu sefer kapak bir kez daha taşlanamayacak kadar incelmiş olabilir. Bloğu ölçmek birkaç dakikadır ve kapağı taşlama kararını güvenli kılar. Ayrıca blok yüzeyindeki bir korozyon çukuru ya da erozyon izi de ölçümle birlikte gözle aranır."
+          },
+          {
+            "label": "Gerekmez, kapak yeterlidir",
+            "verdict": "gerekmez",
+            "explain": "Bir yüzeyin düz olması sızdırmazlık için yetmez."
+          },
+          {
+            "label": "Yalnız blok ölçülür, kapak zaten yeni takılmış",
+            "verdict": "yalniz-blok",
+            "explain": "Kapak yeni değil; conta yeniydi. İkisi ayrı şeydir."
+          },
+          {
+            "label": "Blok ölçülemez",
+            "verdict": "olculemez",
+            "explain": "Aynı gönye ve sentille ölçülür."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 5,
+      "instruction": "Kapak cıvatalarından birini inceliyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.kapak-civatasi",
+        "question": "Kapak cıvataları hakkında ne bilinmeli?",
+        "options": [
+          {
+            "label": "Çoğu modern motorda açı torkludur ve tek kullanımlıktır: sıkarken kalıcı olarak uzarlar, ikinci kez kullanılmaz",
+            "verdict": "tek-kullanimlik",
+            "correct": true,
+            "explain": "Açı torklu cıvata, tasarım gereği akma bölgesine kadar gerilir; böylece uzun ısı çevrimleri boyunca kuvvetini korur. Bedeli şudur: bir kez sıkıldığında kalıcı olarak uzamıştır ve ikinci sıkmada aynı kuvveti veremez, çoğu zaman kopar. Kılavuz bu cıvataların yenilenmesini ister ve ölçülerek de kontrol edilebilir — boyu limitin üstündeyse zaten atılır. Yeni conta takıp eski cıvata kullanmak, işi ikinci kez yapmanın en sessiz yoludur."
+          },
+          {
+            "label": "Tekrar kullanılır, temizlenip yağlanır",
+            "verdict": "tekrar-kullan",
+            "explain": "Açı torklu cıvatada bu tehlikelidir; kılavuz aksini söylemedikçe yenilenir."
+          },
+          {
+            "label": "Sıradan cıvatadır",
+            "verdict": "siradan",
+            "explain": "Kapak cıvataları motorun en kritik bağlantılarındandır ve çoğu açı torkludur."
+          },
+          {
+            "label": "Ölçülmez, gözle bakılır",
+            "verdict": "gozle",
+            "explain": "Boy ölçümü basit ve kesin bir kontroldür."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 6,
+      "instruction": "Karar verilecek.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-kapagi",
+        "question": "Kapak taşlansın mı, değişsin mi?",
+        "options": [
+          {
+            "label": "Kapağın kalan kalınlığı ve daha önce taşlanıp taşlanmadığı kontrol edilir; limit içinde kalıyorsa taşlanır, kalmıyorsa değişir",
+            "verdict": "kalinlik-limiti",
+            "correct": true,
+            "explain": "Taşlama malzeme alır ve her taşlama kapağı inceltir. İncelen kapak hem dayanımını kaybeder hem sıkıştırma oranını değiştirir; üstelik kam mili ile krank arasındaki mesafe kısaldığı için bazı motorlarda zaman ayarı da etkilenir. Bu yüzden üreticiler asgari kapak kalınlığı verir. Daha önce bir kez taşlanmış bir kapak ikinci kez taşlanamayabilir; bunu anlamanın yolu ölçmektir, tahmin etmek değil."
+          },
+          {
+            "label": "Her zaman taşlanır, daha ucuz",
+            "verdict": "hep-taslama",
+            "explain": "Kalınlık limiti aşılmışsa taşlanan kapak yeni bir arıza kaynağıdır."
+          },
+          {
+            "label": "Her zaman değişir, garanti olsun",
+            "verdict": "hep-degisim",
+            "explain": "Limit içindeyse taşlama gerçek ve çok daha ucuz bir seçenektir."
+          },
+          {
+            "label": "Müşteri karar versin",
+            "verdict": "musteri-karar",
+            "explain": "Müşteri seçenekler arasından seçer ama seçenekleri ölçüm belirler."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 7,
+      "instruction": "Kapak taşlandı, yüzeyler temiz, yeni conta ve yeni cıvatalar hazır.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.kapak-civatasi",
+        "question": "Montajda sıra nasıl olmalı?",
+        "options": [
+          {
+            "label": "Kılavuzun numara sırasına göre, ortadan dışa doğru ve birkaç kademede; tork kademelerinden sonra açı kademesi uygulanır",
+            "verdict": "sira-ve-kademe",
+            "correct": true,
+            "explain": "Kapak, ortasından dışa doğru ve kademeli sıkılır ki conta yüzeye eşit yayılsın. Tek seferde tam torka çıkmak contayı bir bölgeden ezer ve o bölge daha ilk ısınmada kaçırır. Tork kademelerinden sonra gelen açı kademesi ise cıvatayı tasarlanan gerilmeye taşır — ve o kademede tork anahtarı değil açı ölçer kullanılır, çünkü ölçülen şey artık kuvvet değil dönüştür. Sıra, kademe ve açı: üçü birden uygulanmazsa taşlanan kapak da işe yaramaz."
+          },
+          {
+            "label": "Bir uçtan başlanır, sırayla diğer uca gidilir",
+            "verdict": "bir-uctan",
+            "explain": "Flanş bir taraftan yatar ve conta eşit ezilmez."
+          },
+          {
+            "label": "Hepsi tek seferde tam torka sıkılır",
+            "verdict": "tek-seferde",
+            "explain": "Contayı bir bölgeden ezer; kademe bunun için vardır."
+          },
+          {
+            "label": "Açı kademesi tork anahtarıyla yapılır",
+            "verdict": "aci-tork-anahtari",
+            "explain": "Açı kademesinde ölçülen şey dönüştür; açı ölçer kullanılır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Contayı iki ay önce değiştirmiştim, yine mi para vereceğim?'",
+    "options": [
+      {
+        "label": "Conta suçlu değildi: oturduğu kapak yüzeyi eğrilmişti — motor bir kez aşırı ısınmış ve alüminyum kapak kalıcı olarak sapmış. Ölçtük, sapma limitin üç katıydı; o yüzden hiçbir conta tutmazdı. Kapağı taşlattık, bloğu da ölçüp düz olduğunu gördük, cıvataları yeniledik. Bu sefer conta düz iki yüzey arasında oturuyor",
+        "verdict": "yuzey-olculdu",
+        "correct": true,
+        "explain": "Müşterinin sorusu para hakkında ama cevabı ölçüm hakkında: 'hiçbir conta tutmazdı' cümlesi geçen seferki işin neden başarısız olduğunu suçlamadan açıklıyor. Bloğun da ölçüldüğünü ve cıvataların yenilendiğini söylemek, bu seferkinin neden farklı olduğunu gösteriyor."
+      },
+      {
+        "label": "Bu sefer daha iyi conta taktık",
+        "verdict": "daha-iyi-conta",
+        "explain": "Sorun contanın kalitesi değildi; eğri yüzeye takılan en iyi conta da kaçırır."
+      },
+      {
+        "label": "Geçen seferki usta yanlış yapmış",
+        "verdict": "suclama",
+        "explain": "Meslektaşı suçlamak müşteriye bilgi vermez ve güven de vermez."
+      },
+      {
+        "label": "Motor eski, böyle şeyler olur",
+        "verdict": "eski-motor",
+        "explain": "Ölçülmüş bir sebep varken genelleme yapmak yapılan işi değersizleştirir."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Düzlem ölçümü neden birden çok hat üzerinde yapılır?",
+        "a": "tek-yonlu-degil",
+        "options": [
+          {
+            "verdict": "tek-yonlu-degil",
+            "label": "Eğilme tek yönlü olmaz; kapak ortadan şişebilir, bir köşeden düşebilir ya da burulabilir",
+            "explain": "En az beş hat ölçülür ve en büyük okuma karar için esas alınır."
+          },
+          {
+            "verdict": "alet",
+            "label": "Alet hatasını gidermek için",
+            "explain": "Alet hatası ayrı bir konudur; sebep sapmanın yönünün bilinmemesidir."
+          },
+          {
+            "verdict": "hiz",
+            "label": "Daha hızlı olduğu için",
+            "explain": "Daha uzun sürer; sebep doğruluktur."
+          },
+          {
+            "verdict": "gerekmez",
+            "label": "Gerekmez, tek hat yeterlidir",
+            "explain": "Tek hat burulmayı ve köşe sapmasını kaçırır."
+          }
+        ]
+      },
+      {
+        "q": "Açı torklu kapak cıvataları neden tekrar kullanılmaz?",
+        "a": "kalici-uzama",
+        "options": [
+          {
+            "verdict": "kalici-uzama",
+            "label": "Sıkılırken akma bölgesine geçip kalıcı olarak uzarlar; ikinci sıkmada aynı kuvveti veremez ve kopabilirler",
+            "explain": "Boyları ölçülerek de kontrol edilir; limitin üstündeyse atılır."
+          },
+          {
+            "verdict": "pas",
+            "label": "Paslandıkları için",
+            "explain": "Pas ayrı bir konudur; sebep kalıcı uzamadır."
+          },
+          {
+            "verdict": "kirlenme",
+            "label": "Kirlendikleri için",
+            "explain": "Temizlik uzamayı geri getirmez."
+          },
+          {
+            "verdict": "kullanilir",
+            "label": "Kullanılırlar",
+            "explain": "Kılavuz aksini söylemedikçe açı torklu cıvata yenilenir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 0,05 ve 0,18 mm senaryo okumalarıdır; istenen üreticinin limiti değil, iki okuma arasındaki farktır. Azami düzlem sapması, asgari kapak kalınlığı, cıvata azami boyu, sıkma sırası ve tork/açı kademeleri bilinçle VERİLMEDİ; hepsi motora özgüdür.",
+    "kapsam": "Kapak taşlama tezgâh işidir ve bu dersin kapsamı dışındadır; öğretilen şey ölçüm, karar ve montaj sırasıdır.",
+    "reviewedByMechanic": false
+  }
+}

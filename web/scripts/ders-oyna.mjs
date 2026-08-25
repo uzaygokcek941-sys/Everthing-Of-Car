@@ -8,7 +8,7 @@
 // Dev sunucu 3000 portunda açık olmalı.
 import { readFileSync, readdirSync } from "node:fs";
 import { chromium } from "playwright";
-import { olcumAlani, olcumYuvarla } from "../lib/interactions.ts";
+import { NM_PER_TURN, olcumAlani, olcumYuvarla } from "../lib/interactions.ts";
 
 const ad = process.argv[2];
 if (!ad) throw new Error("kullanım: node scripts/ders-oyna.mjs <ders-dosya-adi>");
@@ -88,6 +88,8 @@ async function turuOyna(tur) {
       await page.getByRole("button", { name: "Ölçtüm" }).click();
     } else if (i.type === "rotate" || i.type === "unscrew") {
       await parmaklaCevir(i);
+    } else if (i.type === "rotate-to-torque" || i.type === "rotate-to-angle") {
+      await parmaklaSik(i, adim.id);
     } else if (i.type === "pull" || i.type === "press-and-pull") {
       await parmaklaCek();
     } else {
@@ -121,7 +123,13 @@ async function parmaklaCek() {
   await page.mouse.up();
 }
 
-/** Rotary parmakla çevrilir; gereken turdan biraz fazlası döndürülür. */
+/**
+ * Rotary parmakla çevrilir; gereken turdan biraz fazlası döndürülür.
+ * Tur başına 6 hareket: Rotary 180°'yi aşan farkı geri sarma sayar, 60°'lik
+ * adım o sınırın epey altında kalır ve 10 cıvatalık sökmeyi dakikalara değil
+ * saniyelere indirir.
+ */
+const HAREKET_BASINA = 6;
 async function parmaklaCevir(i) {
   const kutu = await page.locator("div.rounded-full.border-4").boundingBox();
   const mx = kutu.x + kutu.width / 2;
@@ -131,11 +139,44 @@ async function parmaklaCevir(i) {
   const gereken = i.type === "unscrew" ? i.turns * i.count : i.turns;
   await page.mouse.move(mx, my - r);
   await page.mouse.down();
-  for (let s = 1; s <= Math.ceil(gereken * 12) + 4; s++) {
-    const t = yon * s * ((Math.PI * 2) / 12);
+  for (let s = 1; s <= Math.ceil(gereken * HAREKET_BASINA) + 2; s++) {
+    const t = yon * s * ((Math.PI * 2) / HAREKET_BASINA);
     await page.mouse.move(mx + r * Math.sin(t), my - r * Math.cos(t));
   }
   await page.mouse.up();
+}
+
+/**
+ * Tork ve açı kademesi: hedefe girer girmez parmak kalkar. Diğer çevirmelerin
+ * aksine burada fazlası hata — cıvatayı akma sınırının ötesine götürür — o yüzden
+ * pay bırakılmaz, sayaç hedef penceresine girince durulur.
+ */
+async function parmaklaSik(i, adimId) {
+  const tork = i.type === "rotate-to-torque";
+  const hedef = tork ? i.targetTorqueNm : i.degrees;
+  const tolerans = tork ? i.toleranceNm : i.toleranceDeg;
+  const turBasi = tork ? NM_PER_TURN : 360; // bir tam turun sayaç karşılığı
+  const adim = Math.min(1 / 24, (tolerans * 0.5) / turBasi); // tolerans penceresine sığsın
+
+  const kutu = await page.locator("div.rounded-full.border-4").boundingBox();
+  const mx = kutu.x + kutu.width / 2;
+  const my = kutu.y + kutu.height / 2;
+  const r = kutu.width / 2 - 8;
+  const yon = i.direction === "ccw" ? -1 : 1;
+
+  await page.mouse.move(mx, my - r);
+  await page.mouse.down();
+  for (let s = 1; s * adim * turBasi < hedef - tolerans / 2; s++) {
+    const t = yon * s * adim * Math.PI * 2;
+    await page.mouse.move(mx + r * Math.sin(t), my - r * Math.cos(t));
+  }
+  await page.mouse.up();
+
+  // Sayaç ekrandan okunur: hesap tutmadıysa adım sessizce geçmesin.
+  const okuma = Number((await page.locator("p.font-mono.text-2xl").first().innerText()).match(/-?[\d.]+/)[0]);
+  if (Math.abs(okuma - hedef) > tolerans) {
+    throw new Error(`adım ${adimId}: sayaç ${okuma}, hedef ${hedef} ±${tolerans}`);
+  }
 }
 
 await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });

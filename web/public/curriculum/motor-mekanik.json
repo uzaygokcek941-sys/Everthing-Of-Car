@@ -548,7 +548,7 @@
         {
           "id": "motor.blok-ve-gomlek",
           "title": "Blok ve gömlek muayenesi",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "catlak",
             "gomlek-oturmasi"
@@ -558,7 +558,7 @@
         {
           "id": "motor.duzlem-olcumu",
           "title": "Düzlem ölçümü: gönye ve sentil",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "egilme",
             "tolerans-karari"
@@ -568,7 +568,7 @@
         {
           "id": "motor.conta-ve-macun",
           "title": "Conta, keçe ve sızdırmazlık macunu seçimi",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "macun-tipi",
             "yuzey-hazirligi"

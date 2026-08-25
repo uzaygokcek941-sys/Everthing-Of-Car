@@ -1,0 +1,367 @@
+{
+  "id": "motor.blok-ve-gomlek",
+  "area": "motor-mekanik",
+  "stage": 9,
+  "title": "Blok ve Gömlek Muayenesi",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 28,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 246.000 km",
+    "complaint": "Motor açıldı, kapak contası değişecek. Ama blok yüzeyinde bir şeyler var.",
+    "history": "Araç uzun süre eski antifrizle kullanılmış; sahibi 'su koyuyordum' diyor.",
+    "ustaNotu": "Kapak açıldı bir kere. Kapatmadan önce içeriye iyi bak — ikinci kez açmak bu işin iki katıdır."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.duzlem-olcumu",
+    "motor.piston-biyel"
+  ],
+  "learningGoals": [
+    "Açılmış bir motorda bloğun ne söylediğini okumak: çatlak, korozyon, gömlek oturması",
+    "Kuru ve ıslak gömlek arasındaki farkı ve onarım sonuçlarını bilmek",
+    "Kapatmadan önce yapılması gereken kontrolleri sıraya koymak"
+  ],
+  "safety": [
+    {
+      "rule": "Açık motor bölmesi kapatılmadan tozdan ve düşen cisimden korunur",
+      "why": "Açık silindirin içine düşen bir cıvata ya da bez parçası ilk çalıştırmada motoru bitirir. Açık her boşluk temiz bir bezle kapatılır ve alet sayımı yapılır.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Soğutma kanallarına düşen temizlik artığı sistemde dolaşır",
+      "why": "Yüzey temizliğinde çıkan conta parçası su kanalına düşerse radyatöre gider ve tıkanma yapar. Kanallar temizlik boyunca kapalı tutulur.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri ve ayna",
+      "required": true
+    },
+    {
+      "id": "tool.komparator",
+      "label": "Silindir komparatörü",
+      "required": true
+    },
+    {
+      "id": "tool.gonye",
+      "label": "Ölçü gönyesi",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kapak alındı. Blok yüzeyinde su kanallarının çevresinde çukurcuklar var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.blok",
+        "question": "Bu çukurcuklar ne?",
+        "options": [
+          {
+            "label": "Korozyon (erozyon) izleri: eski ya da su ile seyreltilmiş soğutma sıvısı koruma katkısını kaybedince metal yenmiştir",
+            "verdict": "korozyon",
+            "correct": true,
+            "explain": "Antifriz yalnız donmayı önlemek için değildir; içindeki katkılar alüminyum ve dökme demiri korozyondan korur ve bu katkılar zamanla tükenir. Sahibinin 'su koyuyordum' demesi tam da bunu anlatıyor: koruma bittiğinde su kanallarının kenarları yenmeye başlar. Derin çukurlar conta oturma yüzeyini bozar ve o bölgede sızdırmazlık kurulamaz. Bu yüzden yeni conta takmadan önce çukurların derinliği değerlendirilir; derinse yüzey işlemi ya da blok kararı gerekir."
+          },
+          {
+            "label": "Normal döküm izleridir",
+            "verdict": "dokum-izi",
+            "explain": "Döküm izleri düzenli ve yüzeyin genelindedir; korozyon su kanallarının çevresinde toplanır."
+          },
+          {
+            "label": "Taşlama izleridir",
+            "verdict": "taslama",
+            "explain": "Taşlama düzgün ve yönlü iz bırakır, çukur açmaz."
+          },
+          {
+            "label": "Contadan kalan artıktır",
+            "verdict": "conta-artigi",
+            "explain": "Artık yüzeyin üstündedir ve temizlenince gider; bunlar yüzeyin içine doğru çukurdur."
+          }
+        ]
+      },
+      "camera": "engine-top",
+      "hint": "Sahibi ne diyordu? Uzun süre neyi koymuş?"
+    },
+    {
+      "id": 2,
+      "instruction": "Silindirlerin içine bakıyorsun. Üst kenarda tırnak gibi bir basamak var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Bu basamak ne anlatır?",
+        "options": [
+          {
+            "label": "Segmanın ulaştığı en üst noktanın altında aşınma olduğunu: aşınmamış kısım tırnak olarak kalmıştır ve derinliği aşınma miktarını gösterir",
+            "verdict": "tirnak-asinma",
+            "correct": true,
+            "explain": "Segman silindirde belirli bir aralıkta gidip gelir ve o aralığı aşındırır. En üstte, segmanın hiç ulaşmadığı ince bir şerit vardır; orası ilk günkü çapını korur. Aşınma büyüdükçe aradaki basamak — usta dilinde tırnak — belirginleşir. Tırnak, komparatör ölçümünden önce gözle alınan bir ön bilgidir: tırnağa tırnağını takabiliyorsan aşınma ciddidir. Ayrıca piston sökülecekse tırnak temizlenmeden segman çıkarılmaya çalışılırsa yeni segman takarken piston zarar görür."
+          },
+          {
+            "label": "İmalat sırasında bırakılan payı",
+            "verdict": "imalat-payi",
+            "explain": "İmalatta böyle bir basamak bırakılmaz; basamak aşınmanın sonucudur."
+          },
+          {
+            "label": "Kapak contasının izini",
+            "verdict": "conta-izi",
+            "explain": "Conta izi yüzeyde kalır, silindirin içinde değil."
+          },
+          {
+            "label": "Karbon birikmesini",
+            "verdict": "karbon",
+            "explain": "Karbon da birikir ama temizlenince gider; basamak metalin kendisindedir."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    },
+    {
+      "id": 3,
+      "instruction": "Komparatörle silindiri ölçtün: üst bölgede 79,32 mm, alt bölgede 79,18 mm. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.silindir-1",
+        "unit": "mm",
+        "acceptRange": [
+          0.13,
+          0.15
+        ]
+      },
+      "camera": "cylinder-1-close",
+      "hint": "Üst okumadan alt okumayı çıkar. Bu fark silindirin konikleşmesidir.",
+      "teachingNote": "Silindir eşit aşınmaz: en çok yük ve en az yağlama üst bölgededir, çünkü segman orada yön değiştirir ve yanma basıncı oradadır. Üst ile alt arasındaki fark KONİKLEŞME, aynı yükseklikte iki dik eksen arasındaki fark ise OVALLEŞME'dir. İkisi ayrı ölçülür ve ikisinin de limiti vardır. Bu ölçüm olmadan 'segman değiştirelim' demek, eğri bir zemine yeni fayans döşemektir. Buradaki 79,32 ve 79,18 senaryo okumalarıdır; anma çapı ve aşınma limitleri motora özgüdür."
+    },
+    {
+      "id": 4,
+      "instruction": "Kılavuzda bu motorun ıslak gömlekli olduğu yazıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.blok",
+        "question": "Kuru ve ıslak gömlek arasındaki fark nedir?",
+        "options": [
+          {
+            "label": "Islak gömleğin dış yüzeyi doğrudan soğutma suyuna değer ve değiştirilebilir; kuru gömlek bloğa geçmedir, soğutma suyuyla teması yoktur",
+            "verdict": "islak-suya-degiyor",
+            "correct": true,
+            "explain": "Fark onarımın kapsamını belirler. Islak gömlekli bir blokta aşınmış gömlek sökülüp yenisi takılabilir — blok kurtulur ve motor anma çapına döner. Ama gömleğin oturma yüzeyi ve alt sızdırmazlık halkaları kritiktir: yanlış oturan bir ıslak gömlek suyu doğrudan kartere ya da silindire verir. Kuru gömlekli ya da gömleksiz bir blokta ise aşınma honlama ve büyük piston ile karşılanır. Yani aynı ölçüm, blok tipine göre iki farklı işe çıkar."
+          },
+          {
+            "label": "Fark yoktur, ikisi de aynı",
+            "verdict": "fark-yok",
+            "explain": "Onarım kapsamı tamamen değişir."
+          },
+          {
+            "label": "Kuru gömlek daha iyi soğur",
+            "verdict": "kuru-daha-iyi",
+            "explain": "Tersine, ıslak gömlekte soğutma daha doğrudandır."
+          },
+          {
+            "label": "Islak gömlek değiştirilemez",
+            "verdict": "degistirilemez",
+            "explain": "Değiştirilebilir olması ıslak gömleğin başlıca üstünlüğüdür."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 5,
+      "instruction": "Bloğun üst yüzeyini gönyeyle kontrol edeceksin.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.blok",
+        "question": "Blokta neye bakılır?",
+        "options": [
+          {
+            "label": "Düzlem sapması, su ve yağ kanallarının çevresindeki korozyon derinliği ve gömlek üst yüzeyinin bloktan çıkıntısı",
+            "verdict": "uc-kontrol",
+            "correct": true,
+            "explain": "Üçü de contanın oturmasını doğrudan etkiler. Düzlem sapması kapaktakiyle aynı yöntemle ölçülür. Korozyon çukurları contanın sızdırmazlık halkasının geçtiği yerdeyse yüzey işlemi gerekir. Islak gömlekli motorlarda üçüncü bir ölçü daha vardır: gömleğin blok yüzeyinden ne kadar çıktığı. Bu çıkıntı contanın gömlek çevresinde yeterince sıkışmasını sağlar; az olursa kaçırır, çok olursa conta ezilir ve gömlek çatlar. Üçü ölçülmeden kapak kapatılmaz."
+          },
+          {
+            "label": "Yalnız düzlem sapması",
+            "verdict": "yalniz-duzlem",
+            "explain": "Korozyon ve gömlek çıkıntısı da sızdırmazlığı belirler."
+          },
+          {
+            "label": "Yalnız çatlak aranır",
+            "verdict": "yalniz-catlak",
+            "explain": "Çatlak da aranır ama ölçülecek üç şey vardır."
+          },
+          {
+            "label": "Blok ölçülmez, kapak yeterlidir",
+            "verdict": "olculmez",
+            "explain": "Conta iki yüzey arasındadır; ikisi de ölçülür."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 6,
+      "instruction": "Ölçümler alındı: konikleşme limitin üstünde, korozyon yüzeysel, gömlek çıkıntısı normal.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Karar ne?",
+        "options": [
+          {
+            "label": "Konikleşme limit dışı olduğu için yalnız conta değişimi yetmez; gömlek yenileme ya da silindir işlemi konuşulur ve müşteriye ölçümle birlikte sunulur",
+            "verdict": "kapsam-buyuyor",
+            "correct": true,
+            "explain": "İş bir conta değişimi olarak başladı ama ölçüm başka bir şey söylüyor. Limit dışı konikleşmeye yeni conta takıp kapatmak, motoru birkaç bin kilometre sonra aynı masaya geri getirir — üstelik bu sefer müşteri 'siz yaptınız' der. Doğru davranış, kapsamın büyüdüğünü ölçümle birlikte anlatmak ve seçenekleri fiyatıyla sunmaktır: gömlek yenileme, silindir işlemi ya da bu hâliyle kapatıp sınırlı ömür kabul etme. Karar müşterinindir ama bilgi ustanındır."
+          },
+          {
+            "label": "Conta takılır, kapatılır; müşteri fazlasını istemedi",
+            "verdict": "kapat-gec",
+            "explain": "Bilinen bir arızayı gizleyerek kapatmaktır ve iş geri geldiğinde savunulamaz."
+          },
+          {
+            "label": "Motor komple değişir",
+            "verdict": "komple",
+            "explain": "Ölçümler bunu gerektirmiyor; korozyon yüzeysel, gömlek çıkıntısı normal."
+          },
+          {
+            "label": "Katkı maddesiyle idare edilir",
+            "verdict": "katki",
+            "explain": "Ölçülmüş bir konikleşme katkıyla kapanmaz."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    },
+    {
+      "id": 7,
+      "instruction": "Müşteriyle konuşuldu, gömlek yenileme kararı verildi. Motor kapatılmadan önce son bir tur atıyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Kapatmadan önce ne yapılır?",
+        "options": [
+          {
+            "label": "Kanallar ve silindirler temizlenir, aletler sayılır, düşen cisim aranır ve krank elle iki tur çevrilerek serbestlik kontrol edilir",
+            "verdict": "temizlik-ve-sayim",
+            "correct": true,
+            "explain": "Kapatılan bir motorun içindeki her şey orada kalır. Silindire düşen bir cıvata ilk çalıştırmada motoru bitirir; su kanalına düşen bir conta parçası radyatöre gider. Alet sayımı bu yüzden bir tören değil, bir güvenlik kontrolüdür — açılırken kaç parça çıkardıysan kapatırken o kadar parça elinde olmalı. Krankı elle iki tur çevirmek de son sınavdır: bir yerde temas ya da sıkışma varsa elin bunu hisseder, marş motoru hissetmez ve zorlar."
+          },
+          {
+            "label": "Doğrudan kapatılır, temizlik montajdan sonra yapılır",
+            "verdict": "dogrudan-kapat",
+            "explain": "İçeride kalan hiçbir şey sonradan alınamaz."
+          },
+          {
+            "label": "Yalnız yüzeyler silinir",
+            "verdict": "yalniz-yuzey",
+            "explain": "Kanallar ve silindirler de temizlenir, alet sayımı yapılır."
+          },
+          {
+            "label": "Krank marşla çevrilerek kontrol edilir",
+            "verdict": "marsla-cevir",
+            "explain": "Marş motoru direnci hissetmez, zorlar; ilk kontrol elle yapılır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Ben sadece conta değişecek diye biliyordum.'",
+    "options": [
+      {
+        "label": "Öyle başladı ama kapak açılınca silindirleri ölçtük: aşınma üreticinin izin verdiği sınırın üstünde çıktı. Bu hâliyle conta takıp kapatsak birkaç bin kilometre sonra aynı masaya dönerdik. Ölçüleri size gösterebilirim; seçenekler şunlar ve fiyatları şu. Karar sizin, ama bilmeden karar vermenizi istemedik",
+        "verdict": "olcum-goster-secenek",
+        "correct": true,
+        "explain": "Kapsamın büyümesi müşteri için kötü bir haber ve doğru anlatılmazsa güvensizlik yaratır. Cevap üç şey yapıyor: ölçümü dayanak gösteriyor, kapatıp gitmenin sonucunu söylüyor ve kararı seçeneklerle birlikte müşteriye bırakıyor. Ölçüleri göstermeyi teklif etmek de en ikna edici hamle."
+      },
+      {
+        "label": "Motorunuz bitmiş, komple yenilenmeli",
+        "verdict": "komple",
+        "explain": "Ölçümler bunu söylemiyor; korozyon yüzeysel ve gömlek çıkıntısı normal."
+      },
+      {
+        "label": "Contayı takalım, gerisine sonra bakarız",
+        "verdict": "sonra-bakariz",
+        "explain": "Bilinen bir arızayı gizleyerek kapatmaktır ve iş geri geldiğinde savunulamaz."
+      },
+      {
+        "label": "Zaten bu kilometrede olacaktı",
+        "verdict": "kilometre",
+        "explain": "Genelleme ölçümün yerine geçmez ve müşteriye bilgi vermez."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Silindirin üst ve alt bölgesi arasındaki çap farkına ne denir?",
+        "a": "koniklesme",
+        "options": [
+          {
+            "verdict": "koniklesme",
+            "label": "Konikleşme; aynı yükseklikte iki dik eksen arasındaki fark ise ovalleşmedir",
+            "explain": "En çok yük ve en az yağlama üst bölgededir; aşınma orada toplanır."
+          },
+          {
+            "verdict": "ovallesme",
+            "label": "Ovalleşme",
+            "explain": "Ovalleşme aynı yükseklikte iki eksen arasındaki farktır."
+          },
+          {
+            "verdict": "tirnak",
+            "label": "Tırnak",
+            "explain": "Tırnak, segmanın ulaşmadığı üst şeritteki basamaktır."
+          },
+          {
+            "verdict": "hon",
+            "label": "Honlama izi",
+            "explain": "Honlama izi yüzey dokusudur, çap farkı değil."
+          }
+        ]
+      },
+      {
+        "q": "Su kanallarının çevresindeki çukurcuklar neyi gösterir?",
+        "a": "korozyon",
+        "options": [
+          {
+            "verdict": "korozyon",
+            "label": "Soğutma sıvısının koruma katkısı tükenmiş ve metal yenmiştir",
+            "explain": "Antifriz yalnız donmayı önlemez; katkıları metali korur ve zamanla tükenir."
+          },
+          {
+            "verdict": "dokum",
+            "label": "Normal döküm izleri",
+            "explain": "Döküm izleri düzenlidir ve yüzeyin genelindedir."
+          },
+          {
+            "verdict": "taslama",
+            "label": "Taşlama izleri",
+            "explain": "Taşlama çukur açmaz."
+          },
+          {
+            "verdict": "conta",
+            "label": "Conta artığı",
+            "explain": "Artık yüzeyin üstündedir, içine doğru çukur değildir."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 79,32 ve 79,18 mm senaryo okumalarıdır; istenen üreticinin limiti değil, iki okuma arasındaki farktır. Silindir anma çapı, konikleşme ve ovalleşme limitleri, gömlek çıkıntısı aralığı ve korozyon derinliği sınırı bilinçle VERİLMEDİ; hepsi motora özgüdür.",
+    "kapsam": "Gömlek değişimi ve silindir işlemi tezgâh işidir ve bu dersin kapsamı dışındadır; öğretilen şey muayene, ölçüm ve kapsam kararıdır.",
+    "reviewedByMechanic": false
+  }
+}
