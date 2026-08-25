@@ -1,0 +1,353 @@
+{
+  "id": "motor.kayis-ve-gergi",
+  "area": "motor-mekanik",
+  "stage": 4,
+  "title": "Aksesuar Kayışı ve Gergi Kontrolü",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 22,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 143.000 km",
+    "complaint": "Soğukta çalıştırınca kısa bir gıcırtı oluyor, sonra kesiliyor. Bazen direksiyon da ağırlaşıyor.",
+    "history": "Kayış hiç değişmemiş görünüyor.",
+    "ustaNotu": "Gıcırtı bir kayış sesi olabilir ama sebebi kayış olmayabilir. Önce onu döndüren şeylere bak."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.sivi-seviyeleri",
+    "motor.su-pompasi"
+  ],
+  "learningGoals": [
+    "Aksesuar kayışının hangi parçaları döndürdüğünü ve arızasının hangi şikâyetlere dönüştüğünü görmek",
+    "Gıcırtının üç ayrı sebebini (gerginlik, hiza, bulaşma) ayırmak",
+    "Kayışı değiştirmeden önce onu döndüren ve gerdiren parçaları sınamak"
+  ],
+  "safety": [
+    {
+      "rule": "Motor çalışırken kayış ve kasnak bölgesine el sokulmaz",
+      "why": "Dönen kasnak parmağı bir anda çeker ve elin tamamını içeri alır. Kayış koruyucusu bunun için vardır; sökülüyse motor durdurulur.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Gergi boşaltılırken kol kontrollü bırakılır",
+      "why": "Otomatik gerginin yayı güçlüdür; serbest bırakılan kol geri savrulur ve eli ya da yüzü bulur. Kol daima kontrollü biçimde yerine getirilir.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.gergi-kolu",
+      "label": "Gergi boşaltma kolu",
+      "required": true
+    },
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri",
+      "required": true
+    },
+    {
+      "id": "tool.dinleme-cubugu",
+      "label": "Dinleme çubuğu",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Kaputu açtın, kayışı izliyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.krank-kasnagi",
+        "question": "Bu kayış neleri döndürüyor ve bu neden önemli?",
+        "options": [
+          {
+            "label": "Alternatör, direksiyon pompası, klima kompresörü ve çoğu motorda su pompası; kayış giderse şarj, direksiyon ve soğutma birden gider",
+            "verdict": "dortu-birden",
+            "correct": true,
+            "explain": "Aksesuar kayışı tek bir parçayı değil, birbirinden bağımsız dört sistemi birden çevirir. Bu yüzden tek bir kayış arızası dört ayrı şikâyet üretebilir: şarj uyarısı, ağırlaşan direksiyon, soğutmayan klima ve ısınan motor. Müşterinin 'direksiyon ağırlaşıyor' demesi bu yüzden önemli bir ipucudur — kayış zaman zaman kayıyor demektir. Ayrıca kayışın yolda kopması, su pompası da onunla dönüyorsa motorun kısa sürede ısınması anlamına gelir; yani bu kayış bir konfor parçası değildir."
+          },
+          {
+            "label": "Yalnız alternatörü",
+            "verdict": "yalniz-alternator",
+            "explain": "Alternatör de dâhildir ama tek başına değil; aynı kayış birkaç sistemi birden çevirir."
+          },
+          {
+            "label": "Yalnız klimayı",
+            "verdict": "klima",
+            "explain": "Klima da bağlıdır; liste bundan uzundur."
+          },
+          {
+            "label": "Triger kayışıyla aynı işi yapar",
+            "verdict": "triger-ile-ayni",
+            "explain": "Triger kayışı motorun zamanını tutar; bu kayış aksesuarları döndürür. İkisi ayrı parçadır ve ayrı sonuçları vardır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Müşteri direksiyondan da şikâyetçi. İkisi bağlı olabilir mi?"
+    },
+    {
+      "id": 2,
+      "instruction": "Gıcırtı soğukta çıkıyor ve kısa sürede kesiliyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gergi-rulmani",
+        "question": "Gıcırtının kaç sebebi olabilir?",
+        "options": [
+          {
+            "label": "Üç ayrı sebep: gerginlik yetersizliği, kasnaklar arası hiza bozukluğu ve kayışa yağ ya da su bulaşması",
+            "verdict": "uc-sebep",
+            "correct": true,
+            "explain": "Üçü de kayışın kasnak üzerinde kaymasına yol açar ama üçünün onarımı farklıdır. Gerginlik yetersizse gergi ya da yayı yorulmuştur; hiza bozuksa bir kasnak eğilmiş ya da rulmanı boşluk yapmıştır; bulaşma varsa önce kaynağı bulunur — yağ kaçağı varken takılan yeni kayış da kısa sürede öter. Soğukta çıkıp ısınınca kesilmesi, kauçuğun ısınınca yumuşayıp tutunmasıyla açıklanır ve bu tarif genellikle yorulmuş bir kayışı ya da zayıflamış gergiyi işaret eder."
+          },
+          {
+            "label": "Tek sebep: kayış eskimiştir",
+            "verdict": "tek-sebep",
+            "explain": "Eskimiş kayış sebeplerden yalnız biridir; hiza ve bulaşma da aynı sesi üretir."
+          },
+          {
+            "label": "Kayış ıslanmıştır, kuruyunca geçer",
+            "verdict": "islanma",
+            "explain": "Su geçici gıcırtı yapabilir ama her soğuk çalıştırmada tekrarlanan ses başka bir şeyi gösterir."
+          },
+          {
+            "label": "Alternatör arızalıdır",
+            "verdict": "alternator",
+            "explain": "Alternatör rulmanı da ses yapabilir ama o genellikle sürekli bir uğultudur, soğukta kesilen gıcırtı değil."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 3,
+      "instruction": "Otomatik gerginin üstünde bir konum göstergesi var. Yeni kayışta işaret 12 mm'de duruyormuş; bu kayışta 21 mm okudun. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.gergi-rulmani",
+        "unit": "mm",
+        "acceptRange": [
+          8.5,
+          9.5
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Bu kayıştaki okumadan yeni kayış okumasını çıkar.",
+      "teachingNote": "Otomatik gerginin göstergesi kayışın uzamasını okur: kayış uzadıkça gergi kolu daha çok açılır ve işaret kayar. Belirli bir noktadan sonra yay artık yeterli kuvveti veremez ve kayış kaymaya başlar. Yani bu tek okuma iki şeyi birden söyler — kayışın ömrünü ve gerginin hâlâ iş görüp görmediğini. Buradaki 12 ve 21 mm senaryo okumalarıdır; gerginin kabul aralığı araca özgüdür ve göstergenin üstünde ya da kılavuzda yazar."
+    },
+    {
+      "id": 4,
+      "instruction": "Gergiyi elle sınayacaksın. Motor durmuş, kontak kapalı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.gergi-rulmani",
+        "question": "Sağlam bir otomatik gergi nasıl davranır?",
+        "options": [
+          {
+            "label": "Kol yumuşak ve kesintisiz hareket eder, bırakıldığında yayla kararlı biçimde geri döner; titreme, takılma ya da gevşek dönüş yoktur",
+            "verdict": "yumusak-ve-kararli",
+            "correct": true,
+            "explain": "Otomatik gergi bir yay ve bir sönümleyiciden oluşur. Yay kuvveti verir, sönümleyici ise kayışın darbeleriyle kolun zıplamasını engeller. Sönümleyici yorulduğunda kol serbest gidip gelir ve gergi motor çalışırken titremeye başlar — kayış kasnak üstünde bir tutup bir bırakır, gıcırtı da buradan gelir. Elle yapılan bu deneme sökmeden karar verdirir; ardından rulman elle çevrilip pürüz ve boşluk aranır."
+          },
+          {
+            "label": "Kol hiç hareket etmemelidir",
+            "verdict": "hareket-etmesin",
+            "explain": "Hareket etmesi gerekir; işi kayışın uzamasını sürekli telafi etmektir."
+          },
+          {
+            "label": "Serbestçe gidip gelmelidir",
+            "verdict": "serbest",
+            "explain": "Serbest ve sönümsüz hareket, sönümleyicinin bittiğini gösterir."
+          },
+          {
+            "label": "Elle sınanmaz, yalnız gözle bakılır",
+            "verdict": "gozle",
+            "explain": "Elle sınama bu parçanın en hızlı ve en bilgilendirici kontrolüdür."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Gergiyi boşaltıp kayışı çıkaracaksın. Kolu çevir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.gergi-rulmani",
+        "direction": "cw",
+        "turns": 1,
+        "tool": "tool.gergi-kolu"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Kolu kontrollü çevir ve kayışı çıkardıktan sonra yavaşça bırak. Ani bırakılan kol geri savrulur.",
+      "commonMistake": {
+        "if": "yanlis-alet",
+        "feedback": "Gergi kolu için tasarlanmış alet kullanılır. Uygun olmayan bir kolla zorlamak hem kaymaya hem kolun kırılmasına yol açar; kırılan gergi kolu, gergi gövdesinin komple değişmesi demektir.",
+        "agirlik": "pahali"
+      },
+      "teachingNote": "Kayış çıkınca her kasnak tek tek elle çevrilir: alternatör, direksiyon pompası, klima kompresörü, su pompası ve gergi rulmanı. Pürüz, takılma ya da eksenel boşluk hangisinin bittiğini söyler ve bu birkaç dakikalık kontrol, yeni kayışın kısa sürede ötmesini önler."
+    },
+    {
+      "id": 6,
+      "instruction": "Kasnakları çevirdin: hepsi düzgün. Kayışın iç yüzeyinde ince çatlaklar ve parlak bölgeler var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.su-pompasi-kasnagi",
+        "question": "Yeni kayış takmadan önce ne kontrol edilir?",
+        "options": [
+          {
+            "label": "Kasnakların hizası ve yüzeylerinin temizliği; ayrıca kayışa bulaşacak bir yağ ya da su kaçağı olup olmadığı",
+            "verdict": "hiza-ve-bulasma",
+            "correct": true,
+            "explain": "Yeni kayış eski koşullara takılırsa eski sonucu verir. Hiza bozuksa kayış kenardan aşınır ve öter; kasnak oluklarında biriken kauçuk tozu ve kir kayışın tam oturmasını engeller; yakınında bir yağ ya da su kaçağı varsa kauçuk kısa sürede yumuşar ve kayar. Üçü de gözle ve elle kontrol edilebilir ve üçü de yeni kayışın ömrünü belirler. Kayışı takıp göndermek kolaydır; iki ay sonra aynı gıcırtıyla dönmesi de öyle."
+          },
+          {
+            "label": "Hiçbir şey; kayış takılır ve gerilir",
+            "verdict": "dogrudan-tak",
+            "explain": "Bulaşma ya da hiza sorunu duruyorsa yeni kayış da kısa sürede öter."
+          },
+          {
+            "label": "Yalnız kayış numarası doğrulanır",
+            "verdict": "numara",
+            "explain": "Doğru numara şarttır ama tek başına yetmez."
+          },
+          {
+            "label": "Yalnız gergi değiştirilir",
+            "verdict": "yalniz-gergi",
+            "explain": "Gergi değişebilir ama hiza ve bulaşma ayrıca kontrol edilir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Yeni kayış ve gergi takıldı.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.krank-kasnagi",
+        "question": "Teslimden önce ne yapılır?",
+        "options": [
+          {
+            "label": "Motor SOĞUKKEN çalıştırılıp ses dinlenir, gergi göstergesinin yeni kayış aralığında olduğu görülür ve direksiyon şikâyeti yol testinde sınanır",
+            "verdict": "soguk-ses-ve-gosterge",
+            "correct": true,
+            "explain": "Doğrulama arızanın çıktığı koşulda yapılır: gıcırtı soğukta çıkıyordu, o hâlde soğuk çalıştırmada dinlenir. Gergi göstergesi ikinci kanıttır — yeni kayışla işaretin doğru aralıkta olması, hem doğru parçanın takıldığını hem gerginin iş gördüğünü söyler. Üçüncüsü müşterinin kendi şikâyetidir: direksiyon ağırlaşması kayış kaymasından geliyorduysa yol testinde gitmiş olmalıdır. Üç kontrol, üç ayrı şeyi kanıtlar."
+          },
+          {
+            "label": "Ses gitmişse iş bitmiştir",
+            "verdict": "ses-gitti",
+            "explain": "Yeni kayış ilk günlerde zaten sessizdir; asıl soru gerginliğin ve hizanın doğru olup olmadığıdır."
+          },
+          {
+            "label": "Müşteri birkaç gün denesin",
+            "verdict": "musteri",
+            "explain": "Doğrulamayı müşteriye devretmektir."
+          },
+          {
+            "label": "Motor ısıtılıp dinlenir",
+            "verdict": "sicakken",
+            "explain": "Bu ses zaten ısınınca kesiliyordu; sıcakken dinlemek hiçbir şey kanıtlamaz."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Direksiyonun ağırlaşmasıyla o gıcırtının ne ilgisi vardı?'",
+    "options": [
+      {
+        "label": "Aynı kayış hem direksiyon pompasını hem alternatörü hem su pompasını çeviriyor. Kayış uzamış ve gergi zayıflamıştı, soğukta kasnak üstünde kayıyordu — gıcırtı da direksiyonun ağırlaşması da o kaymadan geliyordu. Kayışı ve gergiyi yeniledik, kasnakları tek tek elle çevirip kontrol ettik; soğuk çalıştırmada sesi tekrar dinledik",
+        "verdict": "tek-kayis-cok-sistem",
+        "correct": true,
+        "explain": "Müşteri iki ayrı arıza sanıyordu; tek kayışın birkaç sistemi birden çevirdiğini anlatmak hem işi açıklıyor hem neden iki parça birden değiştiğini gerekçelendiriyor. Kasnakların tek tek kontrol edildiğini söylemek de görünmeyen işi görünür kılıyor."
+      },
+      {
+        "label": "İkisi ayrı şeydi, ikisini de hallettik",
+        "verdict": "ayri-sey",
+        "explain": "Yanlış: ikisi aynı sebepten geliyordu ve bunu söylemek işi anlaşılır kılar."
+      },
+      {
+        "label": "Direksiyon pompası eskimiş, ileride değişir",
+        "verdict": "pompa-eskimis",
+        "explain": "Ölçüme dayanmayan bir hüküm ve gereksiz masraf beklentisi yaratır."
+      },
+      {
+        "label": "Kayışlar zaten değişmeliydi",
+        "verdict": "zaten-degismeliydi",
+        "explain": "Doğru olabilir ama müşterinin sorduğu soruya cevap değil."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Aksesuar kayışının kayması hangi şikâyetleri birden üretebilir?",
+        "a": "dort-sistem",
+        "options": [
+          {
+            "verdict": "dort-sistem",
+            "label": "Şarj uyarısı, ağırlaşan direksiyon, soğutmayan klima ve ısınan motor",
+            "explain": "Tek kayış birbirinden bağımsız birkaç sistemi birden çevirir."
+          },
+          {
+            "verdict": "yalniz-ses",
+            "label": "Yalnız ses yapar",
+            "explain": "Ses en görünür belirtidir ama tek belirti değildir."
+          },
+          {
+            "verdict": "yalniz-sarj",
+            "label": "Yalnız şarj sorunu",
+            "explain": "Alternatör listenin bir üyesidir."
+          },
+          {
+            "verdict": "zaman",
+            "label": "Motorun zamanı kayar",
+            "explain": "Zamanı triger kayışı tutar; bu ayrı bir parçadır."
+          }
+        ]
+      },
+      {
+        "q": "Otomatik gerginin sönümleyicisi yorulursa ne olur?",
+        "a": "kol-titrer",
+        "options": [
+          {
+            "verdict": "kol-titrer",
+            "label": "Kol serbest gidip gelir ve motor çalışırken titrer; kayış bir tutup bir bırakır",
+            "explain": "Gıcırtının kaynaklarından biri budur ve elle sınanarak sökmeden bulunur."
+          },
+          {
+            "verdict": "hareketsiz",
+            "label": "Kol hiç hareket etmez",
+            "explain": "Sıkışma ayrı bir arızadır; sönümleyici yorulmasında hareket serbestleşir."
+          },
+          {
+            "verdict": "etkisiz",
+            "label": "Bir şey olmaz",
+            "explain": "Kayış kayması ve gıcırtı olarak doğrudan görünür."
+          },
+          {
+            "verdict": "kopar",
+            "label": "Kayış hemen kopar",
+            "explain": "Kopma ileri aşamadır; önce kayma ve ses görülür."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 3'teki 12 ve 21 mm senaryo okumalarıdır; istenen üreticinin kabul aralığı değil, iki okuma arasındaki farktır. Gergi göstergesinin kabul aralığı, kayış numarası, kayış güzergâhı ve gergi cıvatası torku bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Kayış güzergâhı araca özgüdür ve kılavuzdaki şemadan okunur; uygulama güzergâhı değil, kontrol sırasını ve gerekçesini öğretir.",
+    "reviewedByMechanic": false
+  }
+}

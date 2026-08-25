@@ -1,0 +1,342 @@
+{
+  "id": "motor.tipler-ve-atesleme-sirasi",
+  "area": "motor-mekanik",
+  "stage": 3,
+  "title": "Motor Tipleri ve Ateşleme Sırası",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 20,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 140.000 km",
+    "complaint": "Motor tekliyor. Cihaz birinci silindiri gösteriyor.",
+    "history": "Araç bugün geldi, başka bir işlem yapılmamış.",
+    "ustaNotu": "Cihaz 'birinci silindir' diyor. Peki birinci silindir hangisi? Ve neden ateşleme sırasını bilmen gerekiyor?"
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "motor.terimler-ve-cevrim"
+  ],
+  "learningGoals": [
+    "Silindir dizilişine göre motor tiplerini ayırmak ve bunun işi nasıl değiştirdiğini görmek",
+    "Birinci silindirin üreticiye göre tanımlandığını bilmek",
+    "Ateşleme sırasını teşhiste bir araç olarak kullanmak"
+  ],
+  "safety": [
+    {
+      "rule": "Krank elle çevrilirken kontak kapalı ve marş devresi güvence altında olmalı",
+      "why": "Kontak açıkken beklenmedik bir marş, elin lokma kolunda olduğu anda motoru döndürür. Anahtarın üstünde durduğu her durum risklidir; anahtar cepte olur.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.lokma-19",
+      "label": "19 mm lokma (krank kasnağı)",
+      "required": true
+    },
+    {
+      "id": "tool.circir",
+      "label": "Cırcır kolu",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Atölyede üç farklı motor var: biri sıra, biri V, biri boxer.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Diziliş farkı işi nasıl değiştirir?",
+        "options": [
+          {
+            "label": "Erişimi ve parça sayısını değiştirir: V ve boxer motorda iki silindir kapağı, iki triger tarafı ve iki egzoz kolu vardır",
+            "verdict": "erisim-ve-sayi",
+            "correct": true,
+            "explain": "Sıra motorda bütün silindirler tek hat üzerindedir; tek kapak, tek kam takımı, tek egzoz manifoldu. V ve boxer motorda iki sıra vardır ve bu her şeyi ikiye katlar: iki kapak contası, iki triger tarafı, iki katalizör, çoğu zaman iki lambda sensörü. Aynı arıza aynı motorda iki kat sürede biter. Ayrıca boxer motorda silindirler yatay olduğu için bujilere erişim tamamen farklıdır. Bu yüzden fiyat ve süre verilmeden önce motorun tipi bilinir."
+          },
+          {
+            "label": "Hiçbir şey değiştirmez, hepsi aynı çalışır",
+            "verdict": "fark-etmez",
+            "explain": "Çalışma prensibi aynı, iş aynı değil: erişim, parça sayısı ve süre değişir."
+          },
+          {
+            "label": "Yalnız gücü değiştirir",
+            "verdict": "guc",
+            "explain": "Güç tasarımın sonucudur; ustayı ilgilendiren erişim ve parça sayısıdır."
+          },
+          {
+            "label": "Yalnız yakıt tüketimini",
+            "verdict": "tuketim",
+            "explain": "Tüketim de değişebilir ama işin kapsamını belirleyen diziliş ve erişimdir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Aynı arıza hangi motorda daha uzun sürer? Neden?"
+    },
+    {
+      "id": 2,
+      "instruction": "Kılavuzda motorun DOHC olduğu yazıyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.kam-mili",
+        "question": "OHV, OHC ve DOHC arasındaki fark nedir?",
+        "options": [
+          {
+            "label": "Kam milinin yeri ve sayısı: OHV'de blokta ve itme çubuklu, OHC'de kapakta tek, DOHC'de kapakta iki kam mili vardır",
+            "verdict": "kam-yeri",
+            "correct": true,
+            "explain": "Kam milinin nerede olduğu, supapları neyin ittiğini belirler. OHV'de kam bloktadır ve supabı itme çubuğu ile külbütör açar — parça çok, devir sınırı düşüktür. OHC'de kam kapağa çıkmıştır, aradaki parçalar azalır. DOHC'de biri emme biri egzoz için iki kam vardır; supap zamanlaması ayrı ayrı ayarlanabilir ve bu, değişken kam faz ayarının da temelidir. Ustayı ilgilendiren yanı şu: supap ayarının nasıl yapıldığı ve triger tarafında kaç kasnak hizalanacağı buna göre değişir."
+          },
+          {
+            "label": "Silindir sayısıdır",
+            "verdict": "silindir-sayisi",
+            "explain": "Silindir sayısı ayrı bir bilgidir; bu kısaltmalar kam milinin yerini ve sayısını söyler."
+          },
+          {
+            "label": "Yakıt tipidir",
+            "verdict": "yakit",
+            "explain": "Benzin ya da dizel ayrımı başka bir sınıflandırmadır."
+          },
+          {
+            "label": "Aşırı doldurma tipidir",
+            "verdict": "doldurma",
+            "explain": "Turbo ya da atmosferik ayrımı da ayrıdır."
+          }
+        ]
+      },
+      "camera": "engine-top"
+    },
+    {
+      "id": 3,
+      "instruction": "Cihaz 'birinci silindir' diyor. Motorun bir ucunda kasnaklar, diğer ucunda volan var.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.silindir-1",
+        "question": "Birinci silindir hangisi?",
+        "options": [
+          {
+            "label": "Üreticinin kılavuzunda tanımlıdır; çoğu sıra motorda kasnak tarafındaki silindirdir ama varsayılmaz, bakılır",
+            "verdict": "kilavuz-tanimlar",
+            "correct": true,
+            "explain": "Numaralandırma bir gelenek değil, üreticinin tanımıdır ve motordan motora değişir. Çoğu sıra motorda birinci silindir triger kasnağı tarafındadır; ama volan tarafından numaralayan üreticiler de vardır ve V motorlarda sıraların hangisinin önce numaralandığı ayrı bir konudur. Yanlış silindire bakmak, sağlam bir bobini söküp arızalıyı yerinde bırakmak demektir — üstelik cihazın kodu doğrudur, yanlış olan senin okumandır."
+          },
+          {
+            "label": "Her zaman kasnak tarafındakidir",
+            "verdict": "hep-kasnak",
+            "explain": "Çoğu zaman öyledir ama 'her zaman' değildir; varsayım burada pahalıya patlar."
+          },
+          {
+            "label": "Her zaman volan tarafındakidir",
+            "verdict": "hep-volan",
+            "explain": "Bazı üreticiler böyle numaralar ama bu da genel bir kural değildir."
+          },
+          {
+            "label": "Fark etmez, hepsi aynı",
+            "verdict": "fark-etmez",
+            "explain": "Cihaz belirli bir silindiri işaret ediyor; yanlış olana bakmak zaman ve parça kaybıdır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 4,
+      "instruction": "Krankı sente işaretine getirdin. Kılavuzdaki çizelgede birinci silindir üst ölü noktada 0°, dördüncü silindir 180° işaretinde gösteriliyor. Aradaki farkı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.krank-mili",
+        "unit": "°",
+        "acceptRange": [
+          178,
+          182
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "İkinci okumadan birinciyi çıkar.",
+      "teachingNote": "Dört zamanlı bir motorda krank iki tur, yani 720° döner ve bu sürede dört silindir bir kez ateşler; ateşlemeler eşit aralıklı olduğunda araya 180° düşer. Bu sayı ateşleme sırasının aritmetiğidir ve krankı çevirirken hangi silindirin nerede olduğunu hesaplamayı sağlar. Buradaki 0° ve 180° bu motorun çizelgesindendir; başka bir motorda düzen farklı olabilir ve kılavuzdan okunur."
+    },
+    {
+      "id": 5,
+      "instruction": "Kılavuzda ateşleme sırası yazıyor ve 1-2-3-4 değil.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.krank-mili",
+        "question": "Sıra neden ardışık değil?",
+        "options": [
+          {
+            "label": "Yükü krank boyunca dağıtmak ve titreşimi azaltmak için: yan yana iki silindir art arda ateşlerse krank tek bölgeden zorlanır",
+            "verdict": "yuku-dagit",
+            "correct": true,
+            "explain": "Ateşleme bir darbedir ve darbe krank miline biner. Ardışık numaralarla ateşlense krankın bir ucu üst üste zorlanır, diğer ucu boşta kalır; sonuç eğilme, titreşim ve yatak yükünün eşitsizliğidir. Sıra bu yüzden uçlar ve ortalar arasında atlar. Ustayı ilgilendiren yanı: bu sıra teşhiste de bir araçtır — arka arkaya ateşleyen silindirleri bilirsen, ortak bir kam ya da manifold sorununu tek silindir arızasından ayırabilirsin."
+          },
+          {
+            "label": "Rastgele seçilmiştir",
+            "verdict": "rastgele",
+            "explain": "Hiçbir üretici bu sırayı rastgele seçmez; krank tasarımının parçasıdır."
+          },
+          {
+            "label": "Yakıt tasarrufu için",
+            "verdict": "tasarruf",
+            "explain": "Amaç yük dağılımı ve titreşimdir."
+          },
+          {
+            "label": "Egzoz sesi için",
+            "verdict": "ses",
+            "explain": "Ses bir sonuçtur, sebep değil."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 6,
+      "instruction": "Krankı normal dönüş yönünde çevirerek birinci silindiri sıkıştırma sonuna getir.",
+      "interaction": {
+        "type": "rotate",
+        "target": "part.krank-mili",
+        "direction": "cw",
+        "turns": 2,
+        "tool": "tool.lokma-19"
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Motor daima normal dönüş yönünde çevrilir. Ters çevirmek gergiyi boşaltır ve zaman ayarını kaydırabilir.",
+      "commonMistake": {
+        "if": "ters-yon",
+        "feedback": "Motor daima normal dönüş yönünde çevrilir. Ters çevirmek kayış gergisini boşa alır ve kayışın dişten atmasına yol açabilir; o noktadan sonra zaman ayarı artık güvenilmez."
+      },
+      "teachingNote": "Krankı çevirmenin doğru yeri kasnak cıvatasıdır. Kam kasnağından çevirmek kayışa ters yönde yük bindirir ve dişten atmaya davetiye çıkarır."
+    },
+    {
+      "id": 7,
+      "instruction": "Birinci silindirde tekleme var. Ateşleme sırasını biliyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.bobin.1",
+        "question": "Bu bilgi teşhiste nasıl kullanılır?",
+        "options": [
+          {
+            "label": "Bobin ya da enjektör başka bir silindirle yer değiştirilir; tekleme parçayla birlikte gidiyorsa suçlu parçadır, gitmiyorsa silindirdedir",
+            "verdict": "yer-degistirme",
+            "correct": true,
+            "explain": "Bu, hiçbir parça satın almadan yapılan bir testtir ve sonucu kesindir. Birinci silindirin bobinini üçüncüye takarsın; tekleme üçe geçtiyse bobin arızalıdır, birde kaldıysa sorun silindirin kendisindedir — kompresyon, supap ya da enjektör. Ateşleme sırasını bilmek burada iki işe yarar: hangi silindirlerin komşu olduğunu ve arka arkaya ateşlediğini bilirsen, ortak bir sebebi (kam, manifold, conta) tek silindir arızasından ayırabilirsin."
+          },
+          {
+            "label": "Kullanılmaz, doğrudan buji değiştirilir",
+            "verdict": "buji-degistir",
+            "explain": "Parça değiştirerek denemek teşhis değildir ve bu testin maliyeti sıfırdır."
+          },
+          {
+            "label": "Yalnız supap ayarında kullanılır",
+            "verdict": "supap-ayari",
+            "explain": "Orada da kullanılır ama teşhiste de kullanılır."
+          },
+          {
+            "label": "Yalnız triger takarken kullanılır",
+            "verdict": "triger",
+            "explain": "Zaman ayarında da gerekir; kullanım alanı bundan geniştir."
+          }
+        ]
+      },
+      "camera": "cylinder-1-close"
+    }
+  ],
+  "customerReport": {
+    "soran": "Usta soruyor",
+    "question": "Usta: 'Birinci silindir hangisiydi, nereden buldun?'",
+    "options": [
+      {
+        "label": "Kılavuzdaki numaralandırma çizelgesinden; bu motorda kasnak tarafından başlıyor. Ateşleme sırasını da oradan aldım ve bobini üçüncü silindirle yer değiştirip tekleme parçayla gitti mi diye bakacağım",
+        "verdict": "kilavuzdan-ve-plan",
+        "correct": true,
+        "explain": "Cevap iki şey içeriyor: bilginin kaynağı ve o bilgiyle yapılacak iş. Ustanın sorduğu şey silindirin numarası değil, onu nereden bildiğindi — çünkü varsayımla çalışan çırak bir gün yanlış silindire bakacaktır."
+      },
+      {
+        "label": "Kasnak tarafındaki, hep öyledir",
+        "verdict": "hep-oyle",
+        "explain": "Çoğu zaman öyledir ama 'hep' değildir; bu varsayım bir gün yanlış silindire baktırır."
+      },
+      {
+        "label": "Cihaz gösterdi",
+        "verdict": "cihaz",
+        "explain": "Cihaz numarayı söyler, o numaranın hangi silindir olduğunu kılavuz söyler."
+      },
+      {
+        "label": "Bujilere baktım, en kirlisi oydu",
+        "verdict": "en-kirli",
+        "explain": "Buji rengi bilgi taşır ama numaralandırmayı belirlemez."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Birinci silindirin hangisi olduğu nasıl belirlenir?",
+        "a": "kilavuz",
+        "options": [
+          {
+            "verdict": "kilavuz",
+            "label": "Üreticinin kılavuzundaki numaralandırmaya bakılarak",
+            "explain": "Numaralandırma bir gelenek değil, üreticinin tanımıdır ve motordan motora değişir."
+          },
+          {
+            "verdict": "kasnak",
+            "label": "Her zaman kasnak tarafındakidir",
+            "explain": "Çoğu zaman öyledir ama varsayım burada pahalıya patlar."
+          },
+          {
+            "verdict": "volan",
+            "label": "Her zaman volan tarafındakidir",
+            "explain": "Bazı üreticiler böyle numaralar; bu da genel kural değildir."
+          },
+          {
+            "verdict": "fark-etmez",
+            "label": "Fark etmez",
+            "explain": "Yanlış silindire bakmak sağlam parçayı söktürür."
+          }
+        ]
+      },
+      {
+        "q": "Ateşleme sırası neden ardışık değildir?",
+        "a": "yuk-dagilimi",
+        "options": [
+          {
+            "verdict": "yuk-dagilimi",
+            "label": "Yükü krank boyunca dağıtmak ve titreşimi azaltmak için",
+            "explain": "Ardışık ateşleme krankın bir bölgesini üst üste zorlar."
+          },
+          {
+            "verdict": "rastgele",
+            "label": "Rastgeledir",
+            "explain": "Krank tasarımının parçasıdır."
+          },
+          {
+            "verdict": "tasarruf",
+            "label": "Yakıt tasarrufu için",
+            "explain": "Amaç yük dağılımıdır."
+          },
+          {
+            "verdict": "ses",
+            "label": "Egzoz sesi için",
+            "explain": "Ses bir sonuçtur."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 4'teki 0° ve 180° bu senaryonun çizelgesindendir; istenen bir üretici değeri değil, iki okuma arasındaki farktır. Motorun ateşleme sırası, silindir numaralandırması, sente işaretinin yeri ve krank kasnağı cıvatası torku bilinçle VERİLMEDİ; hepsi motora özgüdür ve kılavuzdan okunur.",
+    "kapsam": "Motor tipleri şıklarla anlatılıyor. V ve boxer dizilişini 3B'de yan yana göstermek dersi güçlendirir; bunun için iki ek sahne modeli gerekir.",
+    "reviewedByMechanic": false
+  }
+}

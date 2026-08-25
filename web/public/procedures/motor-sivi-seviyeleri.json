@@ -1,0 +1,341 @@
+{
+  "id": "motor.sivi-seviyeleri",
+  "area": "motor-mekanik",
+  "stage": 4,
+  "title": "Sıvı Seviyeleri ve Kaçak Taraması",
+  "vehicleClass": "binek-arac",
+  "estimatedMinutes": 20,
+  "job": {
+    "vehicle": "Binek, sıra 4 benzinli, 96.000 km",
+    "complaint": "Periyodik bakım. Bir de arada bir uyarı yanıp sönüyor, ne olduğunu anlayamadım.",
+    "history": "Bakım defteri düzenli. Sahibi hiç kaput açmıyor.",
+    "ustaNotu": "Bakımın en ucuz ve en çok işe yarayan kısmı burası. Beş dakikada dört sıvıya bakılır ve çoğu şikâyet daha doğmadan biter."
+  },
+  "ustaTekrari": true,
+  "prerequisites": [
+    "temel.kkd-ve-atolye"
+  ],
+  "learningGoals": [
+    "Her sıvının doğru koşulda ölçülmesini bilmek (zemin, sıcaklık, bekleme)",
+    "Fazla yağın da az yağ kadar zararlı olduğunu görmek",
+    "Seviye kontrolünü kaçak taramasıyla birleştirmek"
+  ],
+  "safety": [
+    {
+      "rule": "Soğutma sistemi sıcakken açılmaz",
+      "why": "Basınç düştüğü anda su kaynar ve buhar yüze fışkırır. Seviye kontrolü genleşme kabının dışından, kap işaretlerine bakılarak yapılır; kapak açmak gerekmez.",
+      "blocksStart": true
+    },
+    {
+      "rule": "Araç düz zeminde ve el freni çekili olmalı",
+      "why": "Eğimli zeminde okunan her seviye yanlıştır; ayrıca kaput altında çalışırken hareket eden bir araç ölümcüldür.",
+      "blocksStart": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool.el-feneri",
+      "label": "El feneri",
+      "required": true
+    },
+    {
+      "id": "tool.bez",
+      "label": "Temiz bez",
+      "required": true
+    },
+    {
+      "id": "tool.onarim-kilavuzu",
+      "label": "Onarım kılavuzu",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "instruction": "Araç yeni gelmiş, motor sıcak. Yağ seviyesine bakacaksın.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "Ölçüm nasıl yapılır?",
+        "options": [
+          {
+            "label": "Araç düz zemine alınır, motor durdurulup yağın kartere inmesi için birkaç dakika beklenir, çubuk silinip tekrar sokularak okunur",
+            "verdict": "zemin-bekle-sil",
+            "correct": true,
+            "explain": "Üç koşulun üçü de sonucu değiştirir. Eğimli zeminde karterdeki yağ bir tarafa yatar ve okuma yanıltır. Motor yeni durmuşsa yağın önemli bir kısmı hâlâ kapakta ve galerilerde dolaşıyordur; hemen bakılan çubuk seviyeyi olduğundan düşük gösterir ve gereksiz yere yağ eklettirir. Çubuğun ilk çekilişinde tüpün içindeki sıçrantı okumayı bozar; bu yüzden silinip tekrar sokulur. Kılavuz bazı motorlarda sıcak, bazılarında soğuk ölçüm ister — o da okunur."
+          },
+          {
+            "label": "Çubuk çekilir ve ilk okumada değerlendirilir",
+            "verdict": "ilk-okuma",
+            "explain": "İlk çekişte tüpün içindeki sıçrantı çubuğa bulaşır; okuma güvenilmez."
+          },
+          {
+            "label": "Motor çalışırken bakılır",
+            "verdict": "calisirken",
+            "explain": "Çalışan motorda yağın büyük kısmı dolaşımdadır; karterdeki seviye gerçek miktarı göstermez."
+          },
+          {
+            "label": "Zemin fark etmez",
+            "verdict": "zemin-fark-etmez",
+            "explain": "Eğim doğrudan okumayı kaydırır; bu en sık yapılan hatalardan biridir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Yağ nerede olmalı ki karterdeki seviye gerçeği göstersin?"
+    },
+    {
+      "id": 2,
+      "instruction": "Seviye düşük çıktı, yağ ekledin. Eklemeden önce 3,1 litre vardı, ekledikten sonra 4,4 litre oldu. Eklediğin miktarı gir.",
+      "interaction": {
+        "type": "measure",
+        "target": "part.yag-cubugu",
+        "unit": "litre",
+        "acceptRange": [
+          1.25,
+          1.35
+        ]
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Sonraki miktardan öncekini çıkar.",
+      "teachingNote": "Eklenen miktar kayda geçer, çünkü bir sonraki bakımda 'ne kadar eksiltmiş' sorusunun cevabı buradan çıkar. Sıvı takibi tek seferlik bir okuma değil, iki nokta arasındaki farktır; tüketim ancak böyle görülür. Buradaki 3,1 ve 4,4 litre senaryo okumalarıdır; motorun yağ hacmi ve çubuktaki min-max aralığı araca özgüdür."
+    },
+    {
+      "id": 3,
+      "instruction": "Çırak arkadaşın 'biraz daha koyalım, garanti olsun' diyor.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Fazla yağın zararı nedir?",
+        "options": [
+          {
+            "label": "Krank yağa çarpıp köpürtür; köpüklü yağ basınç taşımaz, ayrıca karter basıncı artar ve keçeler zorlanır",
+            "verdict": "kopurme",
+            "correct": true,
+            "explain": "Yağ, içinde hava kabarcığı olmadığı sürece basınç taşır. Seviye yükseldiğinde dönen krank yağa değer ve onu çırparak köpürtür; pompa artık yağ değil yağ-hava karışımı basar ve yatak filmi zayıflar. İkinci sonuç karter tarafındadır: hacmi azalan karterde basınç yükselir, havalandırma yükü artar ve keçeler zorlanır. 'Garanti olsun' diye eklenen fazlalık, korumaya çalıştığı şeyi bozar. Az yağ kadar fazla yağ da bir arızadır."
+          },
+          {
+            "label": "Zararı yoktur, fazlası iyidir",
+            "verdict": "zarari-yok",
+            "explain": "Fazla yağ köpürme ve karter basıncı yapar; iki ayrı zarar."
+          },
+          {
+            "label": "Yalnız yakıt tüketimini artırır",
+            "verdict": "tuketim",
+            "explain": "Tüketimi de etkileyebilir ama asıl zarar yağlamadadır."
+          },
+          {
+            "label": "Yalnız yağ değişiminde israf olur",
+            "verdict": "israf",
+            "explain": "İsraf en küçük sorun; asıl sorun yağlama ve karter basıncıdır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 4,
+      "instruction": "Soğutma sıvısına bakacaksın. Motor hâlâ ılık.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.genlesme-deposu",
+        "question": "Nasıl okunur?",
+        "options": [
+          {
+            "label": "Kapak açılmadan, genleşme kabının üstündeki soğuk ve sıcak işaretlerine bakılarak; kesin okuma motor tamamen soğukken yapılır",
+            "verdict": "kapaksiz-oku",
+            "correct": true,
+            "explain": "Genleşme kabı bu iş için vardır: seviye dışarıdan görülür ve kapak açmaya gerek kalmaz. Kaptaki iki işaret sıvının ısındıkça genleştiğini hesaba katar; sıcak motorda seviye üst işarete yakın, soğukta alt işarete yakın olur. Kesin karar soğuk okumayla verilir. Kapağı açmak hem gereksiz hem tehlikelidir; ayrıca her açılış sisteme hava sokma ihtimalidir."
+          },
+          {
+            "label": "Radyatör kapağı açılıp içine bakılır",
+            "verdict": "kapak-ac",
+            "explain": "Sıcak sistemde tehlikeli, soğukta bile gereksiz: kap zaten dışarıdan okunur ve her açılış hava riski taşır."
+          },
+          {
+            "label": "Sıcakken üst işarete tamamlanır",
+            "verdict": "sicakken-tamamla",
+            "explain": "Sıcakta zaten genişlemiş sıvıyı üst işarete tamamlamak, soğuduğunda seviyenin altında kalmasına ya da taşmaya yol açar."
+          },
+          {
+            "label": "Alt hortumun sıcaklığına bakılır",
+            "verdict": "hortum",
+            "explain": "O termostat kontrolüdür; seviye ölçümü değildir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 5,
+      "instruction": "Yağ çubuğunu tekrar çek ve yağın kendisine bak.",
+      "interaction": {
+        "type": "pull",
+        "target": "part.yag-cubugu",
+        "axis": "y",
+        "distance": 0.18
+      },
+      "camera": "engine-bay-wide",
+      "hint": "Seviye kadar yağın hâli de bilgi taşır: rengi, kokusu, parmakla ovulduğunda tanecik olup olmadığı.",
+      "teachingNote": "Süt rengi bir yağ suyun karıştığını, yakıt kokan bir yağ seyrelmeyi, parmakta hissedilen tanecik metal aşınmasını söyler. Bakımın en pahalı aletlerinden biri gözdür ve bedavadır."
+    },
+    {
+      "id": 6,
+      "instruction": "Seviyeler tamam. Uyarının ne olduğunu hâlâ bilmiyorsun.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.karter",
+        "question": "Kaçak taraması nasıl yapılır?",
+        "options": [
+          {
+            "label": "Motorun altı ve dışı temiz mi diye bakılır; kirliyse temizlenip birkaç gün sonra yeniden bakılır, altına temiz karton konur",
+            "verdict": "temizle-ve-izle",
+            "correct": true,
+            "explain": "Yağlı bir motorda taze bir kaçağı görmek imkânsızdır; eski yağ her yere yayılmış ve hava akışı onu geriye taşımıştır. Temizlik bu yüzden taramanın parçasıdır. Karton hem yeri hem hızı gösterir ve müşteri aracı kullanırken çalışır — yani atölyede vakit harcamadan bilgi toplar. Bakım sırasında yapılan bu beş dakikalık iş, üç ay sonraki büyük şikâyeti bugünden yakalar."
+          },
+          {
+            "label": "Gözle bakılır, ıslaklık varsa kaçak vardır",
+            "verdict": "gozle-yeter",
+            "explain": "Islaklık eski de olabilir; temizlenmemiş bir motorda gözlem yanıltır."
+          },
+          {
+            "label": "Kaçak yoksa uyarı da yoktur, geçilir",
+            "verdict": "gec",
+            "explain": "Uyarı bir sebeple yanmış; taramadan geçmek onu görmezden gelmektir."
+          },
+          {
+            "label": "Basınçlı hava ile temizlenir",
+            "verdict": "basincli-hava",
+            "explain": "Yağı dağıtır ve kaynağı daha da belirsizleştirir."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    },
+    {
+      "id": 7,
+      "instruction": "Bakım bitti.",
+      "interaction": {
+        "type": "inspect-and-choose",
+        "target": "part.yag-cubugu",
+        "question": "Bakım kaydına ne yazılır?",
+        "options": [
+          {
+            "label": "Her sıvının bulunduğu seviye, eklenen miktar ve kaçak taramasının sonucu",
+            "verdict": "seviye-ve-miktar",
+            "correct": true,
+            "explain": "Eklenen miktar bir sonraki bakımda tüketim hesabına dönüşür: 'geçen bakımda bir litre eklenmiş' bilgisi, o aralıkta ne kadar eksildiğini söyler ve bir arızayı erken yakalar. Kaçak taramasının sonucunu yazmak da önemlidir — 'temiz' yazılmışsa üç ay sonra görülen leke yenidir ve bu tek kelime teşhis süresini yarıya indirir."
+          },
+          {
+            "label": "Yalnız 'bakım yapıldı'",
+            "verdict": "bakim-yapildi",
+            "explain": "Hiçbir bilgi taşımaz; bir sonraki bakımda karşılaştırılacak bir şey bırakmaz."
+          },
+          {
+            "label": "Yalnız değişen filtreler",
+            "verdict": "filtreler",
+            "explain": "Parça listesi seviyeleri ve tüketimi taşımaz."
+          },
+          {
+            "label": "Bir şey yazmaya gerek yok",
+            "verdict": "gerekmez",
+            "explain": "Yazılmayan iş yapılmamış sayılır."
+          }
+        ]
+      },
+      "camera": "engine-bay-wide"
+    }
+  ],
+  "customerReport": {
+    "question": "Araç sahibi: 'Uyarı neydi peki?'",
+    "options": [
+      {
+        "label": "Yağ seviyesi düşmüştü, uyarı ondandı; bir litre üç yüz mililitre ekledik ve kayda geçtik. Altını temizledik, birkaç gün sonra tekrar bakacağız — yağ dışarı mı akıyor yoksa motor mu tüketiyor, onu ayırmamız gerek. Şimdilik seviye normal, ama arada çubuktan bakmanızda fayda var",
+        "verdict": "seviye-ve-plan",
+        "correct": true,
+        "explain": "Uyarının sebebi söyleniyor, yapılan iş söyleniyor ve bir sonraki adım planlanıyor. Son cümle müşteriye kendi elinde olan bir şey veriyor — kaput hiç açmayan bir sürücüye çubuğa bakmayı öğretmek, gelecekteki büyük bir arızayı önleyebilir."
+      },
+      {
+        "label": "Bir şey yoktu, sildik",
+        "verdict": "sildik",
+        "explain": "Seviye gerçekten düşüktü; bunu gizlemek müşteriyi bilgisiz bırakır."
+      },
+      {
+        "label": "Yağ eksilmiş, ekledik, bitti",
+        "verdict": "ekledik-bitti",
+        "explain": "Eksik: yağın nereye gittiği hâlâ bilinmiyor ve takip planı söylenmemiş."
+      },
+      {
+        "label": "Motorunuz yağ yakıyor",
+        "verdict": "yag-yakiyor",
+        "explain": "Henüz ayrım yapılmadı; kaçak mı tüketim mi belli değil."
+      }
+    ]
+  },
+  "assessment": {
+    "passRequires": [
+      "tumAdimlarTamam",
+      "olcumDogru",
+      "teshisDogru"
+    ],
+    "questions": [
+      {
+        "q": "Yağ seviyesi neden motor durduktan birkaç dakika sonra okunur?",
+        "a": "yag-insin",
+        "options": [
+          {
+            "verdict": "yag-insin",
+            "label": "Dolaşımdaki yağın kartere inmesi için; hemen bakılan çubuk seviyeyi düşük gösterir",
+            "explain": "Gereksiz yere yağ eklettirir ve bu sefer fazla yağ sorunu doğar."
+          },
+          {
+            "verdict": "sogusun",
+            "label": "Motor soğusun diye",
+            "explain": "Bazı motorlarda sıcak ölçüm istenir; belirleyici olan yağın kartere inmesidir."
+          },
+          {
+            "verdict": "guvenlik",
+            "label": "Yalnız güvenlik için",
+            "explain": "Güvenlik de önemlidir ama ölçüm sebebi yağın yerleşmesidir."
+          },
+          {
+            "verdict": "fark-etmez",
+            "label": "Fark etmez",
+            "explain": "Fark eder ve okuma belirgin biçimde kayar."
+          }
+        ]
+      },
+      {
+        "q": "Fazla yağın zararı nedir?",
+        "a": "kopurme",
+        "options": [
+          {
+            "verdict": "kopurme",
+            "label": "Krank yağı köpürtür, köpüklü yağ basınç taşımaz; ayrıca karter basıncı artar",
+            "explain": "Az yağ kadar fazla yağ da bir arızadır."
+          },
+          {
+            "verdict": "yok",
+            "label": "Zararı yoktur",
+            "explain": "İki ayrı zararı vardır: köpürme ve karter basıncı."
+          },
+          {
+            "verdict": "israf",
+            "label": "Yalnız israf",
+            "explain": "İsraf en küçük sorundur."
+          },
+          {
+            "verdict": "tuketim",
+            "label": "Yalnız yakıt tüketimi artar",
+            "explain": "Asıl zarar yağlamadadır."
+          }
+        ]
+      }
+    ]
+  },
+  "_dataNotes": {
+    "sourceRequired": "Adım 2'deki 3,1 ve 4,4 litre senaryo okumalarıdır; istenen üreticinin yağ hacmi değil, iki okuma arasındaki farktır. Motorun yağ hacmi, çubuktaki min-max aralığı, soğutma sıvısı hacmi ve karışım oranı bilinçle VERİLMEDİ; hepsi araca özgüdür.",
+    "kapsam": "Fren hidroliği ve direksiyon sıvısı bu alanın değil, ilgili alanların dersidir; burada motorun kendi sıvıları işleniyor.",
+    "reviewedByMechanic": false
+  }
+}

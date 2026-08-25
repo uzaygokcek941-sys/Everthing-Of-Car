@@ -272,6 +272,8 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
 7. `docs/MOTOR-MUFREDAT.md`'deki 47 yeni dersi bu biçimde yaz — **6/47**,
    aşama aşama ilerliyor:
    - Aşama 1-2: `temel.kilavuz-okuma`, `temel.mekanik-islemler`
+   - **Aşama 3-4 tamam**: `motor.tipler-ve-atesleme-sirasi`,
+     `motor.sivi-seviyeleri`, `motor.kayis-ve-gergi`
    - **Aşama 5 (Yağlama) tamam**: `motor.yaglama-devresi`,
      `motor.karter-havalandirma`, `motor.yag-tuketimi`, `motor.yag-kacagi`
    - **Aşama 6 (Soğutma) tamam**: `motor.su-pompasi`,
@@ -287,7 +289,7 @@ Görüldüğü gibi **hiçbir içerik atılmıyor**; sıra ve çerçeve değişi
    üretildi (su pompası, kasnak, alt hortum, fan, fan müşürü) ve radyatör
    nihayet `part.radyator` olarak eşlendi — ayrıntı `docs/3B-VARLIKLAR.md`.
    `MOTOR-MUFREDAT.md` §9'daki ana blok (aşama 5-8) böylece kapandı.
-   Sıradaki: aşama 3-4'ün eksikleri, sonra 9-15
+   Sıradaki: aşama 9-15 (25 ders)
 8. Usta onayı — Faz 4
 
 ## 10. Kaynaklar

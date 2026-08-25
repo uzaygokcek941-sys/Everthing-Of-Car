@@ -185,7 +185,7 @@
         {
           "id": "motor.tipler-ve-atesleme-sirasi",
           "title": "Motor tipleri ve ateşleme sırası",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "sira-v-boxer",
             "ohc-dohc",
@@ -238,7 +238,7 @@
         {
           "id": "motor.sivi-seviyeleri",
           "title": "Sıvı seviyeleri ve kaçak taraması",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "seviye-kontrolu",
             "kacak-tarama"
@@ -248,7 +248,7 @@
         {
           "id": "motor.kayis-ve-gergi",
           "title": "Aksesuar kayışı ve gergi kontrolü",
-          "status": "yazilmadi",
+          "status": "yazildi",
           "teaches": [
             "kayis-asinmasi",
             "gergi",
